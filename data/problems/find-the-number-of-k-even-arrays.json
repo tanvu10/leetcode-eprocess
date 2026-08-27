@@ -1,0 +1,20 @@
+{
+  "case_count": 55,
+  "cases_path": "cases/find-the-number-of-k-even-arrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countOfArrays",
+  "estimated_date": "2024-10-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given three integers n, m, and k.\nAn array arr is called k-even if there are exactly k indices such that, for each of these indices i (0 <= i < n - 1):\n\n(arr[i] * arr[i + 1]) - arr[i] - arr[i + 1] is even.\n\nReturn the number of possible k-even arrays of size n where all elements are in the range [1, m].\nSince the answer may be very large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: n = 3, m = 4, k = 2\nOutput: 8\nExplanation:\nThe 8 possible 2-even arrays are:\n\n[2, 2, 2]\n[2, 2, 4]\n[2, 4, 2]\n[2, 4, 4]\n[4, 2, 2]\n[4, 2, 4]\n[4, 4, 2]\n[4, 4, 4]\n\n\nExample 2:\n\nInput: n = 5, m = 1, k = 0\nOutput: 1\nExplanation:\nThe only 0-even array is [1, 1, 1, 1, 1].\n\nExample 3:\n\nInput: n = 7, m = 7, k = 5\nOutput: 5832\n\n\u00a0\nConstraints:\n\n1 <= n <= 750\n0 <= k <= n - 1\n1 <= m <= 1000\n\n",
+  "question_id": 3339,
+  "reference_solution_path": "reference_solutions/find-the-number-of-k-even-arrays.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def countOfArrays(self, n: int, m: int, k: int) -> int:\n        ",
+  "tags": [
+    "Dynamic Programming"
+  ],
+  "task_id": "find-the-number-of-k-even-arrays"
+}

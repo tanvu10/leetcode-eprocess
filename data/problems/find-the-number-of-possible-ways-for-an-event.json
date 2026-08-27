@@ -1,0 +1,22 @@
+{
+  "case_count": 91,
+  "cases_path": "cases/find-the-number-of-possible-ways-for-an-event.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numberOfWays",
+  "estimated_date": "2024-10-06 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given three integers n, x, and y.\nAn event is being held for n performers. When a performer arrives, they are assigned to one of the x stages. All performers assigned to the same stage will perform together as a band, though some stages might remain empty.\nAfter all performances are completed, the jury will award each band a score in the range [1, y].\nReturn the total number of possible ways the event can take place.\nSince the answer may be very large, return it modulo 109 + 7.\nNote that two events are considered to have been held differently if either of the following conditions is satisfied:\n\nAny performer is assigned a different stage.\nAny band is awarded a different score.\n\n\u00a0\nExample 1:\n\nInput: n = 1, x = 2, y = 3\nOutput: 6\nExplanation:\n\nThere are 2 ways to assign a stage to the performer.\nThe jury can award a score of either 1, 2, or 3 to the only band.\n\n\nExample 2:\n\nInput: n = 5, x = 2, y = 1\nOutput: 32\nExplanation:\n\nEach performer will be assigned either stage 1 or stage 2.\nAll bands will be awarded a score of 1.\n\n\nExample 3:\n\nInput: n = 3, x = 3, y = 4\nOutput: 684\n\n\u00a0\nConstraints:\n\n1 <= n, x, y <= 1000\n\n",
+  "question_id": 3317,
+  "reference_solution_path": "reference_solutions/find-the-number-of-possible-ways-for-an-event.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def numberOfWays(self, n: int, x: int, y: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "task_id": "find-the-number-of-possible-ways-for-an-event"
+}

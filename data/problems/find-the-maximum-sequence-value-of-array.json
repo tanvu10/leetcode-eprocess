@@ -1,0 +1,22 @@
+{
+  "case_count": 65,
+  "cases_path": "cases/find-the-maximum-sequence-value-of-array.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maxValue",
+  "estimated_date": "2024-09-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums and a positive integer k.\nThe value of a sequence seq of size 2 * x is defined as:\n\n(seq[0] OR seq[1] OR ... OR seq[x - 1]) XOR (seq[x] OR seq[x + 1] OR ... OR seq[2 * x - 1]).\n\nReturn the maximum value of any subsequence of nums having size 2 * k.\n\u00a0\nExample 1:\n\nInput: nums = [2,6,7], k = 1\nOutput: 5\nExplanation:\nThe subsequence [2, 7] has the maximum value of 2 XOR 7 = 5.\n\nExample 2:\n\nInput: nums = [4,2,5,6,7], k = 2\nOutput: 2\nExplanation:\nThe subsequence [4, 5, 6, 7] has the maximum value of (4 OR 5) XOR (6 OR 7) = 2.\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 400\n1 <= nums[i] < 27\n1 <= k <= nums.length / 2\n\n",
+  "question_id": 3287,
+  "reference_solution_path": "reference_solutions/find-the-maximum-sequence-value-of-array.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxValue(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "find-the-maximum-sequence-value-of-array"
+}

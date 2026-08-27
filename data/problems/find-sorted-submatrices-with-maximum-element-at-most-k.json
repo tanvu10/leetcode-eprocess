@@ -1,0 +1,23 @@
+{
+  "case_count": 104,
+  "cases_path": "cases/find-sorted-submatrices-with-maximum-element-at-most-k.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().countSubmatrices",
+  "estimated_date": "2024-11-17 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D matrix grid of size m x n. You are also given a non-negative integer k.\nReturn the number of submatrices of grid that satisfy the following conditions:\n\nThe maximum element in the submatrix less than or equal to k.\nEach row in the submatrix is sorted in non-increasing order.\n\nA submatrix (x1, y1, x2, y2) is a matrix that forms by choosing all cells grid[x][y] where x1 <= x <= x2 and y1 <= y <= y2.\n\u00a0\nExample 1:\n\nInput: grid = [[4,3,2,1],[8,7,6,1]], k = 3\nOutput: 8\nExplanation:\n\nThe 8 submatrices are:\n\n[[1]]\n[[1]]\n[[2,1]]\n[[3,2,1]]\n[[1],[1]]\n[[2]]\n[[3]]\n[[3,2]]\n\n\nExample 2:\n\nInput: grid = [[1,1,1],[1,1,1],[1,1,1]], k = 1\nOutput: 36\nExplanation:\nThere are 36 submatrices of grid. All submatrices have their maximum element equal to 1.\n\nExample 3:\n\nInput: grid = [[1]], k = 1\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= m == grid.length <= 103\n1 <= n == grid[i].length <= 103\n1 <= grid[i][j] <= 109\n1 <= k <= 109\n\n\u00a0\n\u200b\u200b\u200b\u200b\u200b\u200b",
+  "question_id": 3359,
+  "reference_solution_path": "reference_solutions/find-sorted-submatrices-with-maximum-element-at-most-k.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def countSubmatrices(self, grid: List[List[int]], k: int) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Array",
+    "Matrix",
+    "Monotonic Stack"
+  ],
+  "task_id": "find-sorted-submatrices-with-maximum-element-at-most-k"
+}

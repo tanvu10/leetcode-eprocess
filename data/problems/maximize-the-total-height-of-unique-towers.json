@@ -1,0 +1,22 @@
+{
+  "case_count": 73,
+  "cases_path": "cases/maximize-the-total-height-of-unique-towers.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumTotalSum",
+  "estimated_date": "2024-09-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array maximumHeight, where maximumHeight[i] denotes the maximum height the ith tower can be assigned.\nYour task is to assign a height to each tower so that:\n\nThe height of the ith tower is a positive integer and does not exceed maximumHeight[i].\nNo two towers have the same height.\n\nReturn the maximum possible total sum of the tower heights. If it's not possible to assign heights, return -1.\n\u00a0\nExample 1:\n\nInput: maximumHeight = [2,3,4,3]\nOutput: 10\nExplanation:\nWe can assign heights in the following way: [1, 2, 4, 3].\n\nExample 2:\n\nInput: maximumHeight = [15,10]\nOutput: 25\nExplanation:\nWe can assign heights in the following way: [15, 10].\n\nExample 3:\n\nInput: maximumHeight = [2,2,1]\nOutput: -1\nExplanation:\nIt's impossible to assign positive heights to each index so that no two towers have the same height.\n\n\u00a0\nConstraints:\n\n1 <= maximumHeight.length\u00a0<= 105\n1 <= maximumHeight[i] <= 109\n\n",
+  "question_id": 3301,
+  "reference_solution_path": "reference_solutions/maximize-the-total-height-of-unique-towers.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maximumTotalSum(self, maximumHeight: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "maximize-the-total-height-of-unique-towers"
+}

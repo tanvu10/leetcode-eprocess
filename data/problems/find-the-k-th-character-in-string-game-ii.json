@@ -1,0 +1,22 @@
+{
+  "case_count": 47,
+  "cases_path": "cases/find-the-k-th-character-in-string-game-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().kthCharacter",
+  "estimated_date": "2024-09-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Alice and Bob are playing a game. Initially, Alice has a string word = \"a\".\nYou are given a positive integer k. You are also given an integer array operations, where operations[i] represents the type of the ith operation.\nNow Bob will ask Alice to perform all operations in sequence:\n\nIf operations[i] == 0, append a copy of word to itself.\nIf operations[i] == 1, generate a new string by changing each character in word to its next character in the English alphabet, and append it to the original word. For example, performing the operation on \"c\" generates \"cd\" and performing the operation on \"zb\" generates \"zbac\".\n\nReturn the value of the kth character in word after performing all the operations.\nNote that the character 'z' can be changed to 'a' in the second type of operation.\n\u00a0\nExample 1:\n\nInput: k = 5, operations = [0,0,0]\nOutput: \"a\"\nExplanation:\nInitially, word == \"a\". Alice performs the three operations as follows:\n\nAppends \"a\" to \"a\", word becomes \"aa\".\nAppends \"aa\" to \"aa\", word becomes \"aaaa\".\nAppends \"aaaa\" to \"aaaa\", word becomes \"aaaaaaaa\".\n\n\nExample 2:\n\nInput: k = 10, operations = [0,1,0,1]\nOutput: \"b\"\nExplanation:\nInitially, word == \"a\". Alice performs the four operations as follows:\n\nAppends \"a\" to \"a\", word becomes \"aa\".\nAppends \"bb\" to \"aa\", word becomes \"aabb\".\nAppends \"aabb\" to \"aabb\", word becomes \"aabbaabb\".\nAppends \"bbccbbcc\" to \"aabbaabb\", word becomes \"aabbaabbbbccbbcc\".\n\n\n\u00a0\nConstraints:\n\n1 <= k <= 1014\n1 <= operations.length <= 100\noperations[i] is either 0 or 1.\nThe input is generated such that word has at least k characters after all operations.\n\n",
+  "question_id": 3307,
+  "reference_solution_path": "reference_solutions/find-the-k-th-character-in-string-game-ii.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def kthCharacter(self, k: int, operations: List[int]) -> str:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Recursion",
+    "Math"
+  ],
+  "task_id": "find-the-k-th-character-in-string-game-ii"
+}

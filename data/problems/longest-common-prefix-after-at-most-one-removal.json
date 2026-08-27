@@ -1,0 +1,21 @@
+{
+  "case_count": 166,
+  "cases_path": "cases/longest-common-prefix-after-at-most-one-removal.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestCommonPrefix",
+  "estimated_date": "2025-02-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings s and t.\nReturn the length of the longest common prefix between s and t after removing at most one character from s.\nNote: s can be left without any removal.\n\u00a0\nExample 1:\n\nInput: s = \"madxa\", t = \"madam\"\nOutput: 4\nExplanation:\nRemoving s[3] from s results in \"mada\", which has a longest common prefix of length 4 with t.\n\nExample 2:\n\nInput: s = \"leetcode\", t = \"eetcode\"\nOutput: 7\nExplanation:\nRemoving s[0] from s results in \"eetcode\", which matches t.\n\nExample 3:\n\nInput: s = \"one\", t = \"one\"\nOutput: 3\nExplanation:\nNo removal is needed.\n\nExample 4:\n\nInput: s = \"a\", t = \"b\"\nOutput: 0\nExplanation:\ns and t cannot have a common prefix.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\n1 <= t.length <= 105\ns and t contain only lowercase English letters.\n\n",
+  "question_id": 3460,
+  "reference_solution_path": "reference_solutions/longest-common-prefix-after-at-most-one-removal.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def longestCommonPrefix(self, s: str, t: str) -> int:\n        ",
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "task_id": "longest-common-prefix-after-at-most-one-removal"
+}

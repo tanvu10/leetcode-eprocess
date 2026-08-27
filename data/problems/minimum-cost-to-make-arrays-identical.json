@@ -1,0 +1,22 @@
+{
+  "case_count": 126,
+  "cases_path": "cases/minimum-cost-to-make-arrays-identical.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minCost",
+  "estimated_date": "2025-01-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two integer arrays arr and brr of length n, and an integer k. You can perform the following operations on arr any number of times:\n\nSplit arr into any number of contiguous subarrays and rearrange these subarrays in any order. This operation has a fixed cost of k.\n\nChoose any element in arr and add or subtract a positive integer x to it. The cost of this operation is x.\n\n\nReturn the minimum total cost to make arr equal to brr.\n\u00a0\nExample 1:\n\nInput: arr = [-7,9,5], brr = [7,-2,-5], k = 2\nOutput: 13\nExplanation:\n\nSplit arr into two contiguous subarrays: [-7] and [9, 5] and rearrange them as [9, 5, -7], with a cost of 2.\nSubtract 2 from element arr[0]. The array becomes [7, 5, -7]. The cost of this operation is 2.\nSubtract 7 from element arr[1]. The array becomes [7, -2, -7]. The cost of this operation is 7.\nAdd 2 to element arr[2]. The array becomes [7, -2, -5]. The cost of this operation is 2.\n\nThe total cost to make the arrays equal is 2 + 2 + 7 + 2 = 13.\n\nExample 2:\n\nInput: arr = [2,1], brr = [2,1], k = 0\nOutput: 0\nExplanation:\nSince the arrays are already equal, no operations are needed, and the total cost is 0.\n\n\u00a0\nConstraints:\n\n1 <= arr.length == brr.length <= 105\n0 <= k <= 2 * 1010\n-105 <= arr[i] <= 105\n-105 <= brr[i] <= 105\n\n",
+  "question_id": 3424,
+  "reference_solution_path": "reference_solutions/minimum-cost-to-make-arrays-identical.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def minCost(self, arr: List[int], brr: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "minimum-cost-to-make-arrays-identical"
+}

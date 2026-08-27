@@ -1,0 +1,23 @@
+{
+  "case_count": 196,
+  "cases_path": "cases/find-x-sum-of-all-k-long-subarrays-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().findXSum",
+  "estimated_date": "2024-10-13 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums of n integers and two integers k and x.\nThe x-sum of an array is calculated by the following procedure:\n\nCount the occurrences of all elements in the array.\nKeep only the occurrences of the top x most frequent elements. If two elements have the same number of occurrences, the element with the bigger value is considered more frequent.\nCalculate the sum of the resulting array.\n\nNote that if an array has less than x distinct elements, its x-sum is the sum of the array.\nReturn an integer array answer of length n - k + 1 where answer[i] is the x-sum of the subarray nums[i..i + k - 1].\n\u00a0\nExample 1:\n\nInput: nums = [1,1,2,2,3,4,2,3], k = 6, x = 2\nOutput: [6,10,12]\nExplanation:\n\nFor subarray [1, 1, 2, 2, 3, 4], only elements 1 and 2 will be kept in the resulting array. Hence, answer[0] = 1 + 1 + 2 + 2.\nFor subarray [1, 2, 2, 3, 4, 2], only elements 2 and 4 will be kept in the resulting array. Hence, answer[1] = 2 + 2 + 2 + 4. Note that 4 is kept in the array since it is bigger than 3 and 1 which occur the same number of times.\nFor subarray [2, 2, 3, 4, 2, 3], only elements 2 and 3 are kept in the resulting array. Hence, answer[2] = 2 + 2 + 2 + 3 + 3.\n\n\nExample 2:\n\nInput: nums = [3,8,7,8,7,5], k = 2, x = 2\nOutput: [11,15,15,15,12]\nExplanation:\nSince k == x, answer[i] is equal to the sum of the subarray nums[i..i + k - 1].\n\n\u00a0\nConstraints:\n\nnums.length == n\n1 <= n <= 105\n1 <= nums[i] <= 109\n1 <= x <= k <= nums.length\n\n",
+  "question_id": 3321,
+  "reference_solution_path": "reference_solutions/find-x-sum-of-all-k-long-subarrays-ii.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def findXSum(self, nums: List[int], k: int, x: int) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "find-x-sum-of-all-k-long-subarrays-ii"
+}

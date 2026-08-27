@@ -1,0 +1,24 @@
+{
+  "case_count": 126,
+  "cases_path": "cases/smallest-divisible-digit-product-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().smallestNumber",
+  "estimated_date": "2024-11-03 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string num which represents a positive integer, and an integer t.\nA number is called zero-free if none of its digits are 0.\nReturn a string representing the smallest zero-free number greater than or equal to num such that the product of its digits is divisible by t. If no such number exists, return \"-1\".\n\u00a0\nExample 1:\n\nInput: num = \"1234\", t = 256\nOutput: \"1488\"\nExplanation:\nThe smallest zero-free number that is greater than 1234 and has the product of its digits divisible by 256 is 1488, with the product of its digits equal to 256.\n\nExample 2:\n\nInput: num = \"12355\", t = 50\nOutput: \"12355\"\nExplanation:\n12355 is already zero-free and has the product of its digits divisible by 50, with the product of its digits equal to 150.\n\nExample 3:\n\nInput: num = \"11111\", t = 26\nOutput: \"-1\"\nExplanation:\nNo number greater than 11111 has the product of its digits divisible by 26.\n\n\u00a0\nConstraints:\n\n2 <= num.length <= 2 * 105\nnum consists only of digits in the range ['0', '9'].\nnum does not contain leading zeros.\n1 <= t <= 1014\n\n",
+  "question_id": 3348,
+  "reference_solution_path": "reference_solutions/smallest-divisible-digit-product-ii.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def smallestNumber(self, num: str, t: int) -> str:\n        ",
+  "tags": [
+    "Greedy",
+    "Math",
+    "String",
+    "Backtracking",
+    "Number Theory"
+  ],
+  "task_id": "smallest-divisible-digit-product-ii"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 89,
+  "cases_path": "cases/manhattan-distances-of-all-arrangements-of-pieces.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().distanceSum",
+  "estimated_date": "2025-01-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given three integers m, n, and k.\nThere is a rectangular grid of size m \u00d7 n containing k identical pieces. Return the sum of Manhattan distances between every pair of pieces over all valid arrangements of pieces.\nA valid arrangement is a placement of all k pieces on the grid with at most one piece per cell.\nSince the answer may be very large, return it modulo 109 + 7.\nThe Manhattan Distance between two cells (xi, yi) and (xj, yj) is |xi - xj| + |yi - yj|.\n\u00a0\nExample 1:\n\nInput: m = 2, n = 2, k = 2\nOutput: 8\nExplanation:\nThe valid arrangements of pieces on the board are:\n\n\nIn the first 4 arrangements, the Manhattan distance between the two pieces is 1.\nIn the last 2 arrangements, the Manhattan distance between the two pieces is 2.\n\nThus, the total Manhattan distance across all valid arrangements is 1 + 1 + 1 + 1 + 2 + 2 = 8.\n\nExample 2:\n\nInput: m = 1, n = 4, k = 3\nOutput: 20\nExplanation:\nThe valid arrangements of pieces on the board are:\n\n\nThe first and last arrangements have a total Manhattan distance of 1 + 1 + 2 = 4.\nThe middle two arrangements have a total Manhattan distance of 1 + 2 + 3 = 6.\n\nThe total Manhattan distance between all pairs of pieces across all arrangements is 4 + 6 + 6 + 4 = 20.\n\n\u00a0\nConstraints:\n\n1 <= m, n <= 105\n2 <= m * n <= 105\n2 <= k <= m * n\n\n",
+  "question_id": 3426,
+  "reference_solution_path": "reference_solutions/manhattan-distances-of-all-arrangements-of-pieces.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def distanceSum(self, m: int, n: int, k: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "Combinatorics"
+  ],
+  "task_id": "manhattan-distances-of-all-arrangements-of-pieces"
+}

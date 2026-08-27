@@ -1,0 +1,22 @@
+{
+  "case_count": 140,
+  "cases_path": "cases/maximize-subarray-sum-after-removing-all-occurrences-of-one-element.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maxSubarraySum",
+  "estimated_date": "2024-12-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums.\nYou can do the following operation on the array at most once:\n\nChoose any integer x such that nums remains non-empty on removing all occurrences of x.\nRemove\u00a0all occurrences of x from the array.\n\nReturn the maximum subarray sum across all possible resulting arrays.\n\u00a0\nExample 1:\n\nInput: nums = [-3,2,-2,-1,3,-2,3]\nOutput: 7\nExplanation:\nWe can have the following arrays after at most one operation:\n\nThe original array is nums = [-3, 2, -2, -1, 3, -2, 3]. The maximum subarray sum is 3 + (-2) + 3 = 4.\nDeleting all occurences of x = -3 results in nums = [2, -2, -1, 3, -2, 3]. The maximum subarray sum is 3 + (-2) + 3 = 4.\nDeleting all occurences of x = -2 results in nums = [-3, 2, -1, 3, 3]. The maximum subarray sum is 2 + (-1) + 3 + 3 = 7.\nDeleting all occurences of x = -1 results in nums = [-3, 2, -2, 3, -2, 3]. The maximum subarray sum is 3 + (-2) + 3 = 4.\nDeleting all occurences of x = 3 results in nums = [-3, 2, -2, -1, -2]. The maximum subarray sum is 2.\n\nThe output is max(4, 4, 7, 4, 2) = 7.\n\nExample 2:\n\nInput: nums = [1,2,3,4]\nOutput: 10\nExplanation:\nIt is optimal to not perform any operations.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n-106 <= nums[i] <= 106\n\n",
+  "question_id": 3410,
+  "reference_solution_path": "reference_solutions/maximize-subarray-sum-after-removing-all-occurrences-of-one-element.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxSubarraySum(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Segment Tree",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "maximize-subarray-sum-after-removing-all-occurrences-of-one-element"
+}

@@ -1,0 +1,43 @@
+{
+  "certification_indices": [
+    0,
+    3,
+    4,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    21,
+    24,
+    25,
+    26,
+    27,
+    29,
+    31,
+    32
+  ],
+  "search_fraction": 0.5,
+  "search_indices": [
+    1,
+    2,
+    5,
+    6,
+    9,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    28,
+    30
+  ],
+  "seed": 20260712,
+  "task_id": "construct-2d-grid-matching-graph-layout",
+  "total_cases": 33
+}

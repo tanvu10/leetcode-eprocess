@@ -1,0 +1,20 @@
+{
+  "case_count": 92,
+  "cases_path": "cases/count-beautiful-numbers.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().beautifulNumbers",
+  "estimated_date": "2025-03-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two positive integers, l and r. A positive integer is called beautiful if the product of its digits is divisible by the sum of its digits.\nReturn the count of beautiful numbers between l and r, inclusive.\n\u00a0\nExample 1:\n\nInput: l = 10, r = 20\nOutput: 2\nExplanation:\nThe beautiful numbers in the range are 10 and 20.\n\nExample 2:\n\nInput: l = 1, r = 15\nOutput: 10\nExplanation:\nThe beautiful numbers in the range are 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10.\n\n\u00a0\nConstraints:\n\n1 <= l <= r < 109\n\n",
+  "question_id": 3490,
+  "reference_solution_path": "reference_solutions/count-beautiful-numbers.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def beautifulNumbers(self, l: int, r: int) -> int:\n        ",
+  "tags": [
+    "Dynamic Programming"
+  ],
+  "task_id": "count-beautiful-numbers"
+}

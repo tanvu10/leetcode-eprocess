@@ -1,0 +1,21 @@
+{
+  "case_count": 107,
+  "cases_path": "cases/count-beautiful-splits-in-an-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().beautifulSplits",
+  "estimated_date": "2024-12-15 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums.\nA split of an array nums is beautiful if:\n\nThe array nums is split into three subarrays: nums1, nums2, and nums3, such that nums can be formed by concatenating nums1, nums2, and nums3 in that order.\nThe subarray nums1 is a prefix of nums2 OR nums2 is a prefix of nums3.\n\nReturn the number of ways you can make this split.\n\u00a0\nExample 1:\n\nInput: nums = [1,1,2,1]\nOutput: 2\nExplanation:\nThe beautiful splits are:\n\nA split with nums1 = [1], nums2 = [1,2], nums3 = [1].\nA split with nums1 = [1], nums2 = [1], nums3 = [2,1].\n\n\nExample 2:\n\nInput: nums = [1,2,3,4]\nOutput: 0\nExplanation:\nThere are 0 beautiful splits.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 5000\n0 <= nums[i] <= 50\n\n",
+  "question_id": 3388,
+  "reference_solution_path": "reference_solutions/count-beautiful-splits-in-an-array.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def beautifulSplits(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "count-beautiful-splits-in-an-array"
+}

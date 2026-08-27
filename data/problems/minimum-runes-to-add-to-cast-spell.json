@@ -1,0 +1,25 @@
+{
+  "case_count": 52,
+  "cases_path": "cases/minimum-runes-to-add-to-cast-spell.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minRunesToAdd",
+  "estimated_date": "2024-12-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Alice has just graduated from wizard school, and wishes to cast a magic spell to celebrate. The magic spell contains certain focus points where magic needs to be concentrated, and some of these focus points contain magic crystals which serve as the spell's energy source. Focus points can be linked through directed runes, which channel magic flow from one focus point to another.\nYou are given a integer n denoting the number of focus points and an array of integers crystals where crystals[i] indicates a focus point which holds a magic crystal. You are also given two integer arrays flowFrom and flowTo, which represent the existing directed runes. The ith rune allows magic to freely flow from focus point flowFrom[i] to focus point flowTo[i].\nYou need to find the number of directed runes Alice must add to her spell, such that each focus point either:\n\nContains a magic crystal.\nReceives magic flow from another focus point.\n\nReturn the minimum number of directed runes that she should add.\n\u00a0\nExample 1:\n\nInput: n = 6, crystals = [0], flowFrom = [0,1,2,3], flowTo = [1,2,3,0]\nOutput: 2\nExplanation:\u00a0\n\nAdd two directed runes:\n\nFrom focus point\u00a00 to focus point\u00a04.\nFrom focus point 0 to focus point 5.\n\n\nExample 2:\n\nInput: n = 7, crystals = [3,5], flowFrom = [0,1,2,3,5], flowTo = [1,2,0,4,6]\nOutput: 1\nExplanation:\u00a0\n\nAdd a directed rune from focus point 4 to focus point 2.\n\n\u00a0\nConstraints:\n\n2 <= n <= 105\n1 <= crystals.length <= n\n0 <= crystals[i] <= n - 1\n1 <= flowFrom.length == flowTo.length <= min(2 * 105, (n * (n - 1)) / 2)\n0 <= flowFrom[i], flowTo[i] <= n - 1\nflowFrom[i] != flowTo[i]\nAll pre-existing directed runes are distinct.\n\n",
+  "question_id": 3383,
+  "reference_solution_path": "reference_solutions/minimum-runes-to-add-to-cast-spell.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def minRunesToAdd(self, n: int, crystals: List[int], flowFrom: List[int], flowTo: List[int]) -> int:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Graph",
+    "Topological Sort",
+    "Array"
+  ],
+  "task_id": "minimum-runes-to-add-to-cast-spell"
+}

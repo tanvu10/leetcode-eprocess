@@ -1,0 +1,21 @@
+{
+  "case_count": 58,
+  "cases_path": "cases/maximum-xor-score-subarray-queries.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maximumSubarrayXor",
+  "estimated_date": "2024-09-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums of n integers, and a 2D integer array queries of size q, where queries[i] = [li, ri].\nFor each query, you must find the maximum XOR score of any subarray of nums[li..ri].\nThe XOR score of an array a is found by repeatedly applying the following operations on a so that only one element remains, that is the score:\n\nSimultaneously replace a[i] with a[i] XOR a[i + 1] for all indices i except the last one.\nRemove the last element of a.\n\nReturn an array answer of size q where answer[i] is the answer to query i.\n\u00a0\nExample 1:\n\nInput: nums = [2,8,4,32,16,1], queries = [[0,2],[1,4],[0,5]]\nOutput: [12,60,60]\nExplanation:\nIn the first query, nums[0..2] has 6 subarrays [2], [8], [4], [2, 8], [8, 4], and [2, 8, 4] each with a respective XOR score of 2, 8, 4, 10, 12, and 6. The answer for the query is 12, the largest of all XOR scores.\nIn the second query, the subarray of nums[1..4] with the largest XOR score is nums[1..4] with a score of 60.\nIn the third query, the subarray of nums[0..5] with the largest XOR score is nums[1..4] with a score of 60.\n\nExample 2:\n\nInput: nums = [0,7,3,2,8,5,1], queries = [[0,3],[1,5],[2,4],[2,6],[5,6]]\nOutput: [7,14,11,14,5]\nExplanation:\n\n\n\nIndex\nnums[li..ri]\nMaximum XOR Score Subarray\nMaximum Subarray XOR Score\n\n\n\n\n0\n[0, 7, 3, 2]\n[7]\n7\n\n\n1\n[7, 3, 2, 8, 5]\n[7, 3, 2, 8]\n14\n\n\n2\n[3, 2, 8]\n[3, 2, 8]\n11\n\n\n3\n[3, 2, 8, 5, 1]\n[2, 8, 5, 1]\n14\n\n\n4\n[5, 1]\n[5]\n5\n\n\n\n\n\u00a0\nConstraints:\n\n1 <= n == nums.length <= 2000\n0 <= nums[i] <= 231 - 1\n1 <= q == queries.length <= 105\nqueries[i].length == 2 \nqueries[i] = [li, ri]\n0 <= li <= ri <= n - 1\n\n",
+  "question_id": 3277,
+  "reference_solution_path": "reference_solutions/maximum-xor-score-subarray-queries.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maximumSubarrayXor(self, nums: List[int], queries: List[List[int]]) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "maximum-xor-score-subarray-queries"
+}

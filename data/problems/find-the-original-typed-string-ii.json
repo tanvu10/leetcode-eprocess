@@ -1,0 +1,22 @@
+{
+  "case_count": 104,
+  "cases_path": "cases/find-the-original-typed-string-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().possibleStringCount",
+  "estimated_date": "2024-10-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Alice is attempting to type a specific string on her computer. However, she tends to be clumsy and may press a key for too long, resulting in a character being typed multiple times.\nYou are given a string word, which represents the final output displayed on Alice's screen. You are also given a positive integer k.\nReturn the total number of possible original strings that Alice might have intended to type, if she was trying to type a string of size at least k.\nSince the answer may be very large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: word = \"aabbccdd\", k = 7\nOutput: 5\nExplanation:\nThe possible strings are: \"aabbccdd\", \"aabbccd\", \"aabbcdd\", \"aabccdd\", and \"abbccdd\".\n\nExample 2:\n\nInput: word = \"aabbccdd\", k = 8\nOutput: 1\nExplanation:\nThe only possible string is \"aabbccdd\".\n\nExample 3:\n\nInput: word = \"aaabbb\", k = 3\nOutput: 8\n\n\u00a0\nConstraints:\n\n1 <= word.length <= 5 * 105\nword consists only of lowercase English letters.\n1 <= k <= 2000\n\n",
+  "question_id": 3333,
+  "reference_solution_path": "reference_solutions/find-the-original-typed-string-ii.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def possibleStringCount(self, word: str, k: int) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "task_id": "find-the-original-typed-string-ii"
+}

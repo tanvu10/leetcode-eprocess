@@ -1,0 +1,114 @@
+from __future__ import annotations
+import json, os
+from pathlib import Path
+from typing import Any
+import requests
+from .prompting import SYSTEM_PROMPT, choose_prompt_decision, render_search_prompt, response_json_schema
+from .runner import strip_code_fences
+from .types import AttemptRecord, ProblemSpec
+
+class OpenAIAttemptProvider:
+    def __init__(self, *, task_id: str, artifacts_root: str | Path, config: dict[str, Any], session: requests.Session | None = None):
+        self.task_id = task_id
+        self.artifacts_root = Path(artifacts_root)
+        self.config = config
+        self.session = session or requests.Session()
+        self._attempts: list[AttemptRecord] = []
+    def next_attempt(self, problem: ProblemSpec, history: list[dict[str, Any]]) -> AttemptRecord | None:
+        attempt_id = f"attempt_{len(history) + 1:03d}"
+        attempt_dir = self.artifacts_root / f"task_{problem.task_id}" / attempt_id
+        attempt_dir.mkdir(parents=True, exist_ok=True)
+        llm_cfg = self.config['llm']
+        search_cfg = self.config['search_control']
+        decision = choose_prompt_decision(history, small_failure_threshold=search_cfg['small_failure_threshold'], moderate_failure_threshold=search_cfg['moderate_failure_threshold'])
+        previous = self._attempts[-1] if self._attempts else None
+        previous_code = Path(previous.code_path).read_text(encoding='utf-8') if previous else None
+        prompt = render_search_prompt(problem, history, decision, previous_code, llm_cfg['max_history_items'])
+        (attempt_dir / 'prompt.md').write_text(prompt, encoding='utf-8')
+        (attempt_dir / 'history_snapshot.json').write_text(json.dumps(history, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        code_path = attempt_dir / 'candidate.py'
+        request_path = attempt_dir / 'request.json'
+        response_path = attempt_dir / 'response.json'
+        structured_path = attempt_dir / 'structured_response.json'
+        if decision.use_previous_code_without_model:
+            if previous_code is None:
+                raise RuntimeError('cannot reuse missing previous code')
+            parsed = {'summary': 'Reused previous candidate for confirmation.', 'python_code': previous_code}
+            request_path.write_text(json.dumps({'note': 'no API call; reused previous code'}, indent=2) + '\n', encoding='utf-8')
+            response_path.write_text(json.dumps({'note': 'no API call; reused previous code'}, indent=2) + '\n', encoding='utf-8')
+        else:
+            request_payload = self._build_request(prompt, problem, attempt_id)
+            request_path.write_text(json.dumps(request_payload, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+            response_payload = self._create_response(request_payload)
+            response_path.write_text(json.dumps(response_payload, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+            parsed = self._parse_response(response_payload)
+        structured_path.write_text(json.dumps(parsed, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+        code_path.write_text(strip_code_fences(str(parsed['python_code'])).rstrip() + '\n', encoding='utf-8')
+        attempt = AttemptRecord(attempt_id, problem.task_id, 'openai', code_path, {'summary': parsed.get('summary', ''), 'model': llm_cfg['model'], 'prompt_path': str(attempt_dir / 'prompt.md'), 'request_path': str(request_path), 'response_path': str(response_path), 'structured_response_path': str(structured_path), 'controller_mode': decision.mode, 'used_model_call': not decision.use_previous_code_without_model})
+        self._attempts.append(attempt)
+        return attempt
+    def _build_request(self, prompt: str, problem: ProblemSpec, attempt_id: str) -> dict[str, Any]:
+        llm = self.config['llm']
+        payload: dict[str, Any] = {'model': llm['model'], 'instructions': SYSTEM_PROMPT, 'input': [{'role': 'user', 'content': [{'type': 'input_text', 'text': prompt}]}], 'max_output_tokens': llm['max_output_tokens'], 'store': llm.get('store', False), 'text': {'format': {'type': 'json_schema', 'name': 'leetcode_solution', 'strict': True, 'schema': response_json_schema()}}, 'metadata': {'task_id': problem.task_id, 'attempt_id': attempt_id}}
+        model = str(llm['model']).lower()
+        if not (model.startswith('gpt-5') or model.startswith('o')):
+            payload['temperature'] = self.config['attempt_provider'].get('temperature', 0.2)
+        if llm.get('reasoning_effort') and (model.startswith('gpt-5') or model.startswith('o')):
+            payload['reasoning'] = {'effort': llm['reasoning_effort']}
+        return payload
+    def _create_response(self, payload: dict[str, Any]) -> dict[str, Any]:
+        self._load_env()
+        llm = self.config['llm']
+        api_key = os.environ.get(llm['api_key_env_var'])
+        if not api_key:
+            raise ValueError(f"Missing {llm['api_key_env_var']}; set it in the shell or .env")
+        response = self.session.post(f"{llm['api_base'].rstrip('/')}/responses", headers={'Authorization': f'Bearer {api_key}', 'Content-Type': 'application/json'}, json=payload, timeout=llm['timeout_sec'])
+        if not response.ok:
+            raise RuntimeError(f"OpenAI request failed {response.status_code}: {response.text[:2000]}")
+        return response.json()
+    def _parse_response(self, payload: dict[str, Any]) -> dict[str, Any]:
+        text = _extract_text(payload)
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise RuntimeError(f'model did not return JSON: {exc}: {text[:1000]}') from exc
+        if not isinstance(parsed, dict) or 'python_code' not in parsed:
+            raise RuntimeError('model JSON missing python_code')
+        return parsed
+    def _load_env(self) -> None:
+        if os.environ.get(self.config['llm']['api_key_env_var']):
+            return
+        env_path = Path.cwd() / '.env'
+        if not env_path.exists():
+            return
+        for line in env_path.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+class ReferenceAttemptProvider:
+    def __init__(self):
+        self.used = False
+    def next_attempt(self, problem: ProblemSpec, history: list[dict[str, Any]]) -> AttemptRecord | None:
+        if self.used:
+            return None
+        self.used = True
+        if problem.reference_solution_path is None:
+            raise ValueError(f'problem {problem.task_id} has no reference solution')
+        return AttemptRecord('reference_001', problem.task_id, 'reference', problem.reference_solution_path)
+
+def _extract_text(payload: dict[str, Any]) -> str:
+    for item in payload.get('output') or []:
+        if item.get('type') != 'message':
+            continue
+        for content in item.get('content') or []:
+            if content.get('type') == 'output_text':
+                return content.get('text', '')
+            if content.get('type') == 'refusal':
+                raise RuntimeError(f"model refused: {content.get('refusal', '')}")
+    if isinstance(payload.get('output_text'), str):
+        return payload['output_text']
+    raise RuntimeError('could not extract text from model response')
+
