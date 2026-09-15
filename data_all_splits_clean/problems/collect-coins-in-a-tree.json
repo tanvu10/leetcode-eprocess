@@ -1,0 +1,23 @@
+{
+  "case_count": 65,
+  "cases_path": "cases/collect-coins-in-a-tree.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().collectTheCoins",
+  "estimated_date": "2023-03-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There exists an undirected and unrooted tree with n nodes indexed from 0 to n - 1. You are given an integer n and a 2D integer array edges of length n - 1, where edges[i] = [ai, bi] indicates that there is an edge between nodes ai and bi in the tree. You are also given\u00a0an array coins of size n where coins[i] can be either 0 or 1, where 1 indicates the presence of a coin in the vertex i.\nInitially, you choose to start at any vertex in\u00a0the tree.\u00a0Then, you can perform\u00a0the following operations any number of times:\u00a0\n\nCollect all the coins that are at a distance of at most 2 from the current vertex, or\nMove to any adjacent vertex in the tree.\n\nFind the minimum number of edges you need to go through to collect all the coins and go back to the initial vertex.\nNote that if you pass an edge several times, you need to count it into the answer several times.\n\u00a0\nExample 1:\n\n\nInput: coins = [1,0,0,0,0,1], edges = [[0,1],[1,2],[2,3],[3,4],[4,5]]\nOutput: 2\nExplanation: Start at vertex 2, collect the coin at vertex 0, move to vertex 3, collect the coin at vertex 5 then move back to vertex 2.\n\nExample 2:\n\n\nInput: coins = [0,0,0,1,1,0,0,1], edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[5,6],[5,7]]\nOutput: 2\nExplanation: Start at vertex 0, collect the coins at vertices 4 and 3, move to vertex 2,  collect the coin at vertex 7, then move back to vertex 0.\n\n\u00a0\nConstraints:\n\nn == coins.length\n1 <= n <= 3 * 104\n0 <= coins[i] <= 1\nedges.length == n - 1\nedges[i].length == 2\n0 <= ai, bi < n\nai != bi\nedges represents a valid tree.\n\n",
+  "question_id": 2603,
+  "reference_solution_path": "reference_solutions/collect-coins-in-a-tree.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def collectTheCoins(self, coins: List[int], edges: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Tree",
+    "Graph",
+    "Topological Sort",
+    "Array"
+  ],
+  "task_id": "collect-coins-in-a-tree"
+}

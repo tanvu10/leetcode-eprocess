@@ -1,0 +1,21 @@
+{
+  "case_count": 87,
+  "cases_path": "cases/peak-index-in-a-mountain-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().peakIndexInMountainArray",
+  "estimated_date": "2018-06-17 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer mountain array arr of length n where the values increase to a peak element and then decrease.\nReturn the index of the peak element.\nYour task is to solve it in O(log(n)) time complexity.\n\u00a0\nExample 1:\n\nInput: arr = [0,1,0]\nOutput: 1\n\nExample 2:\n\nInput: arr = [0,2,1,0]\nOutput: 1\n\nExample 3:\n\nInput: arr = [0,10,5,2]\nOutput: 1\n\n\u00a0\nConstraints:\n\n3 <= arr.length <= 105\n0 <= arr[i] <= 106\narr is guaranteed to be a mountain array.\n\n",
+  "question_id": 852,
+  "reference_solution_path": "reference_solutions/peak-index-in-a-mountain-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def peakIndexInMountainArray(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search"
+  ],
+  "task_id": "peak-index-in-a-mountain-array"
+}

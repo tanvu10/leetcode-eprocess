@@ -1,0 +1,24 @@
+{
+  "case_count": 85,
+  "cases_path": "cases/matchsticks-to-square.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().makesquare",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array matchsticks where matchsticks[i] is the length of the ith matchstick. You want to use all the matchsticks to make one square. You should not break any stick, but you can link them up, and each matchstick must be used exactly one time.\nReturn true if you can make this square and false otherwise.\n\u00a0\nExample 1:\n\n\nInput: matchsticks = [1,1,2,2,2]\nOutput: true\nExplanation: You can form a square with length 2, one side of the square came two sticks with length 1.\n\nExample 2:\n\nInput: matchsticks = [3,3,3,3,4]\nOutput: false\nExplanation: You cannot find a way to form a square with all the matchsticks.\n\n\u00a0\nConstraints:\n\n1 <= matchsticks.length <= 15\n1 <= matchsticks[i] <= 108\n\n",
+  "question_id": 473,
+  "reference_solution_path": "reference_solutions/matchsticks-to-square.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def makesquare(self, matchsticks: List[int]) -> bool:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bitmask"
+  ],
+  "task_id": "matchsticks-to-square"
+}

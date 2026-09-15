@@ -1,0 +1,24 @@
+{
+  "case_count": 99,
+  "cases_path": "cases/word-abbreviation.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().wordsAbbreviation",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of distinct strings words, return the minimal possible abbreviations for every word.\nThe following are the rules for a string abbreviation:\n\nThe initial abbreviation for each word is: the first character, then the number of characters in between, followed by the last character.\nIf more than one word shares the same abbreviation, then perform the following operation:\n\t\nIncrease the prefix (characters in the first part) of each of their abbreviations by 1.\n\t\t\nFor example, say you start with the words [\"abcdef\",\"abndef\"] both initially abbreviated as \"a4f\". Then, a sequence of operations would be [\"a4f\",\"a4f\"] -> [\"ab3f\",\"ab3f\"] -> [\"abc2f\",\"abn2f\"].\n\n\nThis operation is repeated until every abbreviation is unique.\n\n\nAt the end, if an abbreviation did not make a word shorter, then keep it as the original word.\n\n\u00a0\nExample 1:\nInput: words = [\"like\",\"god\",\"internal\",\"me\",\"internet\",\"interval\",\"intension\",\"face\",\"intrusion\"]\nOutput: [\"l2e\",\"god\",\"internal\",\"me\",\"i6t\",\"interval\",\"inte4n\",\"f2e\",\"intr4n\"]\nExample 2:\nInput: words = [\"aa\",\"aaa\"]\nOutput: [\"aa\",\"aaa\"]\n\n\u00a0\nConstraints:\n\n1 <= words.length <= 400\n2 <= words[i].length <= 400\nwords[i] consists of lowercase English letters.\nAll the strings of words are unique.\n\n",
+  "question_id": 527,
+  "reference_solution_path": "reference_solutions/word-abbreviation.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def wordsAbbreviation(self, words: List[str]) -> List[str]:\n        ",
+  "tags": [
+    "Greedy",
+    "Trie",
+    "Array",
+    "String",
+    "Sorting"
+  ],
+  "task_id": "word-abbreviation"
+}

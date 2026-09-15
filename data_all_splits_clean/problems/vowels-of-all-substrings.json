@@ -1,0 +1,23 @@
+{
+  "case_count": 80,
+  "cases_path": "cases/vowels-of-all-substrings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countVowels",
+  "estimated_date": "2021-11-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string word, return the sum of the number of vowels ('a', 'e', 'i', 'o', and 'u') in every substring of word.\nA substring is a contiguous (non-empty) sequence of characters within a string.\nNote: Due to the large constraints, the answer may not fit in a signed 32-bit integer. Please be careful during the calculations.\n\u00a0\nExample 1:\n\nInput: word = \"aba\"\nOutput: 6\nExplanation: \nAll possible substrings are: \"a\", \"ab\", \"aba\", \"b\", \"ba\", and \"a\".\n- \"b\" has 0 vowels in it\n- \"a\", \"ab\", \"ba\", and \"a\" have 1 vowel each\n- \"aba\" has 2 vowels in it\nHence, the total sum of vowels = 0 + 1 + 1 + 1 + 1 + 2 = 6. \n\nExample 2:\n\nInput: word = \"abc\"\nOutput: 3\nExplanation: \nAll possible substrings are: \"a\", \"ab\", \"abc\", \"b\", \"bc\", and \"c\".\n- \"a\", \"ab\", and \"abc\" have 1 vowel each\n- \"b\", \"bc\", and \"c\" have 0 vowels each\nHence, the total sum of vowels = 1 + 1 + 1 + 0 + 0 + 0 = 3.\n\nExample 3:\n\nInput: word = \"ltcd\"\nOutput: 0\nExplanation: There are no vowels in any substring of \"ltcd\".\n\n\u00a0\nConstraints:\n\n1 <= word.length <= 105\nword consists of lowercase English letters.\n\n",
+  "question_id": 2063,
+  "reference_solution_path": "reference_solutions/vowels-of-all-substrings.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countVowels(self, word: str) -> int:\n        ",
+  "tags": [
+    "Math",
+    "String",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "task_id": "vowels-of-all-substrings"
+}

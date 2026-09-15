@@ -1,0 +1,20 @@
+{
+  "case_count": 165,
+  "cases_path": "cases/non-decreasing-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().checkPossibility",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array nums with n integers, your task is to check if it could become non-decreasing by modifying at most one element.\nWe define an array is non-decreasing if nums[i] <= nums[i + 1] holds for every i (0-based) such that (0 <= i <= n - 2).\n\u00a0\nExample 1:\n\nInput: nums = [4,2,3]\nOutput: true\nExplanation: You could modify the first 4 to 1 to get a non-decreasing array.\n\nExample 2:\n\nInput: nums = [4,2,1]\nOutput: false\nExplanation: You cannot get a non-decreasing array by modifying at most one element.\n\n\u00a0\nConstraints:\n\nn == nums.length\n1 <= n <= 104\n-105 <= nums[i] <= 105\n\n",
+  "question_id": 665,
+  "reference_solution_path": "reference_solutions/non-decreasing-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkPossibility(self, nums: List[int]) -> bool:\n        ",
+  "tags": [
+    "Array"
+  ],
+  "task_id": "non-decreasing-array"
+}

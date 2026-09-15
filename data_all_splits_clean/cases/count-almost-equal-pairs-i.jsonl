@@ -1,0 +1,123 @@
+{"assertion": "assert candidate(nums=[111, 222, 333, 444, 555, 666, 777, 888, 999]) == 0", "case_id": "case_0001", "metadata": {"source_index": 0}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 111, 1001, 1100]) == 5", "case_id": "case_0002", "metadata": {"source_index": 1}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12, 21, 13, 31, 14]) == 2", "case_id": "case_0003", "metadata": {"source_index": 2}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12, 21, 13, 31, 23, 32, 45, 54]) == 4", "case_id": "case_0004", "metadata": {"source_index": 3}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999999, 99999, 9999, 999, 99, 9]) == 0", "case_id": "case_0005", "metadata": {"source_index": 4}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 1", "case_id": "case_0006", "metadata": {"source_index": 5}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 213, 231, 312, 132]) == 9", "case_id": "case_0007", "metadata": {"source_index": 6}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2134, 3412]) == 1", "case_id": "case_0008", "metadata": {"source_index": 7}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[5, 55, 555, 5555]) == 0", "case_id": "case_0009", "metadata": {"source_index": 8}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10, 100, 1000]) == 3", "case_id": "case_0010", "metadata": {"source_index": 9}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1111, 1112, 1121, 1211, 2111]) == 6", "case_id": "case_0011", "metadata": {"source_index": 10}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2341, 3412, 4123, 1423, 1324, 2413, 2134, 3421, 3124, 1342, 2431, 4312, 4213, 1243, 1432, 2143, 2314, 3214, 3142, 4132, 3241, 4231]) == 72", "case_id": "case_0012", "metadata": {"source_index": 11}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999, 9999, 99999, 999999]) == 0", "case_id": "case_0013", "metadata": {"source_index": 12}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 231, 123, 132, 213]) == 10", "case_id": "case_0014", "metadata": {"source_index": 13}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[456, 654, 465, 546, 564, 645]) == 9", "case_id": "case_0015", "metadata": {"source_index": 14}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12, 21, 34, 43, 56, 65]) == 3", "case_id": "case_0016", "metadata": {"source_index": 15}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) == 1", "case_id": "case_0017", "metadata": {"source_index": 16}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12, 21, 13, 31, 14, 41]) == 3", "case_id": "case_0018", "metadata": {"source_index": 17}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12, 21, 34, 43, 56]) == 2", "case_id": "case_0019", "metadata": {"source_index": 18}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[3, 12, 30, 17, 21]) == 2", "case_id": "case_0020", "metadata": {"source_index": 19}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[11, 22, 33, 44, 55, 66, 77, 88, 99]) == 0", "case_id": "case_0021", "metadata": {"source_index": 20}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 231, 132, 213, 312]) == 9", "case_id": "case_0022", "metadata": {"source_index": 21}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2134, 3412, 1423, 2314]) == 2", "case_id": "case_0023", "metadata": {"source_index": 22}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 231]) == 0", "case_id": "case_0024", "metadata": {"source_index": 23}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1]) == 10", "case_id": "case_0025", "metadata": {"source_index": 24}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10, 100, 1000, 10000]) == 6", "case_id": "case_0026", "metadata": {"source_index": 25}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100, 101, 110, 111]) == 1", "case_id": "case_0027", "metadata": {"source_index": 26}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 3214, 2341]) == 2", "case_id": "case_0028", "metadata": {"source_index": 27}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 213, 132, 231, 312]) == 9", "case_id": "case_0029", "metadata": {"source_index": 28}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1000, 1001, 1010, 1100, 10, 1]) == 6", "case_id": "case_0030", "metadata": {"source_index": 29}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 123654, 456321, 213456, 345612, 564321]) == 4", "case_id": "case_0031", "metadata": {"source_index": 30}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10203, 30201, 20301, 20103, 30102, 10302, 12300, 12003]) == 12", "case_id": "case_0032", "metadata": {"source_index": 31}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 456789, 978654, 897654, 765432]) == 2", "case_id": "case_0033", "metadata": {"source_index": 32}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 11, 111, 1001, 1010]) == 8", "case_id": "case_0034", "metadata": {"source_index": 33}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 54321, 21435, 35421, 42153, 51324]) == 1", "case_id": "case_0035", "metadata": {"source_index": 34}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 1001, 1010, 1100, 10001]) == 10", "case_id": "case_0036", "metadata": {"source_index": 35}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 987645, 987564, 987546, 987465, 987456]) == 9", "case_id": "case_0037", "metadata": {"source_index": 36}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111222, 222111, 112211, 211211, 122111, 112121]) == 4", "case_id": "case_0038", "metadata": {"source_index": 37}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 234561, 345612, 456123, 561234, 612345]) == 0", "case_id": "case_0039", "metadata": {"source_index": 38}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456789, 987654321, 918273645, 543216789, 132456789, 123465789]) == 2", "case_id": "case_0040", "metadata": {"source_index": 39}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999, 899, 989, 998, 889, 898]) == 4", "case_id": "case_0041", "metadata": {"source_index": 40}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 231, 132, 213, 312, 123, 321, 231, 132, 213, 312]) == 42", "case_id": "case_0042", "metadata": {"source_index": 41}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10203, 30201, 20301, 10302, 20103, 32100]) == 6", "case_id": "case_0043", "metadata": {"source_index": 42}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1122, 2211, 1221, 2112, 2121, 1212]) == 12", "case_id": "case_0044", "metadata": {"source_index": 43}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234567, 7654321, 6543217, 5432176, 4321765, 3217654, 2176543, 1765432]) == 0", "case_id": "case_0045", "metadata": {"source_index": 44}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111222, 222111, 121221, 212112, 112212, 212211]) == 7", "case_id": "case_0046", "metadata": {"source_index": 45}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1002, 2001, 1020, 2010, 1200, 2100, 20001, 10002]) == 12", "case_id": "case_0047", "metadata": {"source_index": 46}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111111, 222222, 333333, 444444, 555555, 666666]) == 0", "case_id": "case_0048", "metadata": {"source_index": 47}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 456789, 876549, 765498, 654987, 549876, 498765, 987654]) == 1", "case_id": "case_0049", "metadata": {"source_index": 48}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 126543, 342156, 564321, 213456]) == 2", "case_id": "case_0050", "metadata": {"source_index": 49}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111222, 222111, 122122, 211221, 221122, 121222, 222121, 122211]) == 7", "case_id": "case_0051", "metadata": {"source_index": 50}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456789, 987654321, 234567891, 198765432, 345678912, 219876543]) == 0", "case_id": "case_0052", "metadata": {"source_index": 51}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111111, 111112, 111121, 111211, 112111, 121111, 211111]) == 15", "case_id": "case_0053", "metadata": {"source_index": 52}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[112233, 332211, 221133, 132211, 312211]) == 1", "case_id": "case_0054", "metadata": {"source_index": 53}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 3412, 2143, 1324, 2413]) == 4", "case_id": "case_0055", "metadata": {"source_index": 54}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[567, 675, 756, 576, 657, 765, 123, 321, 213, 231, 312, 132]) == 18", "case_id": "case_0056", "metadata": {"source_index": 55}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 54321, 13245, 24135, 35142, 42153, 53214]) == 1", "case_id": "case_0057", "metadata": {"source_index": 56}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999999, 99999, 9999, 999, 99, 9]) == 0", "case_id": "case_0058", "metadata": {"source_index": 57}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[11112222, 22221111, 12121212, 21212121, 11221122]) == 0", "case_id": "case_0059", "metadata": {"source_index": 58}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10001, 10010, 10100, 11000, 10001, 10010]) == 15", "case_id": "case_0060", "metadata": {"source_index": 59}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 54321, 43215, 32154, 21543, 15432, 51432, 41532, 31542, 21543, 14532, 54132, 45132, 35142, 25143, 15243, 51243, 41253, 31254, 21254]) == 25", "case_id": "case_0061", "metadata": {"source_index": 60}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2134, 3421, 2341, 4123, 1423, 3241]) == 8", "case_id": "case_0062", "metadata": {"source_index": 61}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 897654, 789654, 678954, 567894, 456789, 956784, 985674, 987564]) == 5", "case_id": "case_0063", "metadata": {"source_index": 62}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 123546, 654123, 123465, 654312, 125346, 653124]) == 6", "case_id": "case_0064", "metadata": {"source_index": 63}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 123457, 123465, 123546, 124356, 123645, 125346, 132456, 124536, 134256]) == 12", "case_id": "case_0065", "metadata": {"source_index": 64}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 54321, 23415, 31425, 42135, 15234, 51432, 21453]) == 0", "case_id": "case_0066", "metadata": {"source_index": 65}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[54321, 45321, 35421, 25431, 15432, 54231, 54312, 54132, 52431, 53421]) == 13", "case_id": "case_0067", "metadata": {"source_index": 66}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999999, 111222, 222111, 333444, 444333, 555666]) == 0", "case_id": "case_0068", "metadata": {"source_index": 67}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101010, 101100, 110010, 100110, 101001, 110100, 100101, 110001, 100011, 100101]) == 31", "case_id": "case_0069", "metadata": {"source_index": 68}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 234561, 165432, 345612, 126543]) == 0", "case_id": "case_0070", "metadata": {"source_index": 69}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 456789, 876954, 769854, 678945, 954876]) == 0", "case_id": "case_0071", "metadata": {"source_index": 70}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1001, 1010, 1100, 10010, 10100]) == 6", "case_id": "case_0072", "metadata": {"source_index": 71}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100, 10, 1, 110, 11, 101, 1110, 1101, 1011, 111]) == 12", "case_id": "case_0073", "metadata": {"source_index": 72}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111, 222, 333, 444, 555, 666, 777, 888, 999, 101]) == 0", "case_id": "case_0074", "metadata": {"source_index": 73}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 2341, 3412, 4123, 1423, 2143]) == 3", "case_id": "case_0075", "metadata": {"source_index": 74}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 123465, 124356, 132456, 213456]) == 4", "case_id": "case_0076", "metadata": {"source_index": 75}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100101, 101001, 110010, 110100, 101100, 100110]) == 10", "case_id": "case_0077", "metadata": {"source_index": 76}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 1001, 1010, 1100, 1]) == 8", "case_id": "case_0078", "metadata": {"source_index": 77}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101010, 202020, 303030, 404040, 505050, 606060]) == 0", "case_id": "case_0079", "metadata": {"source_index": 78}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 564321, 456321, 345621, 234561, 123465, 654312]) == 4", "case_id": "case_0080", "metadata": {"source_index": 79}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 23451, 34512, 45123, 51234, 21345, 13245, 12435, 12354, 12345]) == 9", "case_id": "case_0081", "metadata": {"source_index": 80}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456789, 987654321, 876543219, 192837465, 219876543, 345678192, 465789321, 578912346, 689123457, 791234568]) == 0", "case_id": "case_0082", "metadata": {"source_index": 81}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 2341, 4321, 3421, 2143, 3214]) == 4", "case_id": "case_0083", "metadata": {"source_index": 82}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[102, 201, 120, 210, 10, 1]) == 5", "case_id": "case_0084", "metadata": {"source_index": 83}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 54321, 13524, 24153, 35412, 41235]) == 0", "case_id": "case_0085", "metadata": {"source_index": 84}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111111, 111112, 111121, 111211, 112111, 121111]) == 10", "case_id": "case_0086", "metadata": {"source_index": 85}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1000002, 2000010, 1000200, 2001000, 1020000, 2100000, 2000001, 1000012]) == 10", "case_id": "case_0087", "metadata": {"source_index": 86}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 123465, 123546, 124356]) == 3", "case_id": "case_0088", "metadata": {"source_index": 87}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[112233, 332211, 221133, 123321, 213123, 321321, 312132, 231231]) == 1", "case_id": "case_0089", "metadata": {"source_index": 88}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101010, 101100, 110010, 110100, 100110, 100101]) == 11", "case_id": "case_0090", "metadata": {"source_index": 89}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100001, 100010, 100100, 101000, 110000, 1]) == 10", "case_id": "case_0091", "metadata": {"source_index": 90}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999, 989, 998, 899, 988, 889]) == 4", "case_id": "case_0092", "metadata": {"source_index": 91}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111222, 222111, 112212, 221121, 121122]) == 4", "case_id": "case_0093", "metadata": {"source_index": 92}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 456789, 986754, 457689, 987564, 456879]) == 4", "case_id": "case_0094", "metadata": {"source_index": 93}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 234561, 345612, 456123, 561234, 612345, 162345, 126345, 123645, 123465]) == 5", "case_id": "case_0095", "metadata": {"source_index": 94}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[12345, 23451, 34512, 45123, 51234, 15234]) == 1", "case_id": "case_0096", "metadata": {"source_index": 95}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 876549, 765489, 654789, 546789]) == 0", "case_id": "case_0097", "metadata": {"source_index": 96}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[112233, 331122, 223311, 113322, 221133, 332211]) == 0", "case_id": "case_0098", "metadata": {"source_index": 97}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101010, 100101, 101100, 110010, 110100, 111000]) == 10", "case_id": "case_0099", "metadata": {"source_index": 98}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 1423, 2143, 3124, 2314, 1342, 3412, 4132, 4213]) == 0", "case_id": "case_0100", "metadata": {"source_index": 99}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1000001, 1000010, 1000100, 1001000, 1010000, 1100000]) == 15", "case_id": "case_0101", "metadata": {"source_index": 100}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 1001, 1010, 1100]) == 8", "case_id": "case_0102", "metadata": {"source_index": 101}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[101, 110, 1001, 1010, 1100]) == 8", "case_id": "case_0103", "metadata": {"source_index": 102}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1001, 1100, 1010, 1001, 1101, 1110]) == 7", "case_id": "case_0104", "metadata": {"source_index": 103}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 3412, 2143, 2314, 4123]) == 2", "case_id": "case_0105", "metadata": {"source_index": 104}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1, 10, 100, 1000, 10000, 100000]) == 15", "case_id": "case_0106", "metadata": {"source_index": 105}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1112, 1211, 2111, 1121, 2211, 2121, 1221]) == 9", "case_id": "case_0107", "metadata": {"source_index": 106}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 321, 213, 132, 231, 312, 111, 222, 333, 444]) == 9", "case_id": "case_0108", "metadata": {"source_index": 107}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123, 213, 321, 132, 231, 312, 456, 546, 465, 564, 645, 654]) == 18", "case_id": "case_0109", "metadata": {"source_index": 108}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2341, 1423, 3142]) == 1", "case_id": "case_0110", "metadata": {"source_index": 109}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100, 1000, 10000, 100000, 1000000]) == 10", "case_id": "case_0111", "metadata": {"source_index": 110}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[10000001, 10000010, 10000100, 10001000, 10010000, 10100000, 11000000, 20000001]) == 21", "case_id": "case_0112", "metadata": {"source_index": 111}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[111111, 111112, 111121, 111211, 112111, 121111]) == 10", "case_id": "case_0113", "metadata": {"source_index": 112}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234567, 7654321, 2314567, 3546721, 4678901, 5789012]) == 0", "case_id": "case_0114", "metadata": {"source_index": 113}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[100001, 100100, 101000, 110000, 100010, 100110]) == 10", "case_id": "case_0115", "metadata": {"source_index": 114}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[987654, 456789, 654321, 789654, 897654, 567894]) == 2", "case_id": "case_0116", "metadata": {"source_index": 115}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 4321, 2143, 3412, 1342, 2413, 4123, 3214, 2341, 4231]) == 11", "case_id": "case_0117", "metadata": {"source_index": 116}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[11112, 21111, 12111, 11211, 11121, 11111]) == 10", "case_id": "case_0118", "metadata": {"source_index": 117}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1001, 1010, 1100, 1, 10, 100, 101, 11, 111, 1111]) == 11", "case_id": "case_0119", "metadata": {"source_index": 118}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456, 654321, 123654, 123456, 654123, 126543]) == 4", "case_id": "case_0120", "metadata": {"source_index": 119}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[999999, 888888, 777777, 666666, 555555, 444444, 333333]) == 0", "case_id": "case_0121", "metadata": {"source_index": 120}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[123456789, 987654321, 897654321, 789654321, 654321789, 543216789]) == 2", "case_id": "case_0122", "metadata": {"source_index": 121}, "task_id": "count-almost-equal-pairs-i"}
+{"assertion": "assert candidate(nums=[1234, 1324, 2134, 2314, 3124, 3214, 4123, 4213, 4312, 4321]) == 17", "case_id": "case_0123", "metadata": {"source_index": 122}, "task_id": "count-almost-equal-pairs-i"}

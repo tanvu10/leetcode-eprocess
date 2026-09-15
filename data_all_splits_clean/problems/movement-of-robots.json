@@ -1,0 +1,23 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/movement-of-robots.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().sumDistance",
+  "estimated_date": "2023-06-04 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Some robots are standing on an infinite number line with their initial coordinates given by a 0-indexed integer array nums and will start moving once given the command to move. The robots will move a unit distance each second.\nYou are given a string s denoting the direction in which robots will move on command. 'L' means the robot will move towards the left side or negative side of the number line, whereas 'R' means the robot will move towards the right side or positive side of the number line.\nIf two robots collide, they will start moving in opposite directions.\nReturn the sum of distances between all the\u00a0pairs of robots d seconds after\u00a0the command. Since the sum can be very large, return it modulo 109 + 7.\nNote: \n\nFor two robots at the index i and j, pair (i,j) and pair (j,i) are considered the same pair.\nWhen robots collide, they instantly change their directions without wasting any time.\nCollision happens\u00a0when two robots share the same place in a\u00a0moment.\n\t\nFor example, if a robot is positioned in 0 going to the right and another is positioned in 2 going to the left, the next second they'll be both in 1 and they will change direction and the next second the first one will be in 0, heading left, and another will be in 2, heading right.\nFor example,\u00a0if a robot is positioned in 0 going to the right and another is positioned in 1\u00a0going to the left, the next second the first one will be in 0, heading left, and another will be in 1, heading right.\n\n\n\n\u00a0\nExample 1:\n\nInput: nums = [-2,0,2], s = \"RLL\", d = 3\nOutput: 8\nExplanation: \nAfter 1 second, the positions are [-1,-1,1]. Now, the robot at index 0 will move left, and the robot at index 1 will move right.\nAfter 2 seconds, the positions are [-2,0,0]. Now, the robot at index 1 will move left, and the robot at index 2 will move right.\nAfter 3 seconds, the positions are [-3,-1,1].\nThe distance between the robot at index 0 and 1 is abs(-3 - (-1)) = 2.\nThe distance between the robot at index 0 and 2 is abs(-3 - 1) = 4.\nThe distance between the robot at index 1 and 2 is abs(-1 - 1) = 2.\nThe sum of the pairs of all distances = 2 + 4 + 2 = 8.\n\nExample 2:\n\nInput: nums = [1,0], s = \"RL\", d = 2\nOutput: 5\nExplanation: \nAfter 1 second, the positions are [2,-1].\nAfter 2 seconds, the positions are [3,-2].\nThe distance between the two robots is abs(-2 - 3) = 5.\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 105\n-2 * 109\u00a0<= nums[i] <= 2 * 109\n0 <= d <= 109\nnums.length == s.length\u00a0\ns consists of 'L' and 'R' only\nnums[i]\u00a0will be unique.\n\n",
+  "question_id": 2731,
+  "reference_solution_path": "reference_solutions/movement-of-robots.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def sumDistance(self, nums: List[int], s: str, d: int) -> int:\n        ",
+  "tags": [
+    "Brainteaser",
+    "Array",
+    "Prefix Sum",
+    "Sorting"
+  ],
+  "task_id": "movement-of-robots"
+}

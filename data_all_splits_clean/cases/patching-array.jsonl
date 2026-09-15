@@ -1,0 +1,105 @@
+{"assertion": "assert candidate(nums=[1, 2, 8], n=8) == 1", "case_id": "case_0001", "metadata": {"source_index": 0}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1], n=2) == 1", "case_id": "case_0002", "metadata": {"source_index": 1}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[], n=8) == 4", "case_id": "case_0003", "metadata": {"source_index": 2}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[], n=7) == 3", "case_id": "case_0004", "metadata": {"source_index": 3}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 13], n=30) == 2", "case_id": "case_0005", "metadata": {"source_index": 4}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 13, 43], n=100) == 2", "case_id": "case_0006", "metadata": {"source_index": 5}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], n=2047) == 0", "case_id": "case_0007", "metadata": {"source_index": 6}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 5, 7], n=15) == 1", "case_id": "case_0008", "metadata": {"source_index": 7}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10], n=20) == 2", "case_id": "case_0009", "metadata": {"source_index": 8}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3], n=6) == 1", "case_id": "case_0010", "metadata": {"source_index": 9}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 8], n=10) == 1", "case_id": "case_0011", "metadata": {"source_index": 10}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], n=55) == 0", "case_id": "case_0012", "metadata": {"source_index": 11}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1], n=1) == 0", "case_id": "case_0013", "metadata": {"source_index": 12}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 4, 5], n=15) == 0", "case_id": "case_0014", "metadata": {"source_index": 13}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 2], n=5) == 0", "case_id": "case_0015", "metadata": {"source_index": 14}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 9, 27, 81, 243, 729], n=10000) == 9", "case_id": "case_0016", "metadata": {"source_index": 15}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 13, 40, 100], n=1000) == 6", "case_id": "case_0017", "metadata": {"source_index": 16}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1], n=10) == 1", "case_id": "case_0018", "metadata": {"source_index": 17}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1000000000], n=2000000000) == 29", "case_id": "case_0019", "metadata": {"source_index": 18}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 13, 43], n=100) == 2", "case_id": "case_0020", "metadata": {"source_index": 19}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 6, 12, 24, 48, 96, 192, 384, 768], n=1024) == 0", "case_id": "case_0021", "metadata": {"source_index": 20}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], n=500) == 3", "case_id": "case_0022", "metadata": {"source_index": 21}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 9, 16, 25, 36], n=500) == 5", "case_id": "case_0023", "metadata": {"source_index": 22}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 6, 18, 54, 162], n=500) == 6", "case_id": "case_0024", "metadata": {"source_index": 23}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20], n=30) == 2", "case_id": "case_0025", "metadata": {"source_index": 24}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 100, 10000, 1000000], n=2000000) == 18", "case_id": "case_0026", "metadata": {"source_index": 25}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29], n=100) == 1", "case_id": "case_0027", "metadata": {"source_index": 26}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095], n=8000) == 3", "case_id": "case_0028", "metadata": {"source_index": 27}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536], n=1000000) == 3", "case_id": "case_0029", "metadata": {"source_index": 28}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20, 50, 100], n=500) == 5", "case_id": "case_0030", "metadata": {"source_index": 29}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 5, 7], n=23) == 2", "case_id": "case_0031", "metadata": {"source_index": 30}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 10, 100, 1000, 10000], n=100000) == 13", "case_id": "case_0032", "metadata": {"source_index": 31}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32], n=1000) == 4", "case_id": "case_0033", "metadata": {"source_index": 32}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 2, 5], n=21) == 1", "case_id": "case_0034", "metadata": {"source_index": 33}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50, 100, 200, 500], n=1000) == 4", "case_id": "case_0035", "metadata": {"source_index": 34}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 7, 11, 13], n=100) == 2", "case_id": "case_0036", "metadata": {"source_index": 35}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 8, 32, 128], n=1024) == 6", "case_id": "case_0037", "metadata": {"source_index": 36}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 10, 100, 1000, 10000, 100000], n=1000000) == 15", "case_id": "case_0038", "metadata": {"source_index": 37}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 5, 10, 20, 50, 100, 200, 500, 1000], n=10000) == 6", "case_id": "case_0039", "metadata": {"source_index": 38}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], n=2048) == 1", "case_id": "case_0040", "metadata": {"source_index": 39}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], n=1000) == 7", "case_id": "case_0041", "metadata": {"source_index": 40}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 9], n=50) == 4", "case_id": "case_0042", "metadata": {"source_index": 41}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[5, 8, 15], n=50) == 4", "case_id": "case_0043", "metadata": {"source_index": 42}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], n=100) == 0", "case_id": "case_0044", "metadata": {"source_index": 43}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096], n=8192) == 1", "case_id": "case_0045", "metadata": {"source_index": 44}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 5, 10, 20, 50, 100, 250, 500, 1000], n=2000) == 3", "case_id": "case_0046", "metadata": {"source_index": 45}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], n=2048) == 1", "case_id": "case_0047", "metadata": {"source_index": 46}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512], n=1024) == 1", "case_id": "case_0048", "metadata": {"source_index": 47}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 8, 16, 32, 64, 128], n=256) == 2", "case_id": "case_0049", "metadata": {"source_index": 48}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 5, 11, 21], n=100) == 2", "case_id": "case_0050", "metadata": {"source_index": 49}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10], n=19) == 2", "case_id": "case_0051", "metadata": {"source_index": 50}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50, 100], n=10000) == 9", "case_id": "case_0052", "metadata": {"source_index": 51}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 25, 50, 100], n=1000) == 6", "case_id": "case_0053", "metadata": {"source_index": 52}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20, 25], n=50) == 2", "case_id": "case_0054", "metadata": {"source_index": 53}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 4, 6, 8], n=20) == 1", "case_id": "case_0055", "metadata": {"source_index": 54}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], n=2047) == 0", "case_id": "case_0056", "metadata": {"source_index": 55}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144], n=200) == 0", "case_id": "case_0057", "metadata": {"source_index": 56}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512], n=1024) == 1", "case_id": "case_0058", "metadata": {"source_index": 57}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 9, 27, 81], n=243) == 5", "case_id": "case_0059", "metadata": {"source_index": 58}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 6, 9, 18, 27, 54, 81, 162, 243, 486, 729, 1458, 2187, 4374, 6561, 13122, 19683, 39366], n=50000) == 0", "case_id": "case_0060", "metadata": {"source_index": 59}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 13, 36, 104, 284, 780, 2184, 5964, 16216, 43792, 118764, 319524, 866208, 2359608, 6336584, 17335296, 46832600, 127132960, 341754864], n=1000000000) == 15", "case_id": "case_0061", "metadata": {"source_index": 60}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024], n=1023) == 0", "case_id": "case_0062", "metadata": {"source_index": 61}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 6, 18, 54, 162], n=1000) == 7", "case_id": "case_0063", "metadata": {"source_index": 62}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 25, 50, 100, 200, 500, 1000], n=1500) == 4", "case_id": "case_0064", "metadata": {"source_index": 63}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536], n=100000000) == 10", "case_id": "case_0065", "metadata": {"source_index": 64}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, 2731, 5461, 10922, 21845], n=100000) == 2", "case_id": "case_0066", "metadata": {"source_index": 65}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 9, 27, 81], n=200) == 4", "case_id": "case_0067", "metadata": {"source_index": 66}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20, 25, 50], n=100) == 2", "case_id": "case_0068", "metadata": {"source_index": 67}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20, 25], n=100) == 3", "case_id": "case_0069", "metadata": {"source_index": 68}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 9, 27, 81, 243, 729], n=1000000) == 15", "case_id": "case_0070", "metadata": {"source_index": 69}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 4, 8, 16, 32, 64, 128], n=1000) == 3", "case_id": "case_0071", "metadata": {"source_index": 70}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 8, 16], n=31) == 1", "case_id": "case_0072", "metadata": {"source_index": 71}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 7, 15, 31], n=1000) == 6", "case_id": "case_0073", "metadata": {"source_index": 72}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1], n=10) == 1", "case_id": "case_0074", "metadata": {"source_index": 73}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], n=10) == 0", "case_id": "case_0075", "metadata": {"source_index": 74}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 6], n=14) == 2", "case_id": "case_0076", "metadata": {"source_index": 75}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 6, 18, 54, 162], n=500) == 5", "case_id": "case_0077", "metadata": {"source_index": 76}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 4, 8, 16, 32, 64, 128, 256, 512], n=1023) == 1", "case_id": "case_0078", "metadata": {"source_index": 77}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50], n=1000) == 6", "case_id": "case_0079", "metadata": {"source_index": 78}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], n=20) == 1", "case_id": "case_0080", "metadata": {"source_index": 79}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[3, 7, 11, 15, 19], n=50) == 2", "case_id": "case_0081", "metadata": {"source_index": 80}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50, 100, 200, 500, 1000], n=1500) == 4", "case_id": "case_0082", "metadata": {"source_index": 81}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 5, 7, 9, 11, 13, 15, 17, 19], n=100) == 1", "case_id": "case_0083", "metadata": {"source_index": 82}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 6, 24, 120], n=720) == 6", "case_id": "case_0084", "metadata": {"source_index": 83}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50, 100], n=200) == 3", "case_id": "case_0085", "metadata": {"source_index": 84}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 6, 12, 24, 48, 96], n=1024) == 3", "case_id": "case_0086", "metadata": {"source_index": 85}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 5, 7, 9], n=20) == 1", "case_id": "case_0087", "metadata": {"source_index": 86}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], n=10) == 0", "case_id": "case_0088", "metadata": {"source_index": 87}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 2, 4, 8, 16], n=31) == 0", "case_id": "case_0089", "metadata": {"source_index": 88}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 3, 5, 7, 11, 13, 17, 19, 23], n=100) == 0", "case_id": "case_0090", "metadata": {"source_index": 89}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[10, 20, 30, 40, 50], n=150) == 4", "case_id": "case_0091", "metadata": {"source_index": 90}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 3, 6, 7, 8, 10], n=50) == 2", "case_id": "case_0092", "metadata": {"source_index": 91}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 7, 15, 31, 63], n=127) == 2", "case_id": "case_0093", "metadata": {"source_index": 92}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 2, 3, 3, 5, 8, 13, 21, 34], n=100) == 1", "case_id": "case_0094", "metadata": {"source_index": 93}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], n=20) == 0", "case_id": "case_0095", "metadata": {"source_index": 94}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[2, 4, 8, 16, 32], n=1024) == 6", "case_id": "case_0096", "metadata": {"source_index": 95}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[3, 7, 15, 31, 63, 127], n=255) == 3", "case_id": "case_0097", "metadata": {"source_index": 96}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 3, 5, 7, 9], n=50) == 2", "case_id": "case_0098", "metadata": {"source_index": 97}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 7, 15, 31, 63, 127], n=200) == 3", "case_id": "case_0099", "metadata": {"source_index": 98}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 4, 10, 20, 50, 100], n=200) == 3", "case_id": "case_0100", "metadata": {"source_index": 99}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 5, 10, 20, 50, 100], n=1000) == 6", "case_id": "case_0101", "metadata": {"source_index": 100}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16, 32], n=1023) == 4", "case_id": "case_0102", "metadata": {"source_index": 101}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 5, 10, 20, 50, 100], n=1000) == 5", "case_id": "case_0103", "metadata": {"source_index": 102}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 5, 10, 25, 50], n=100) == 2", "case_id": "case_0104", "metadata": {"source_index": 103}, "task_id": "patching-array"}
+{"assertion": "assert candidate(nums=[1, 2, 4, 8, 16], n=31) == 0", "case_id": "case_0105", "metadata": {"source_index": 104}, "task_id": "patching-array"}

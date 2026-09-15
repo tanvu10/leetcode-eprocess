@@ -1,0 +1,27 @@
+{
+  "case_count": 92,
+  "cases_path": "cases/top-k-frequent-words.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().topKFrequent",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of strings words and an integer k, return the k most frequent strings.\nReturn the answer sorted by the frequency from highest to lowest. Sort the words with the same frequency by their lexicographical order.\n\u00a0\nExample 1:\n\nInput: words = [\"i\",\"love\",\"leetcode\",\"i\",\"love\",\"coding\"], k = 2\nOutput: [\"i\",\"love\"]\nExplanation: \"i\" and \"love\" are the two most frequent words.\nNote that \"i\" comes before \"love\" due to a lower alphabetical order.\n\nExample 2:\n\nInput: words = [\"the\",\"day\",\"is\",\"sunny\",\"the\",\"the\",\"the\",\"sunny\",\"is\",\"is\"], k = 4\nOutput: [\"the\",\"is\",\"sunny\",\"day\"]\nExplanation: \"the\", \"is\", \"sunny\" and \"day\" are the four most frequent words, with the number of occurrence being 4, 3, 2 and 1 respectively.\n\n\u00a0\nConstraints:\n\n1 <= words.length <= 500\n1 <= words[i].length <= 10\nwords[i] consists of lowercase English letters.\nk is in the range [1, The number of unique words[i]]\n\n\u00a0\nFollow-up: Could you solve it in O(n log(k)) time and O(n) extra space?\n",
+  "question_id": 692,
+  "reference_solution_path": "reference_solutions/top-k-frequent-words.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def topKFrequent(self, words: List[str], k: int) -> List[str]:\n        ",
+  "tags": [
+    "Trie",
+    "Array",
+    "Hash Table",
+    "String",
+    "Bucket Sort",
+    "Counting",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "top-k-frequent-words"
+}

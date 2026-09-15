@@ -1,0 +1,23 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/minimum-time-to-visit-disappearing-nodes.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumTime",
+  "estimated_date": "2024-04-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is an undirected graph of n nodes. You are given a 2D array edges, where edges[i] = [ui, vi, lengthi] describes an edge between node ui and node vi with a traversal time of lengthi units.\nAdditionally, you are given an array disappear, where disappear[i] denotes the time when the node i disappears from the graph and you won't be able to visit it.\nNote\u00a0that the graph might be disconnected and might contain multiple edges.\nReturn the array answer, with answer[i] denoting the minimum units of time required to reach node i from node 0. If node i is unreachable from node 0 then answer[i] is -1.\n\u00a0\nExample 1:\n\nInput: n = 3, edges = [[0,1,2],[1,2,1],[0,2,4]], disappear = [1,1,5]\nOutput: [0,-1,4]\nExplanation:\n\nWe are starting our journey from node 0, and our goal is to find the minimum time required to reach each node before it disappears.\n\nFor node 0, we don't need any time as it is our starting point.\nFor node 1, we need at least 2 units of time to traverse edges[0]. Unfortunately, it disappears at that moment, so we won't be able to visit it.\nFor node 2, we need at least 4 units of time to traverse edges[2].\n\n\nExample 2:\n\nInput: n = 3, edges = [[0,1,2],[1,2,1],[0,2,4]], disappear = [1,3,5]\nOutput: [0,2,3]\nExplanation:\n\nWe are starting our journey from node 0, and our goal is to find the minimum time required to reach each node before it disappears.\n\nFor node 0, we don't need any time as it is the starting point.\nFor node 1, we need at least 2 units of time to traverse edges[0].\nFor node 2, we need at least 3 units of time to traverse edges[0] and edges[1].\n\n\nExample 3:\n\nInput: n = 2, edges = [[0,1,1]], disappear = [1,1]\nOutput: [0,-1]\nExplanation:\nExactly when we reach node 1, it disappears.\n\n\u00a0\nConstraints:\n\n1 <= n <= 5 * 104\n0 <= edges.length <= 105\nedges[i] == [ui, vi, lengthi]\n0 <= ui, vi <= n - 1\n1 <= lengthi <= 105\ndisappear.length == n\n1 <= disappear[i] <= 105\n\n",
+  "question_id": 3112,
+  "reference_solution_path": "reference_solutions/minimum-time-to-visit-disappearing-nodes.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumTime(self, n: int, edges: List[List[int]], disappear: List[int]) -> List[int]:\n        ",
+  "tags": [
+    "Graph",
+    "Array",
+    "Shortest Path",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "minimum-time-to-visit-disappearing-nodes"
+}

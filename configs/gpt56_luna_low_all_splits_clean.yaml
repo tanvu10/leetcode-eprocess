@@ -1,0 +1,40 @@
+project_name: leetcode-eprocess
+paths:
+  data_root: data_all_splits_clean
+  outputs_root: outputs
+  runs_root: outputs/runs
+  temp_root: outputs/tmp
+attempt_provider:
+  provider_type: openai
+  max_attempts: 3
+  temperature: 0.2
+sampling:
+  split_seed: 20260712
+  search_fraction: 0.4
+  certification_fraction: 0.3
+  search_case_sample_size: 8
+  certification_case_sample_size: 16
+  sample_with_replacement: false
+execution:
+  timeout_sec: 8
+  cleanup_workdir: true
+evalues:
+  alpha: 0.1
+  q0: 0.30
+  q1: 0.10
+  initial_capital: 1.0
+search_control:
+  small_failure_threshold: 1
+  moderate_failure_threshold: 3
+llm:
+  model: gpt-5.6-luna
+  api_base: https://api.openai.com/v1
+  api_key_env_var: OPENAI_API_KEY
+  max_output_tokens: 16000
+  timeout_sec: 180
+  max_history_items: 4
+  store: false
+  reasoning_effort: low
+logging:
+  save_jsonl: true
+  save_config_snapshot: true

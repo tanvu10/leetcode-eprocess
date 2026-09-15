@@ -26,7 +26,7 @@ def choose_prompt_decision(history: list[dict[str, Any]], *, small_failure_thres
     feedback = last.get('feedback_summary') or {}
     severe = sum(int((feedback.get('failure_reason_counts') or {}).get(name, 0)) for name in ['runtime_error', 'timeout', 'syntax_error', 'missing_entrypoint'])
     if z_fail == 0:
-        return PromptDecision('confirm_candidate', 'The previous candidate passed the sampled batch; reuse it for a fresh confirmation batch.', True, False)
+        return PromptDecision('search_panel_passed', 'The previous candidate passed the sampled search panel; preserve it unless there is a clear issue.')
     if severe > 0 and severe == z_fail:
         return PromptDecision('restart_from_spec', 'The previous candidate failed structurally; restart from the spec.', include_previous_code=False)
     if z_fail <= small_failure_threshold:

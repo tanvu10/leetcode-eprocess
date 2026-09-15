@@ -1,0 +1,22 @@
+{
+  "case_count": 84,
+  "cases_path": "cases/minimum-cost-to-connect-sticks.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().connectSticks",
+  "estimated_date": "2019-08-18 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You have some number of sticks with positive integer lengths. These lengths are given as an array\u00a0sticks, where\u00a0sticks[i]\u00a0is the length of the\u00a0ith\u00a0stick.\nYou can connect any two sticks of lengths x and y into one stick\u00a0by paying a cost of x + y. You must connect\u00a0all the sticks until there is only one stick remaining.\nReturn\u00a0the minimum cost of connecting all the given sticks into one stick in this way.\n\u00a0\nExample 1:\n\nInput: sticks = [2,4,3]\nOutput: 14\nExplanation:\u00a0You start with sticks = [2,4,3].\n1. Combine sticks 2 and 3 for a cost of 2 + 3 = 5. Now you have sticks = [5,4].\n2. Combine sticks 5 and 4 for a cost of 5 + 4 = 9. Now you have sticks = [9].\nThere is only one stick left, so you are done. The total cost is 5 + 9 = 14.\n\nExample 2:\n\nInput: sticks = [1,8,3,5]\nOutput: 30\nExplanation: You start with sticks = [1,8,3,5].\n1. Combine sticks 1 and 3 for a cost of 1 + 3 = 4. Now you have sticks = [4,8,5].\n2. Combine sticks 4 and 5 for a cost of 4 + 5 = 9. Now you have sticks = [9,8].\n3. Combine sticks 9 and 8 for a cost of 9 + 8 = 17. Now you have sticks = [17].\nThere is only one stick left, so you are done. The total cost is 4 + 9 + 17 = 30.\n\nExample 3:\n\nInput: sticks = [5]\nOutput: 0\nExplanation: There is only one stick, so you don't need to do anything. The total cost is 0.\n\n\u00a0\nConstraints:\n\n1 <= sticks.length <= 104\n1 <= sticks[i] <= 104\n\n",
+  "question_id": 1167,
+  "reference_solution_path": "reference_solutions/minimum-cost-to-connect-sticks.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def connectSticks(self, sticks: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "minimum-cost-to-connect-sticks"
+}

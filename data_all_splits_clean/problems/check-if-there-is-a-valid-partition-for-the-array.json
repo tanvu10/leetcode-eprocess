@@ -1,0 +1,21 @@
+{
+  "case_count": 134,
+  "cases_path": "cases/check-if-there-is-a-valid-partition-for-the-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().validPartition",
+  "estimated_date": "2022-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array nums. You have to partition the array into one or more contiguous subarrays.\nWe call a partition of the array valid if each of the obtained subarrays satisfies one of the following conditions:\n\nThe subarray consists of exactly 2, equal elements. For example, the subarray [2,2] is good.\nThe subarray consists of exactly 3, equal elements. For example, the subarray [4,4,4] is good.\nThe subarray consists of exactly 3 consecutive increasing elements, that is, the difference between adjacent elements is 1. For example, the subarray [3,4,5] is good, but the subarray [1,3,5] is not.\n\nReturn true if the array has at least one valid partition. Otherwise, return false.\n\u00a0\nExample 1:\n\nInput: nums = [4,4,4,5,6]\nOutput: true\nExplanation: The array can be partitioned into the subarrays [4,4] and [4,5,6].\nThis partition is valid, so we return true.\n\nExample 2:\n\nInput: nums = [1,1,1,2]\nOutput: false\nExplanation: There is no valid partition for this array.\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 105\n1 <= nums[i] <= 106\n\n",
+  "question_id": 2369,
+  "reference_solution_path": "reference_solutions/check-if-there-is-a-valid-partition-for-the-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def validPartition(self, nums: List[int]) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "check-if-there-is-a-valid-partition-for-the-array"
+}

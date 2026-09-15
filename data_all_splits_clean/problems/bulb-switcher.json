@@ -1,0 +1,21 @@
+{
+  "case_count": 85,
+  "cases_path": "cases/bulb-switcher.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().bulbSwitch",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There are n bulbs that are initially off. You first turn on all the bulbs, then\u00a0you turn off every second bulb.\nOn the third round, you toggle every third bulb (turning on if it's off or turning off if it's on). For the ith round, you toggle every i bulb. For the nth round, you only toggle the last bulb.\nReturn the number of bulbs that are on after n rounds.\n\u00a0\nExample 1:\n\n\nInput: n = 3\nOutput: 1\nExplanation: At first, the three bulbs are [off, off, off].\nAfter the first round, the three bulbs are [on, on, on].\nAfter the second round, the three bulbs are [on, off, on].\nAfter the third round, the three bulbs are [on, off, off]. \nSo you should return 1 because there is only one bulb is on.\nExample 2:\n\nInput: n = 0\nOutput: 0\n\nExample 3:\n\nInput: n = 1\nOutput: 1\n\n\u00a0\nConstraints:\n\n0 <= n <= 109\n\n",
+  "question_id": 319,
+  "reference_solution_path": "reference_solutions/bulb-switcher.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def bulbSwitch(self, n: int) -> int:\n        ",
+  "tags": [
+    "Brainteaser",
+    "Math"
+  ],
+  "task_id": "bulb-switcher"
+}

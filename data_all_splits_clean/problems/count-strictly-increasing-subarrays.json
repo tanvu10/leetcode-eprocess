@@ -1,0 +1,22 @@
+{
+  "case_count": 126,
+  "cases_path": "cases/count-strictly-increasing-subarrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countSubarrays",
+  "estimated_date": "2022-08-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums consisting of positive integers.\nReturn the number of subarrays of nums that are in strictly increasing order.\nA subarray is a contiguous part of an array.\n\u00a0\nExample 1:\n\nInput: nums = [1,3,5,4,4,6]\nOutput: 10\nExplanation: The strictly increasing subarrays are the following:\n- Subarrays of length 1: [1], [3], [5], [4], [4], [6].\n- Subarrays of length 2: [1,3], [3,5], [4,6].\n- Subarrays of length 3: [1,3,5].\nThe total number of subarrays is 6 + 3 + 1 = 10.\n\nExample 2:\n\nInput: nums = [1,2,3,4,5]\nOutput: 15\nExplanation: Every subarray is strictly increasing. There are 15 possible subarrays that we can take.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 106\n\n",
+  "question_id": 2393,
+  "reference_solution_path": "reference_solutions/count-strictly-increasing-subarrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countSubarrays(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "task_id": "count-strictly-increasing-subarrays"
+}

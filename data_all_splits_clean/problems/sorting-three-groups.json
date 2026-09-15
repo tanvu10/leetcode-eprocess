@@ -1,0 +1,22 @@
+{
+  "case_count": 131,
+  "cases_path": "cases/sorting-three-groups.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumOperations",
+  "estimated_date": "2023-08-13 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums. Each element in nums is 1, 2 or 3. In each operation, you can remove an element from\u00a0nums. Return the minimum number of operations to make nums non-decreasing.\n\u00a0\nExample 1:\n\nInput: nums = [2,1,3,2,1]\nOutput: 3\nExplanation:\nOne of the optimal solutions is to remove nums[0], nums[2] and nums[3].\n\nExample 2:\n\nInput: nums = [1,3,2,1,3,3]\nOutput: 2\nExplanation:\nOne of the optimal solutions is to remove nums[1] and nums[2].\n\nExample 3:\n\nInput: nums = [2,2,2,2,3,3]\nOutput: 0\nExplanation:\nnums is already non-decreasing.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 100\n1 <= nums[i] <= 3\n\n\u00a0\nFollow-up: Can you come up with an algorithm that runs in O(n) time complexity?",
+  "question_id": 2826,
+  "reference_solution_path": "reference_solutions/sorting-three-groups.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumOperations(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search",
+    "Dynamic Programming"
+  ],
+  "task_id": "sorting-three-groups"
+}

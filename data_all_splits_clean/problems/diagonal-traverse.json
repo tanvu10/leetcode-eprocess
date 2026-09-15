@@ -1,0 +1,22 @@
+{
+  "case_count": 62,
+  "cases_path": "cases/diagonal-traverse.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findDiagonalOrder",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an m x n matrix mat, return an array of all the elements of the array in a diagonal order.\n\u00a0\nExample 1:\n\n\nInput: mat = [[1,2,3],[4,5,6],[7,8,9]]\nOutput: [1,2,4,7,5,3,6,8,9]\n\nExample 2:\n\nInput: mat = [[1,2],[3,4]]\nOutput: [1,2,3,4]\n\n\u00a0\nConstraints:\n\nm == mat.length\nn == mat[i].length\n1 <= m, n <= 104\n1 <= m * n <= 104\n-105 <= mat[i][j] <= 105\n\n",
+  "question_id": 498,
+  "reference_solution_path": "reference_solutions/diagonal-traverse.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findDiagonalOrder(self, mat: List[List[int]]) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "task_id": "diagonal-traverse"
+}

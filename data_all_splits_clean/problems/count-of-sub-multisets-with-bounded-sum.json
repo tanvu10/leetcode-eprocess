@@ -1,0 +1,23 @@
+{
+  "case_count": 89,
+  "cases_path": "cases/count-of-sub-multisets-with-bounded-sum.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().countSubMultisets",
+  "estimated_date": "2023-10-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed array nums of non-negative integers, and two integers l and r.\nReturn the count of sub-multisets within nums where the sum of elements in each subset falls within the inclusive range of [l, r].\nSince the answer may be large, return it modulo 109 + 7.\nA sub-multiset is an unordered collection of elements of the array in which a given value x can occur 0, 1, ..., occ[x] times, where occ[x] is the number of occurrences of x in the array.\nNote that:\n\nTwo sub-multisets are the same if sorting both sub-multisets results in identical multisets.\nThe sum of an empty multiset is 0.\n\n\u00a0\nExample 1:\n\nInput: nums = [1,2,2,3], l = 6, r = 6\nOutput: 1\nExplanation: The only subset of nums that has a sum of 6 is {1, 2, 3}.\n\nExample 2:\n\nInput: nums = [2,1,4,2,7], l = 1, r = 5\nOutput: 7\nExplanation: The subsets of nums that have a sum within the range [1, 5] are {1}, {2}, {4}, {2, 2}, {1, 2}, {1, 4}, and {1, 2, 2}.\n\nExample 3:\n\nInput: nums = [1,2,1,3,5,2], l = 3, r = 5\nOutput: 9\nExplanation: The subsets of nums that have a sum within the range [3, 5] are {3}, {5}, {1, 2}, {1, 3}, {2, 2}, {2, 3}, {1, 1, 2}, {1, 1, 3}, and {1, 2, 2}.\n\u00a0\nConstraints:\n\n1 <= nums.length <= 2 * 104\n0 <= nums[i] <= 2 * 104\nSum of nums does not exceed 2 * 104.\n0 <= l <= r <= 2 * 104\n\n",
+  "question_id": 2902,
+  "reference_solution_path": "reference_solutions/count-of-sub-multisets-with-bounded-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countSubMultisets(self, nums: List[int], l: int, r: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Dynamic Programming",
+    "Sliding Window"
+  ],
+  "task_id": "count-of-sub-multisets-with-bounded-sum"
+}

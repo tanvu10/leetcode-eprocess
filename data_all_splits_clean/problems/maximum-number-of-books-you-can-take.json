@@ -1,0 +1,23 @@
+{
+  "case_count": 140,
+  "cases_path": "cases/maximum-number-of-books-you-can-take.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maximumBooks",
+  "estimated_date": "2022-07-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array books of length n where books[i] denotes the number of books on the ith shelf of a bookshelf.\nYou are going to take books from a contiguous section of the bookshelf spanning from l to r where 0 <= l <= r < n. For each index i in the range l <= i < r, you must take strictly fewer books from shelf i than shelf i + 1.\nReturn the maximum number of books you can take from the bookshelf.\n\u00a0\nExample 1:\n\nInput: books = [8,5,2,7,9]\nOutput: 19\nExplanation:\n- Take 1 book from shelf 1.\n- Take 2 books from shelf 2.\n- Take 7 books from shelf 3.\n- Take 9 books from shelf 4.\nYou have taken 19 books, so return 19.\nIt can be proven that 19 is the maximum number of books you can take.\n\nExample 2:\n\nInput: books = [7,0,3,4,5]\nOutput: 12\nExplanation:\n- Take 3 books from shelf 2.\n- Take 4 books from shelf 3.\n- Take 5 books from shelf 4.\nYou have taken 12 books so return 12.\nIt can be proven that 12 is the maximum number of books you can take.\n\nExample 3:\n\nInput: books = [8,2,3,7,3,4,0,1,4,3]\nOutput: 13\nExplanation:\n- Take 1 book from shelf 0.\n- Take 2 books from shelf 1.\n- Take 3 books from shelf 2.\n- Take 7 books from shelf 3.\nYou have taken 13 books so return 13.\nIt can be proven that 13 is the maximum number of books you can take.\n\n\u00a0\nConstraints:\n\n1 <= books.length <= 105\n0 <= books[i] <= 105\n\n",
+  "question_id": 2355,
+  "reference_solution_path": "reference_solutions/maximum-number-of-books-you-can-take.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumBooks(self, books: List[int]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Array",
+    "Dynamic Programming",
+    "Monotonic Stack"
+  ],
+  "task_id": "maximum-number-of-books-you-can-take"
+}

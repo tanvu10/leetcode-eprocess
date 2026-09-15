@@ -1,0 +1,23 @@
+{
+  "case_count": 114,
+  "cases_path": "cases/sum-of-numbers-with-units-digit-k.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumNumbers",
+  "estimated_date": "2022-06-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two integers num and k, consider a set of positive integers with the following properties:\n\nThe units digit of each integer is k.\nThe sum of the integers is num.\n\nReturn the minimum possible size of such a set, or -1 if no such set exists.\nNote:\n\nThe set can contain multiple instances of the same integer, and the sum of an empty set is considered 0.\nThe units digit of a number is the rightmost digit of the number.\n\n\u00a0\nExample 1:\n\nInput: num = 58, k = 9\nOutput: 2\nExplanation:\nOne valid set is [9,49], as the sum is 58 and each integer has a units digit of 9.\nAnother valid set is [19,39].\nIt can be shown that 2 is the minimum possible size of a valid set.\n\nExample 2:\n\nInput: num = 37, k = 2\nOutput: -1\nExplanation: It is not possible to obtain a sum of 37 using only integers that have a units digit of 2.\n\nExample 3:\n\nInput: num = 0, k = 7\nOutput: 0\nExplanation: The sum of an empty set is considered 0.\n\n\u00a0\nConstraints:\n\n0 <= num <= 3000\n0 <= k <= 9\n\n",
+  "question_id": 2310,
+  "reference_solution_path": "reference_solutions/sum-of-numbers-with-units-digit-k.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumNumbers(self, num: int, k: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Math",
+    "Dynamic Programming",
+    "Enumeration"
+  ],
+  "task_id": "sum-of-numbers-with-units-digit-k"
+}

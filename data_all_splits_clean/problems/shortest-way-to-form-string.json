@@ -1,0 +1,23 @@
+{
+  "case_count": 158,
+  "cases_path": "cases/shortest-way-to-form-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().shortestWay",
+  "estimated_date": "2019-05-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A subsequence of a string is a new string that is formed from the original string by deleting some (can be none) of the characters without disturbing the relative positions of the remaining characters. (i.e., \"ace\" is a subsequence of \"abcde\" while \"aec\" is not).\nGiven two strings source and target, return the minimum number of subsequences of source such that their concatenation equals target. If the task is impossible, return -1.\n\u00a0\nExample 1:\n\nInput: source = \"abc\", target = \"abcbc\"\nOutput: 2\nExplanation: The target \"abcbc\" can be formed by \"abc\" and \"bc\", which are subsequences of source \"abc\".\n\nExample 2:\n\nInput: source = \"abc\", target = \"acdbc\"\nOutput: -1\nExplanation: The target string cannot be constructed from the subsequences of source string due to the character \"d\" in target string.\n\nExample 3:\n\nInput: source = \"xyz\", target = \"xzyxz\"\nOutput: 3\nExplanation: The target string can be constructed as follows \"xz\" + \"y\" + \"xz\".\n\n\u00a0\nConstraints:\n\n1 <= source.length, target.length <= 1000\nsource and target consist of lowercase English letters.\n\n",
+  "question_id": 1055,
+  "reference_solution_path": "reference_solutions/shortest-way-to-form-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def shortestWay(self, source: str, target: str) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Two Pointers",
+    "String",
+    "Binary Search"
+  ],
+  "task_id": "shortest-way-to-form-string"
+}

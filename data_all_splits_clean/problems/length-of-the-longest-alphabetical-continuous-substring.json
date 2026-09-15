@@ -1,0 +1,20 @@
+{
+  "case_count": 115,
+  "cases_path": "cases/length-of-the-longest-alphabetical-continuous-substring.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestContinuousSubstring",
+  "estimated_date": "2022-09-18 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "An alphabetical continuous string is a string consisting of consecutive letters in the alphabet. In other words, it is any substring of the string \"abcdefghijklmnopqrstuvwxyz\".\n\nFor example, \"abc\" is an alphabetical continuous string, while \"acb\" and \"za\" are not.\n\nGiven a string s consisting of lowercase letters only, return the length of the longest alphabetical continuous substring.\n\u00a0\nExample 1:\n\nInput: s = \"abacaba\"\nOutput: 2\nExplanation: There are 4 distinct continuous substrings: \"a\", \"b\", \"c\" and \"ab\".\n\"ab\" is the longest continuous substring.\n\nExample 2:\n\nInput: s = \"abcde\"\nOutput: 5\nExplanation: \"abcde\" is the longest continuous substring.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns consists of only English lowercase letters.\n\n",
+  "question_id": 2414,
+  "reference_solution_path": "reference_solutions/length-of-the-longest-alphabetical-continuous-substring.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestContinuousSubstring(self, s: str) -> int:\n        ",
+  "tags": [
+    "String"
+  ],
+  "task_id": "length-of-the-longest-alphabetical-continuous-substring"
+}

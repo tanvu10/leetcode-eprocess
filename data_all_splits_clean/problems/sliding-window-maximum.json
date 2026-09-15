@@ -1,0 +1,24 @@
+{
+  "case_count": 104,
+  "cases_path": "cases/sliding-window-maximum.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maxSlidingWindow",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array of integers\u00a0nums, there is a sliding window of size k which is moving from the very left of the array to the very right. You can only see the k numbers in the window. Each time the sliding window moves right by one position.\nReturn the max sliding window.\n\u00a0\nExample 1:\n\nInput: nums = [1,3,-1,-3,5,3,6,7], k = 3\nOutput: [3,3,5,5,6,7]\nExplanation: \nWindow position                Max\n---------------               -----\n[1  3  -1] -3  5  3  6  7       3\n 1 [3  -1  -3] 5  3  6  7       3\n 1  3 [-1  -3  5] 3  6  7       5\n 1  3  -1 [-3  5  3] 6  7       5\n 1  3  -1  -3 [5  3  6] 7       6\n 1  3  -1  -3  5 [3  6  7]      7\n\nExample 2:\n\nInput: nums = [1], k = 1\nOutput: [1]\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n-104 <= nums[i] <= 104\n1 <= k <= nums.length\n\n",
+  "question_id": 239,
+  "reference_solution_path": "reference_solutions/sliding-window-maximum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        ",
+  "tags": [
+    "Queue",
+    "Array",
+    "Sliding Window",
+    "Monotonic Queue",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "sliding-window-maximum"
+}

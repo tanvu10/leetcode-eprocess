@@ -1,0 +1,22 @@
+{
+  "case_count": 85,
+  "cases_path": "cases/find-kth-bit-in-nth-binary-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findKthBit",
+  "estimated_date": "2020-08-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two positive integers n and k, the binary string Sn is formed as follows:\n\nS1 = \"0\"\nSi = Si - 1 + \"1\" + reverse(invert(Si - 1)) for i > 1\n\nWhere + denotes the concatenation operation, reverse(x) returns the reversed string x, and invert(x) inverts all the bits in x (0 changes to 1 and 1 changes to 0).\nFor example, the first four strings in the above sequence are:\n\nS1 = \"0\"\nS2 = \"011\"\nS3 = \"0111001\"\nS4 = \"011100110110001\"\n\nReturn the kth bit in Sn. It is guaranteed that k is valid for the given n.\n\u00a0\nExample 1:\n\nInput: n = 3, k = 1\nOutput: \"0\"\nExplanation: S3 is \"0111001\".\nThe 1st bit is \"0\".\n\nExample 2:\n\nInput: n = 4, k = 11\nOutput: \"1\"\nExplanation: S4 is \"011100110110001\".\nThe 11th bit is \"1\".\n\n\u00a0\nConstraints:\n\n1 <= n <= 20\n1 <= k <= 2n - 1\n\n",
+  "question_id": 1545,
+  "reference_solution_path": "reference_solutions/find-kth-bit-in-nth-binary-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findKthBit(self, n: int, k: int) -> str:\n        ",
+  "tags": [
+    "Recursion",
+    "String",
+    "Simulation"
+  ],
+  "task_id": "find-kth-bit-in-nth-binary-string"
+}

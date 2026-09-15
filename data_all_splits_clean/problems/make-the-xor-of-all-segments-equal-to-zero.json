@@ -1,0 +1,22 @@
+{
+  "case_count": 113,
+  "cases_path": "cases/make-the-xor-of-all-segments-equal-to-zero.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minChanges",
+  "estimated_date": "2021-03-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums\u200b\u200b\u200b and an integer k\u200b\u200b\u200b\u200b\u200b. The XOR of a segment [left, right] where left <= right is the XOR of all the elements with indices between left and right, inclusive: nums[left] XOR nums[left+1] XOR ... XOR nums[right].\nReturn the minimum number of elements to change in the array such that the XOR of all segments of size k\u200b\u200b\u200b\u200b\u200b\u200b is equal to zero.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,0,3,0], k = 1\nOutput: 3\nExplanation: Modify the array from [1,2,0,3,0] to from [0,0,0,0,0].\n\nExample 2:\n\nInput: nums = [3,4,5,2,1,7,3,4,7], k = 3\nOutput: 3\nExplanation: Modify the array from [3,4,5,2,1,7,3,4,7] to [3,4,7,3,4,7,3,4,7].\n\nExample 3:\n\nInput: nums = [1,2,4,1,2,5,1,2,6], k = 3\nOutput: 3\nExplanation: Modify the array from [1,2,4,1,2,5,1,2,6] to [1,2,3,1,2,3,1,2,3].\n\u00a0\nConstraints:\n\n1 <= k <= nums.length <= 2000\n\u200b\u200b\u200b\u200b\u200b\u200b0 <= nums[i] < 210\n\n",
+  "question_id": 1787,
+  "reference_solution_path": "reference_solutions/make-the-xor-of-all-segments-equal-to-zero.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minChanges(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "make-the-xor-of-all-segments-equal-to-zero"
+}

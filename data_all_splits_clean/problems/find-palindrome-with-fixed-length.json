@@ -1,0 +1,21 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/find-palindrome-with-fixed-length.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().kthPalindrome",
+  "estimated_date": "2022-03-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array queries and a positive integer intLength, return an array answer where answer[i] is either the queries[i]th smallest positive palindrome of length intLength or -1 if no such palindrome exists.\nA palindrome is a number that reads the same backwards and forwards. Palindromes cannot have leading zeros.\n\u00a0\nExample 1:\n\nInput: queries = [1,2,3,4,5,90], intLength = 3\nOutput: [101,111,121,131,141,999]\nExplanation:\nThe first few palindromes of length 3 are:\n101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, ...\nThe 90th palindrome of length 3 is 999.\n\nExample 2:\n\nInput: queries = [2,4,6], intLength = 4\nOutput: [1111,1331,1551]\nExplanation:\nThe first six palindromes of length 4 are:\n1001, 1111, 1221, 1331, 1441, and 1551.\n\n\u00a0\nConstraints:\n\n1 <= queries.length <= 5 * 104\n1 <= queries[i] <= 109\n1 <= intLength\u00a0<= 15\n\n",
+  "question_id": 2217,
+  "reference_solution_path": "reference_solutions/find-palindrome-with-fixed-length.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def kthPalindrome(self, queries: List[int], intLength: int) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Math"
+  ],
+  "task_id": "find-palindrome-with-fixed-length"
+}

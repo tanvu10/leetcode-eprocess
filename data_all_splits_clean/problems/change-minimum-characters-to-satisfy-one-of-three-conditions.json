@@ -1,0 +1,23 @@
+{
+  "case_count": 128,
+  "cases_path": "cases/change-minimum-characters-to-satisfy-one-of-three-conditions.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minCharacters",
+  "estimated_date": "2021-01-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings a and b that consist of lowercase letters. In one operation, you can change any character in a or b to any lowercase letter.\nYour goal is to satisfy one of the following three conditions:\n\nEvery letter in a is strictly less than every letter in b in the alphabet.\nEvery letter in b is strictly less than every letter in a in the alphabet.\nBoth a and b consist of only one distinct letter.\n\nReturn the minimum number of operations needed to achieve your goal.\n\u00a0\nExample 1:\n\nInput: a = \"aba\", b = \"caa\"\nOutput: 2\nExplanation: Consider the best way to make each condition true:\n1) Change b to \"ccc\" in 2 operations, then every letter in a is less than every letter in b.\n2) Change a to \"bbb\" and b to \"aaa\" in 3 operations, then every letter in b is less than every letter in a.\n3) Change a to \"aaa\" and b to \"aaa\" in 2 operations, then a and b consist of one distinct letter.\nThe best way was done in 2 operations (either condition 1 or condition 3).\n\nExample 2:\n\nInput: a = \"dabadd\", b = \"cda\"\nOutput: 3\nExplanation: The best way is to make condition 1 true by changing b to \"eee\".\n\n\u00a0\nConstraints:\n\n1 <= a.length, b.length <= 105\na and b consist only of lowercase letters.\n\n",
+  "question_id": 1737,
+  "reference_solution_path": "reference_solutions/change-minimum-characters-to-satisfy-one-of-three-conditions.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minCharacters(self, a: str, b: str) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "task_id": "change-minimum-characters-to-satisfy-one-of-three-conditions"
+}

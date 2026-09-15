@@ -1,0 +1,23 @@
+{
+  "case_count": 84,
+  "cases_path": "cases/maximum-number-of-groups-entering-a-competition.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumGroups",
+  "estimated_date": "2022-07-31 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a positive integer array grades which represents the grades of students in a university. You would like to enter all these students into a competition in ordered non-empty groups, such that the ordering meets the following conditions:\n\nThe sum of the grades of students in the ith group is less than the sum of the grades of students in the (i + 1)th group, for all groups (except the last).\nThe total number of students in the ith group is less than the total number of students in the (i + 1)th group, for all groups (except the last).\n\nReturn the maximum number of groups that can be formed.\n\u00a0\nExample 1:\n\nInput: grades = [10,6,12,7,3,5]\nOutput: 3\nExplanation: The following is a possible way to form 3 groups of students:\n- 1st group has the students with grades = [12]. Sum of grades: 12. Student count: 1\n- 2nd group has the students with grades = [6,7]. Sum of grades: 6 + 7 = 13. Student count: 2\n- 3rd group has the students with grades = [10,3,5]. Sum of grades: 10 + 3 + 5 = 18. Student count: 3\nIt can be shown that it is not possible to form more than 3 groups.\n\nExample 2:\n\nInput: grades = [8,8]\nOutput: 1\nExplanation: We can only form 1 group, since forming 2 groups would lead to an equal number of students in both groups.\n\n\u00a0\nConstraints:\n\n1 <= grades.length <= 105\n1 <= grades[i] <= 105\n\n",
+  "question_id": 2358,
+  "reference_solution_path": "reference_solutions/maximum-number-of-groups-entering-a-competition.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumGroups(self, grades: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Math",
+    "Binary Search"
+  ],
+  "task_id": "maximum-number-of-groups-entering-a-competition"
+}

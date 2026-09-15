@@ -1,0 +1,26 @@
+{
+  "case_count": 80,
+  "cases_path": "cases/count-the-number-of-k-big-indices.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().kBigIndices",
+  "estimated_date": "2022-12-25 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array nums and a positive integer k.\nWe call an index i k-big if the following conditions are satisfied:\n\nThere exist at least k different indices idx1 such that idx1 < i and nums[idx1] < nums[i].\nThere exist at least k different indices idx2 such that idx2 > i and nums[idx2] < nums[i].\n\nReturn the number of k-big indices.\n\u00a0\nExample 1:\n\nInput: nums = [2,3,6,5,2,3], k = 2\nOutput: 2\nExplanation: There are only two 2-big indices in nums:\n- i = 2 --> There are two valid idx1: 0 and 1. There are three valid idx2: 2, 3, and 4.\n- i = 3 --> There are two valid idx1: 0 and 1. There are two valid idx2: 3 and 4.\n\nExample 2:\n\nInput: nums = [1,1,1], k = 3\nOutput: 0\nExplanation: There are no 3-big indices in nums.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i], k <= nums.length\n\n",
+  "question_id": 2519,
+  "reference_solution_path": "reference_solutions/count-the-number-of-k-big-indices.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def kBigIndices(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Array",
+    "Binary Search",
+    "Divide and Conquer",
+    "Ordered Set",
+    "Merge Sort"
+  ],
+  "task_id": "count-the-number-of-k-big-indices"
+}

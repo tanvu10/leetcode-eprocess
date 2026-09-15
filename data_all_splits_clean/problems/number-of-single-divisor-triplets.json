@@ -1,0 +1,20 @@
+{
+  "case_count": 118,
+  "cases_path": "cases/number-of-single-divisor-triplets.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().singleDivisorTriplet",
+  "estimated_date": "2022-03-06 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed array of positive integers nums. A triplet of three distinct indices (i, j, k) is called a single divisor triplet of nums if nums[i] + nums[j] + nums[k] is divisible by exactly one of nums[i], nums[j], or nums[k].\nReturn the number of single divisor triplets of nums.\n\u00a0\nExample 1:\n\nInput: nums = [4,6,7,3,2]\nOutput: 12\nExplanation:\nThe triplets (0, 3, 4), (0, 4, 3), (3, 0, 4), (3, 4, 0), (4, 0, 3), and (4, 3, 0) have the values of [4, 3, 2] (or a permutation of [4, 3, 2]).\n4 + 3 + 2 = 9 which is only divisible by 3, so all such triplets are single divisor triplets.\nThe triplets (0, 2, 3), (0, 3, 2), (2, 0, 3), (2, 3, 0), (3, 0, 2), and (3, 2, 0) have the values of [4, 7, 3] (or a permutation of [4, 7, 3]).\n4 + 7 + 3 = 14 which is only divisible by 7, so all such triplets are single divisor triplets.\nThere are 12 single divisor triplets in total.\n\nExample 2:\n\nInput: nums = [1,2,2]\nOutput: 6\nExplanation:\nThe triplets (0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), and (2, 1, 0) have the values of [1, 2, 2] (or a permutation of [1, 2, 2]).\n1 + 2 + 2 = 5 which is only divisible by 1, so all such triplets are single divisor triplets.\nThere are 6 single divisor triplets in total.\n\nExample 3:\n\nInput: nums = [1,1,1]\nOutput: 0\nExplanation:\nThere are no single divisor triplets.\nNote that (0, 1, 2) is not a single divisor triplet because nums[0] + nums[1] + nums[2] = 3 and 3 is divisible by nums[0], nums[1], and nums[2].\n\n\u00a0\nConstraints:\n\n3 <= nums.length <= 105\n1 <= nums[i] <= 100\n\n",
+  "question_id": 2198,
+  "reference_solution_path": "reference_solutions/number-of-single-divisor-triplets.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def singleDivisorTriplet(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Math"
+  ],
+  "task_id": "number-of-single-divisor-triplets"
+}

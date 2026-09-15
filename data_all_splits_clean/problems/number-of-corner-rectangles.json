@@ -1,0 +1,23 @@
+{
+  "case_count": 82,
+  "cases_path": "cases/number-of-corner-rectangles.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countCornerRectangles",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an m x n integer matrix grid where each entry is only 0 or 1, return the number of corner rectangles.\nA corner rectangle is four distinct 1's on the grid that forms an axis-aligned rectangle. Note that only the corners need to have the value 1. Also, all four 1's used must be distinct.\n\u00a0\nExample 1:\n\n\nInput: grid = [[1,0,0,1,0],[0,0,1,0,1],[0,0,0,1,0],[1,0,1,0,1]]\nOutput: 1\nExplanation: There is only one corner rectangle, with corners grid[1][2], grid[1][4], grid[3][2], grid[3][4].\n\nExample 2:\n\n\nInput: grid = [[1,1,1],[1,1,1],[1,1,1]]\nOutput: 9\nExplanation: There are four 2x2 rectangles, four 2x3 and 3x2 rectangles, and one 3x3 rectangle.\n\nExample 3:\n\n\nInput: grid = [[1,1,1,1]]\nOutput: 0\nExplanation: Rectangles must have four distinct corners.\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 200\ngrid[i][j] is either 0 or 1.\nThe number of 1's in the grid is in the range [1, 6000].\n\n",
+  "question_id": 750,
+  "reference_solution_path": "reference_solutions/number-of-corner-rectangles.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countCornerRectangles(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "task_id": "number-of-corner-rectangles"
+}

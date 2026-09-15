@@ -1,0 +1,22 @@
+{
+  "case_count": 80,
+  "cases_path": "cases/count-substrings-with-k-frequency-characters-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numberOfSubstrings",
+  "estimated_date": "2024-10-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s and an integer k, return the total number of substrings of s where at least one character appears at least k times.\n\u00a0\nExample 1:\n\nInput: s = \"abacb\", k = 2\nOutput: 4\nExplanation:\nThe valid substrings are:\n\n\"aba\" (character 'a' appears 2 times).\n\"abac\" (character 'a' appears 2 times).\n\"abacb\" (character 'a' appears 2 times).\n\"bacb\" (character 'b' appears 2 times).\n\n\nExample 2:\n\nInput: s = \"abcde\", k = 1\nOutput: 15\nExplanation:\nAll substrings are valid because every character appears at least once.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 3 * 105\n1 <= k <= s.length\ns consists only of lowercase English letters.\n\n",
+  "question_id": 3329,
+  "reference_solution_path": "reference_solutions/count-substrings-with-k-frequency-characters-ii.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def numberOfSubstrings(self, s: str, k: int) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "count-substrings-with-k-frequency-characters-ii"
+}

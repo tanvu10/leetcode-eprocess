@@ -1,0 +1,22 @@
+{
+  "case_count": 102,
+  "cases_path": "cases/find-all-anagrams-in-a-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findAnagrams",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two strings s and p, return an array of all the start indices of p's anagrams in s. You may return the answer in any order.\n\u00a0\nExample 1:\n\nInput: s = \"cbaebabacd\", p = \"abc\"\nOutput: [0,6]\nExplanation:\nThe substring with start index = 0 is \"cba\", which is an anagram of \"abc\".\nThe substring with start index = 6 is \"bac\", which is an anagram of \"abc\".\n\nExample 2:\n\nInput: s = \"abab\", p = \"ab\"\nOutput: [0,1,2]\nExplanation:\nThe substring with start index = 0 is \"ab\", which is an anagram of \"ab\".\nThe substring with start index = 1 is \"ba\", which is an anagram of \"ab\".\nThe substring with start index = 2 is \"ab\", which is an anagram of \"ab\".\n\n\u00a0\nConstraints:\n\n1 <= s.length, p.length <= 3 * 104\ns and p consist of lowercase English letters.\n\n",
+  "question_id": 438,
+  "reference_solution_path": "reference_solutions/find-all-anagrams-in-a-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "find-all-anagrams-in-a-string"
+}

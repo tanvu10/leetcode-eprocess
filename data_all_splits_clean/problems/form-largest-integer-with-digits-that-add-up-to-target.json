@@ -1,0 +1,21 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/form-largest-integer-with-digits-that-add-up-to-target.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().largestNumber",
+  "estimated_date": "2020-05-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of integers cost and an integer target, return the maximum integer you can paint under the following rules:\n\nThe cost of painting a digit (i + 1) is given by cost[i] (0-indexed).\nThe total cost used must be equal to target.\nThe integer does not have 0 digits.\n\nSince the answer may be very large, return it as a string. If there is no way to paint any integer given the condition, return \"0\".\n\u00a0\nExample 1:\n\nInput: cost = [4,3,2,5,6,7,2,5,5], target = 9\nOutput: \"7772\"\nExplanation: The cost to paint the digit '7' is 2, and the digit '2' is 3. Then cost(\"7772\") = 2*3+ 3*1 = 9. You could also paint \"977\", but \"7772\" is the largest number.\nDigit    cost\n  1  ->   4\n  2  ->   3\n  3  ->   2\n  4  ->   5\n  5  ->   6\n  6  ->   7\n  7  ->   2\n  8  ->   5\n  9  ->   5\n\nExample 2:\n\nInput: cost = [7,6,5,5,5,6,8,7,8], target = 12\nOutput: \"85\"\nExplanation: The cost to paint the digit '8' is 7, and the digit '5' is 5. Then cost(\"85\") = 7 + 5 = 12.\n\nExample 3:\n\nInput: cost = [2,4,6,2,4,6,4,4,4], target = 5\nOutput: \"0\"\nExplanation: It is impossible to paint any integer with total cost equal to target.\n\n\u00a0\nConstraints:\n\ncost.length == 9\n1 <= cost[i], target <= 5000\n\n",
+  "question_id": 1449,
+  "reference_solution_path": "reference_solutions/form-largest-integer-with-digits-that-add-up-to-target.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def largestNumber(self, cost: List[int], target: int) -> str:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "form-largest-integer-with-digits-that-add-up-to-target"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 106,
+  "cases_path": "cases/count-substrings-that-can-be-rearranged-to-contain-a-string-i.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().validSubstringCount",
+  "estimated_date": "2024-09-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings word1 and word2.\nA string x is called valid if x can be rearranged to have word2 as a prefix.\nReturn the total number of valid substrings of word1.\n\u00a0\nExample 1:\n\nInput: word1 = \"bcca\", word2 = \"abc\"\nOutput: 1\nExplanation:\nThe only valid substring is \"bcca\" which can be rearranged to \"abcc\" having \"abc\" as a prefix.\n\nExample 2:\n\nInput: word1 = \"abcabc\", word2 = \"abc\"\nOutput: 10\nExplanation:\nAll the substrings except substrings of size 1 and size 2 are valid.\n\nExample 3:\n\nInput: word1 = \"abcabc\", word2 = \"aaabc\"\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= word1.length <= 105\n1 <= word2.length <= 104\nword1 and word2 consist only of lowercase English letters.\n\n",
+  "question_id": 3297,
+  "reference_solution_path": "reference_solutions/count-substrings-that-can-be-rearranged-to-contain-a-string-i.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def validSubstringCount(self, word1: str, word2: str) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "count-substrings-that-can-be-rearranged-to-contain-a-string-i"
+}

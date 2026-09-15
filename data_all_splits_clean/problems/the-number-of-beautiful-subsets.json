@@ -1,0 +1,26 @@
+{
+  "case_count": 74,
+  "cases_path": "cases/the-number-of-beautiful-subsets.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().beautifulSubsets",
+  "estimated_date": "2023-03-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums of positive integers and a positive integer k.\nA subset of nums is beautiful if it does not contain two integers with an absolute difference equal to k.\nReturn the number of non-empty beautiful subsets of the array nums.\nA subset of nums is an array that can be obtained by deleting some (possibly none) elements from nums. Two subsets are different if and only if the chosen indices to delete are different.\n\u00a0\nExample 1:\n\nInput: nums = [2,4,6], k = 2\nOutput: 4\nExplanation: The beautiful subsets of the array nums are: [2], [4], [6], [2, 6].\nIt can be proved that there are only 4 beautiful subsets in the array [2,4,6].\n\nExample 2:\n\nInput: nums = [1], k = 1\nOutput: 1\nExplanation: The beautiful subset of the array nums is [1].\nIt can be proved that there is only 1 beautiful subset in the array [1].\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 18\n1 <= nums[i], k <= 1000\n\n",
+  "question_id": 2597,
+  "reference_solution_path": "reference_solutions/the-number-of-beautiful-subsets.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def beautifulSubsets(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Dynamic Programming",
+    "Backtracking",
+    "Combinatorics",
+    "Sorting"
+  ],
+  "task_id": "the-number-of-beautiful-subsets"
+}

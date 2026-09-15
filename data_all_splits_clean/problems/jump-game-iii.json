@@ -1,0 +1,22 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/jump-game-iii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().canReach",
+  "estimated_date": "2019-12-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of non-negative integers arr, you are initially positioned at start\u00a0index of the array. When you are at index i, you can jump\u00a0to i + arr[i] or i - arr[i], check if you can reach\u00a0any index with value 0.\nNotice that you can not jump outside of the array at any time.\n\u00a0\nExample 1:\n\nInput: arr = [4,2,3,0,3,1,2], start = 5\nOutput: true\nExplanation: \nAll possible ways to reach at index 3 with value 0 are: \nindex 5 -> index 4 -> index 1 -> index 3 \nindex 5 -> index 6 -> index 4 -> index 1 -> index 3 \n\nExample 2:\n\nInput: arr = [4,2,3,0,3,1,2], start = 0\nOutput: true \nExplanation: \nOne possible way to reach at index 3 with value 0 is: \nindex 0 -> index 4 -> index 1 -> index 3\n\nExample 3:\n\nInput: arr = [3,0,2,1,2], start = 2\nOutput: false\nExplanation: There is no way to reach at index 1 with value 0.\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 5 * 104\n0 <= arr[i] <\u00a0arr.length\n0 <= start < arr.length\n\n",
+  "question_id": 1306,
+  "reference_solution_path": "reference_solutions/jump-game-iii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canReach(self, arr: List[int], start: int) -> bool:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Array"
+  ],
+  "task_id": "jump-game-iii"
+}

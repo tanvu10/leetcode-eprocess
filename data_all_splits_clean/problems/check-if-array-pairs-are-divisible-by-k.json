@@ -1,0 +1,22 @@
+{
+  "case_count": 93,
+  "cases_path": "cases/check-if-array-pairs-are-divisible-by-k.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().canArrange",
+  "estimated_date": "2020-06-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of integers arr of even length n and an integer k.\nWe want to divide the array into exactly n / 2 pairs such that the sum of each pair is divisible by k.\nReturn true If you can find a way to do that or false otherwise.\n\u00a0\nExample 1:\n\nInput: arr = [1,2,3,4,5,10,6,7,8,9], k = 5\nOutput: true\nExplanation: Pairs are (1,9),(2,8),(3,7),(4,6) and (5,10).\n\nExample 2:\n\nInput: arr = [1,2,3,4,5,6], k = 7\nOutput: true\nExplanation: Pairs are (1,6),(2,5) and(3,4).\n\nExample 3:\n\nInput: arr = [1,2,3,4,5,6], k = 10\nOutput: false\nExplanation: You can try all possible pairs to see that there is no way to divide arr into 3 pairs each with sum divisible by 10.\n\n\u00a0\nConstraints:\n\narr.length == n\n1 <= n <= 105\nn is even.\n-109 <= arr[i] <= 109\n1 <= k <= 105\n\n",
+  "question_id": 1497,
+  "reference_solution_path": "reference_solutions/check-if-array-pairs-are-divisible-by-k.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canArrange(self, arr: List[int], k: int) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Counting"
+  ],
+  "task_id": "check-if-array-pairs-are-divisible-by-k"
+}

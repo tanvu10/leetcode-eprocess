@@ -1,0 +1,22 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/minimum-swaps-to-make-strings-equal.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumSwap",
+  "estimated_date": "2019-11-03 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings s1 and s2 of equal length consisting of letters \"x\" and \"y\" only. Your task is to make these two strings equal to each other. You can swap any two characters that belong to different strings, which means: swap s1[i] and s2[j].\nReturn the minimum number of swaps required to make s1 and s2 equal, or return -1 if it is impossible to do so.\n\u00a0\nExample 1:\n\nInput: s1 = \"xx\", s2 = \"yy\"\nOutput: 1\nExplanation: Swap s1[0] and s2[1], s1 = \"yx\", s2 = \"yx\".\n\nExample 2:\n\nInput: s1 = \"xy\", s2 = \"yx\"\nOutput: 2\nExplanation: Swap s1[0] and s2[0], s1 = \"yy\", s2 = \"xx\".\nSwap s1[0] and s2[1], s1 = \"xy\", s2 = \"xy\".\nNote that you cannot swap s1[0] and s1[1] to make s1 equal to \"yx\", cause we can only swap chars in different strings.\n\nExample 3:\n\nInput: s1 = \"xx\", s2 = \"xy\"\nOutput: -1\n\n\u00a0\nConstraints:\n\n1 <= s1.length, s2.length <= 1000\ns1.length == s2.length\ns1, s2 only contain 'x' or 'y'.\n\n",
+  "question_id": 1247,
+  "reference_solution_path": "reference_solutions/minimum-swaps-to-make-strings-equal.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumSwap(self, s1: str, s2: str) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Math",
+    "String"
+  ],
+  "task_id": "minimum-swaps-to-make-strings-equal"
+}

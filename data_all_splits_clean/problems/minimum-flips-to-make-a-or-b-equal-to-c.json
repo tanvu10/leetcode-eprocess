@@ -1,0 +1,20 @@
+{
+  "case_count": 92,
+  "cases_path": "cases/minimum-flips-to-make-a-or-b-equal-to-c.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minFlips",
+  "estimated_date": "2020-01-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given 3 positives numbers a, b and c. Return the minimum flips required in some bits of a and b to make (\u00a0a OR b == c\u00a0). (bitwise OR operation).\\r\nFlip operation\u00a0consists of change\u00a0any\u00a0single bit 1 to 0 or change the bit 0 to 1\u00a0in their binary representation.\\r\n\\r\n\u00a0\\r\nExample 1:\\r\n\\r\n\\r\n\\r\n\\r\nInput: a = 2, b = 6, c = 5\\r\nOutput: 3\\r\nExplanation: After flips a = 1 , b = 4 , c = 5 such that (a OR b == c)\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: a = 4, b = 2, c = 7\\r\nOutput: 1\\r\n\\r\n\\r\nExample 3:\\r\n\\r\n\\r\nInput: a = 1, b = 2, c = 3\\r\nOutput: 0\\r\n\\r\n\\r\n\u00a0\\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= a <= 10^9\\r\n\t1 <= b\u00a0<= 10^9\\r\n\t1 <= c\u00a0<= 10^9\\r\n",
+  "question_id": 1318,
+  "reference_solution_path": "reference_solutions/minimum-flips-to-make-a-or-b-equal-to-c.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minFlips(self, a: int, b: int, c: int) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation"
+  ],
+  "task_id": "minimum-flips-to-make-a-or-b-equal-to-c"
+}

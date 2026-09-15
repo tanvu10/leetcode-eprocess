@@ -1,0 +1,22 @@
+{
+  "case_count": 65,
+  "cases_path": "cases/removing-stars-from-a-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().removeStars",
+  "estimated_date": "2022-08-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s, which contains stars *.\nIn one operation, you can:\n\nChoose a star in s.\nRemove the closest non-star character to its left, as well as remove the star itself.\n\nReturn the string after all stars have been removed.\nNote:\n\nThe input will be generated such that the operation is always possible.\nIt can be shown that the resulting string will always be unique.\n\n\u00a0\nExample 1:\n\nInput: s = \"leet**cod*e\"\nOutput: \"lecoe\"\nExplanation: Performing the removals from left to right:\n- The closest character to the 1st star is 't' in \"leet**cod*e\". s becomes \"lee*cod*e\".\n- The closest character to the 2nd star is 'e' in \"lee*cod*e\". s becomes \"lecod*e\".\n- The closest character to the 3rd star is 'd' in \"lecod*e\". s becomes \"lecoe\".\nThere are no more stars, so we return \"lecoe\".\nExample 2:\n\nInput: s = \"erase*****\"\nOutput: \"\"\nExplanation: The entire string is removed, so we return an empty string.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns consists of lowercase English letters and stars *.\nThe operation above can be performed on s.\n\n",
+  "question_id": 2390,
+  "reference_solution_path": "reference_solutions/removing-stars-from-a-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def removeStars(self, s: str) -> str:\n        ",
+  "tags": [
+    "Stack",
+    "String",
+    "Simulation"
+  ],
+  "task_id": "removing-stars-from-a-string"
+}

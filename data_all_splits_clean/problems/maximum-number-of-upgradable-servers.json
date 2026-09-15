@@ -1,0 +1,22 @@
+{
+  "case_count": 95,
+  "cases_path": "cases/maximum-number-of-upgradable-servers.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxUpgrades",
+  "estimated_date": "2024-05-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You have n data centers and need to upgrade their servers.\nYou are given four arrays count, upgrade, sell, and money of length n, which show:\n\nThe number of servers\nThe cost of upgrading a single server\nThe money you get by selling a server\nThe money you initially have\n\nfor each data center respectively.\nReturn an array answer, where for each data center, the corresponding element in answer represents the maximum number of servers that can be upgraded.\nNote that the money from one data center cannot be used for another data center.\n\u00a0\nExample 1:\n\nInput: count = [4,3], upgrade = [3,5], sell = [4,2], money = [8,9]\nOutput: [3,2]\nExplanation:\nFor the first data center, if we sell one server, we'll have 8 + 4 = 12 units of money and we can upgrade the remaining 3 servers.\nFor the second data center, if we sell one server, we'll have 9 + 2 = 11 units of money and we can upgrade the remaining 2 servers.\n\nExample 2:\n\nInput: count = [1], upgrade = [2], sell = [1], money = [1]\nOutput: [0]\n\n\u00a0\nConstraints:\n\n1 <= count.length == upgrade.length == sell.length == money.length <= 105\n1 <= count[i], upgrade[i], sell[i], money[i] <= 105\n\n",
+  "question_id": 3155,
+  "reference_solution_path": "reference_solutions/maximum-number-of-upgradable-servers.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxUpgrades(self, count: List[int], upgrade: List[int], sell: List[int], money: List[int]) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Binary Search"
+  ],
+  "task_id": "maximum-number-of-upgradable-servers"
+}

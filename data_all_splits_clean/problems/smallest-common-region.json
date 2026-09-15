@@ -1,0 +1,25 @@
+{
+  "case_count": 61,
+  "cases_path": "cases/smallest-common-region.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findSmallestRegion",
+  "estimated_date": "2019-11-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given some lists of regions where the first region of each list includes all other regions in that list.\nNaturally, if a region x contains another region y then x is bigger than y. Also, by definition, a region x contains itself.\nGiven two regions: region1 and region2, return the smallest region that contains both of them.\nIf you are given regions r1, r2, and r3 such that r1 includes r3, it is guaranteed there is no r2 such that r2 includes r3.\nIt is guaranteed the smallest region exists.\n\u00a0\nExample 1:\n\nInput:\nregions = [[\"Earth\",\"North America\",\"South America\"],\n[\"North America\",\"United States\",\"Canada\"],\n[\"United States\",\"New York\",\"Boston\"],\n[\"Canada\",\"Ontario\",\"Quebec\"],\n[\"South America\",\"Brazil\"]],\nregion1 = \"Quebec\",\nregion2 = \"New York\"\nOutput: \"North America\"\n\nExample 2:\n\nInput: regions = [[\"Earth\", \"North America\", \"South America\"],[\"North America\", \"United States\", \"Canada\"],[\"United States\", \"New York\", \"Boston\"],[\"Canada\", \"Ontario\", \"Quebec\"],[\"South America\", \"Brazil\"]], region1 = \"Canada\", region2 = \"South America\"\nOutput: \"Earth\"\n\n\u00a0\nConstraints:\n\n2 <= regions.length <= 104\n2 <= regions[i].length <= 20\n1 <= regions[i][j].length, region1.length, region2.length <= 20\nregion1 != region2\nregions[i][j], region1, and region2 consist of English letters.\nThe input is generated such that there exists a region which contains all the other regions, either directly or indirectly.\n\n",
+  "question_id": 1257,
+  "reference_solution_path": "reference_solutions/smallest-common-region.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findSmallestRegion(self, regions: List[List[str]], region1: str, region2: str) -> str:\n        ",
+  "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "task_id": "smallest-common-region"
+}

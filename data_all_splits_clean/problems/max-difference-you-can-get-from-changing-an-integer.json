@@ -1,0 +1,21 @@
+{
+  "case_count": 81,
+  "cases_path": "cases/max-difference-you-can-get-from-changing-an-integer.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxDiff",
+  "estimated_date": "2020-04-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer num. You will apply the following steps exactly two times:\n\nPick a digit x (0 <= x <= 9).\nPick another digit y (0 <= y <= 9). The digit y can be equal to x.\nReplace all the occurrences of x in the decimal representation of num by y.\nThe new integer cannot have any leading zeros, also the new integer cannot be 0.\n\nLet a and b be the results of applying the operations to num the first and second times, respectively.\nReturn the max difference between a and b.\n\u00a0\nExample 1:\n\nInput: num = 555\nOutput: 888\nExplanation: The first time pick x = 5 and y = 9 and store the new integer in a.\nThe second time pick x = 5 and y = 1 and store the new integer in b.\nWe have now a = 999 and b = 111 and max difference = 888\n\nExample 2:\n\nInput: num = 9\nOutput: 8\nExplanation: The first time pick x = 9 and y = 9 and store the new integer in a.\nThe second time pick x = 9 and y = 1 and store the new integer in b.\nWe have now a = 9 and b = 1 and max difference = 8\n\n\u00a0\nConstraints:\n\n1 <= num <= 108\n\n",
+  "question_id": 1432,
+  "reference_solution_path": "reference_solutions/max-difference-you-can-get-from-changing-an-integer.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxDiff(self, num: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Math"
+  ],
+  "task_id": "max-difference-you-can-get-from-changing-an-integer"
+}

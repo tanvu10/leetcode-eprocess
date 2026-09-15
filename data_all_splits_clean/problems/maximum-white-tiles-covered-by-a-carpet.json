@@ -1,0 +1,25 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/maximum-white-tiles-covered-by-a-carpet.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumWhiteTiles",
+  "estimated_date": "2022-05-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D integer array tiles where tiles[i] = [li, ri] represents that every tile j in the range li <= j <= ri is colored white.\nYou are also given an integer carpetLen, the length of a single carpet that can be placed anywhere.\nReturn the maximum number of white tiles that can be covered by the carpet.\n\u00a0\nExample 1:\n\n\nInput: tiles = [[1,5],[10,11],[12,18],[20,25],[30,32]], carpetLen = 10\nOutput: 9\nExplanation: Place the carpet starting on tile 10. \nIt covers 9 white tiles, so we return 9.\nNote that there may be other places where the carpet covers 9 white tiles.\nIt can be shown that the carpet cannot cover more than 9 white tiles.\n\nExample 2:\n\n\nInput: tiles = [[10,11],[1,1]], carpetLen = 2\nOutput: 2\nExplanation: Place the carpet starting on tile 10. \nIt covers 2 white tiles, so we return 2.\n\n\u00a0\nConstraints:\n\n1 <= tiles.length <= 5 * 104\ntiles[i].length == 2\n1 <= li <= ri <= 109\n1 <= carpetLen <= 109\nThe tiles are non-overlapping.\n\n",
+  "question_id": 2271,
+  "reference_solution_path": "reference_solutions/maximum-white-tiles-covered-by-a-carpet.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumWhiteTiles(self, tiles: List[List[int]], carpetLen: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Binary Search",
+    "Prefix Sum",
+    "Sorting",
+    "Sliding Window"
+  ],
+  "task_id": "maximum-white-tiles-covered-by-a-carpet"
+}

@@ -1,0 +1,114 @@
+{"assertion": "assert candidate(satisfaction=[1, -1, 2, -2, 3, -3]) == 22", "case_id": "case_0001", "metadata": {"source_index": 0}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0]) == 0", "case_id": "case_0002", "metadata": {"source_index": 1}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1]) == 0", "case_id": "case_0003", "metadata": {"source_index": 2}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, -500, -500, -500, -500]) == 0", "case_id": "case_0004", "metadata": {"source_index": 3}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0, 0, 0, 0, 0]) == 0", "case_id": "case_0005", "metadata": {"source_index": 4}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1000, 1000, -500, 500]) == 3500", "case_id": "case_0006", "metadata": {"source_index": 5}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0, 0, 0, 0]) == 0", "case_id": "case_0007", "metadata": {"source_index": 6}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1000, -1000, 1000, -1000, 1000]) == 9000", "case_id": "case_0008", "metadata": {"source_index": 7}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -8, 0, 5, -9]) == 14", "case_id": "case_0009", "metadata": {"source_index": 8}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -20, -30, 10, 20, 30]) == 220", "case_id": "case_0010", "metadata": {"source_index": 9}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 2, 3, 4, 5]) == 55", "case_id": "case_0011", "metadata": {"source_index": 10}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[100, 200, 300, 400, 500]) == 5500", "case_id": "case_0012", "metadata": {"source_index": 11}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -20, -30, -40, -50]) == 0", "case_id": "case_0013", "metadata": {"source_index": 12}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[4, 3, 2]) == 20", "case_id": "case_0014", "metadata": {"source_index": 13}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[500, 500, 500, 500, 500]) == 7500", "case_id": "case_0015", "metadata": {"source_index": 14}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1000, 1000]) == 1000", "case_id": "case_0016", "metadata": {"source_index": 15}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -4, -5]) == 0", "case_id": "case_0017", "metadata": {"source_index": 16}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -4, -3, -2, -1]) == 0", "case_id": "case_0018", "metadata": {"source_index": 17}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, -400, -300, -200, -100]) == 0", "case_id": "case_0019", "metadata": {"source_index": 18}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1000, -1000, 1000, -1000, 1000]) == 9000", "case_id": "case_0020", "metadata": {"source_index": 19}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1]) == 1", "case_id": "case_0021", "metadata": {"source_index": 20}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, 1, -2, 2, -3, 3]) == 22", "case_id": "case_0022", "metadata": {"source_index": 21}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1000, -1000, 1000, -1000]) == 4000", "case_id": "case_0023", "metadata": {"source_index": 22}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[5, -1, 3, 2, -2, 1]) == 52", "case_id": "case_0024", "metadata": {"source_index": 23}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, 9, 8, 7, 6, 5, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10]) == 415", "case_id": "case_0025", "metadata": {"source_index": 24}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[100, -90, 50, -40, 30, -20, 10, -5, 0]) == 1320", "case_id": "case_0026", "metadata": {"source_index": 25}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]) == 13600", "case_id": "case_0027", "metadata": {"source_index": 26}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9, 10, -10]) == 715", "case_id": "case_0028", "metadata": {"source_index": 27}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, -499, -498, -497, -496, -495, -494, -493, -492, -491, -490, -489, -488, -487, -486]) == 0", "case_id": "case_0029", "metadata": {"source_index": 28}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, -2, 3, -4, 5, -6, 7, -8, 9, -10]) == 155", "case_id": "case_0030", "metadata": {"source_index": 29}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[999, -999, 998, -998, 997, -997, 996, -996, 995, -995]) == 24945", "case_id": "case_0031", "metadata": {"source_index": 30}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[999, 1000, 998, -1000, 500, 499, 501, -499, -501, 0, 1, -1, 2, -2, 3, -3]) == 59488", "case_id": "case_0032", "metadata": {"source_index": 31}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9]) == 525", "case_id": "case_0033", "metadata": {"source_index": 32}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -2, -3, 4, 5, 6, 7, 8]) == 180", "case_id": "case_0034", "metadata": {"source_index": 33}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, 0, 1, -2, 2, -3, 3, -4, 4, -5, 5]) == 110", "case_id": "case_0035", "metadata": {"source_index": 34}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -20, -30, -40, -50, -60, -70, -80, -90, -100, 1, 2, 3, 4, 5]) == 60", "case_id": "case_0036", "metadata": {"source_index": 35}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 2, 3, 4, 5, -1, -2, -3, -4, -5, 6, 7, 8, 9, 10]) == 625", "case_id": "case_0037", "metadata": {"source_index": 36}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[5, 4, 3, 2, 1, -1, -2, -3, -4, -5, 6, 7, 8, 9, 10]) == 625", "case_id": "case_0038", "metadata": {"source_index": 37}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, -400, -300, -200, -100, 100, 200, 300, 400, 500]) == 9500", "case_id": "case_0039", "metadata": {"source_index": 38}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, 0, 10, -20, 0, 20, -30, 0, 30, -40]) == 400", "case_id": "case_0040", "metadata": {"source_index": 39}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, 20, 30, 40, 50, -10, -20, -30, -40, -50, 60, 70, 80, 90, 100]) == 6250", "case_id": "case_0041", "metadata": {"source_index": 40}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0", "case_id": "case_0042", "metadata": {"source_index": 41}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, 500, -250, 250, 0, 100, -100, 150]) == 5850", "case_id": "case_0043", "metadata": {"source_index": 42}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 2, 3, 4, 5, -1, -2, -3, -4, -5]) == 95", "case_id": "case_0044", "metadata": {"source_index": 43}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[9, 8, 7, 6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -6, -7, -8, -9]) == 570", "case_id": "case_0045", "metadata": {"source_index": 44}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, 10, -20, 20, -30, 30, -40, 40, -50, 50]) == 950", "case_id": "case_0046", "metadata": {"source_index": 45}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1000, 999, 998, 997, 996, 995, 994, 993, 992, 991, 990, 989, 988, 987, 986, 985, 984, 983, 982, 981, 980]) == 229460", "case_id": "case_0047", "metadata": {"source_index": 46}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -200, -300, 50, 100, 150, 200, 250]) == 4000", "case_id": "case_0048", "metadata": {"source_index": 47}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[50, 20, -10, 0, -30, 100, -200, 300, -400, 500]) == 8040", "case_id": "case_0049", "metadata": {"source_index": 48}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -200, -300, -400, 100, 200, 300, 400, 500]) == 9500", "case_id": "case_0050", "metadata": {"source_index": 49}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -2, -3, -4, -5, 0, 1, 2, 3, 4, 5]) == 110", "case_id": "case_0051", "metadata": {"source_index": 50}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[500, 499, 498, 497, 496, 495, 494, 493, 492, 491, 490, 489, 488, 487, 486]) == 59440", "case_id": "case_0052", "metadata": {"source_index": 51}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[500, -1, -2, -3, 0, 1, 2, 3, 4, 5]) == 5105", "case_id": "case_0053", "metadata": {"source_index": 52}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-999, -998, -997, -996, 999, 998, 997, 996]) == 15970", "case_id": "case_0054", "metadata": {"source_index": 53}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, 1, -2, 2, -3, 3, -4, 4, -5, 5]) == 95", "case_id": "case_0055", "metadata": {"source_index": 54}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[5, -5, 15, -15, 25, -25, 35, -35]) == 420", "case_id": "case_0056", "metadata": {"source_index": 55}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[5, -1, 3, -2, 4, -3, 2]) == 72", "case_id": "case_0057", "metadata": {"source_index": 56}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, 0, 100, -200, 200, -300, 300, -400, 400, -500, 500]) == 11000", "case_id": "case_0058", "metadata": {"source_index": 57}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[999, 1000, -999, -1000, 998, 997, -998, -997, 996, -996]) == 24970", "case_id": "case_0059", "metadata": {"source_index": 58}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -90, -80, -70, -60, -50, -40, -30, -20, -10]) == 0", "case_id": "case_0060", "metadata": {"source_index": 59}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, -1, 2, 5, -7, 8, -2]) == 137", "case_id": "case_0061", "metadata": {"source_index": 60}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1]) == 100", "case_id": "case_0062", "metadata": {"source_index": 61}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -2, 0, 1, 3, 6]) == 46", "case_id": "case_0063", "metadata": {"source_index": 62}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[100, 90, 80, 70, 60, 50, 40, 30, 20, 10, -1, -2, -3, -4, -5]) == 6565", "case_id": "case_0064", "metadata": {"source_index": 63}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -1, -1, -1, -1, -1, 1, 1, 1, 1, 1, 1]) == 36", "case_id": "case_0065", "metadata": {"source_index": 64}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, 500, -499, 499, -498, 498, -497, 497, -496, 496]) == 12470", "case_id": "case_0066", "metadata": {"source_index": 65}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]) == 100", "case_id": "case_0067", "metadata": {"source_index": 66}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[9, -1, -2, 3, -4, 5, -6, 7, -8, 9]) == 235", "case_id": "case_0068", "metadata": {"source_index": 67}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, -10, 20, -20, 30, -30, 40, -40, 50, -50]) == 950", "case_id": "case_0069", "metadata": {"source_index": 68}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 625", "case_id": "case_0070", "metadata": {"source_index": 69}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -3, -2, 1, 4, 6]) == 43", "case_id": "case_0071", "metadata": {"source_index": 70}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -2, -3, -4, -5, -6, -7, -8, -9, -10]) == 0", "case_id": "case_0072", "metadata": {"source_index": 71}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) == 3850", "case_id": "case_0073", "metadata": {"source_index": 72}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[900, 100, 200, -900, 50, -50, 300, -300, 400, -400]) == 14450", "case_id": "case_0074", "metadata": {"source_index": 73}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[10, 20, 30, 40, 50, -10, -20, -30, -40, -50]) == 950", "case_id": "case_0075", "metadata": {"source_index": 74}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -4, -3, -2, -1, 1, 2, 3, 4, 5]) == 95", "case_id": "case_0076", "metadata": {"source_index": 75}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -200, -300, -400, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 385", "case_id": "case_0077", "metadata": {"source_index": 76}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) == 161", "case_id": "case_0078", "metadata": {"source_index": 77}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-999, -998, -997, -996, -995, 995, 996, 997, 998, 999]) == 24945", "case_id": "case_0079", "metadata": {"source_index": 78}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0, 0, 0, 0, 0, 1, 1, 1, 1, 1]) == 40", "case_id": "case_0080", "metadata": {"source_index": 79}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, 0, 1, -2, 0, 2, -3, 0, 3]) == 40", "case_id": "case_0081", "metadata": {"source_index": 80}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -3, -1, 1, 3, 5]) == 35", "case_id": "case_0082", "metadata": {"source_index": 81}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-50, -50, 50, 50, -25, -25, 25, 25, -75, 75]) == 1375", "case_id": "case_0083", "metadata": {"source_index": 82}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) == 465", "case_id": "case_0084", "metadata": {"source_index": 83}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -20, -30, -40, -50, 5, 15, 25, 35, 45]) == 775", "case_id": "case_0085", "metadata": {"source_index": 84}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-9, -8, -7, -6, -5, 1, 2, 3, 4, 5]) == 69", "case_id": "case_0086", "metadata": {"source_index": 85}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -200, -300, 100, 200, 300, 400, 500]) == 9000", "case_id": "case_0087", "metadata": {"source_index": 86}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -2, -3, -4, -5, 6, 7, 8, 9, 10]) == 295", "case_id": "case_0088", "metadata": {"source_index": 87}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -90, -80, 70, 80, 90, 100]) == 1400", "case_id": "case_0089", "metadata": {"source_index": 88}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]) == 0", "case_id": "case_0090", "metadata": {"source_index": 89}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5]) == 110", "case_id": "case_0091", "metadata": {"source_index": 90}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 385", "case_id": "case_0092", "metadata": {"source_index": 91}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[50, 100, 150, 200, -10, -20, -30, -40, -50, -60]) == 3940", "case_id": "case_0093", "metadata": {"source_index": 92}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) == 715", "case_id": "case_0094", "metadata": {"source_index": 93}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[100, 100, 100, -1, -1, -1, -1, -1, -1, -1]) == 2672", "case_id": "case_0095", "metadata": {"source_index": 94}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]) == 0", "case_id": "case_0096", "metadata": {"source_index": 95}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1000, -999, -998, -997, -996, -995, -994, -993, -992, -991, -990, -989, -988, -987, -986, -985, -984, -983, -982, -981, -980]) == 0", "case_id": "case_0097", "metadata": {"source_index": 96}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -1, -1, -1, -1, -1, -1, -1, -1, -1]) == 0", "case_id": "case_0098", "metadata": {"source_index": 97}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-10, -9, -8, -7, -6, -5, -4, -3, -2, -1]) == 0", "case_id": "case_0099", "metadata": {"source_index": 98}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1000, 1000, -999, 999, -998, 998, -997, 997, -996, 996, -995, 995, -994, 994]) == 48909", "case_id": "case_0100", "metadata": {"source_index": 99}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, -2, -3, 4, 5, 6]) == 67", "case_id": "case_0101", "metadata": {"source_index": 100}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1, 2, -3, 4, -5, 6, -7, 8, -9, 10, -11, 12, -13, 14, -15, 16]) == 780", "case_id": "case_0102", "metadata": {"source_index": 101}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-500, 500, -400, 400, -300, 300, -200, 200, -100, 100]) == 9500", "case_id": "case_0103", "metadata": {"source_index": 102}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[500, -500, 250, -250, 125, -125, 62, -62, 31, -31]) == 7092", "case_id": "case_0104", "metadata": {"source_index": 103}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-1000, -500, 0, 500, 1000, 1500, 2000]) == 28000", "case_id": "case_0105", "metadata": {"source_index": 104}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 1, 1, 1, 1, 1, 1, 1, 1, 1]) == 55", "case_id": "case_0106", "metadata": {"source_index": 105}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100]) == 0", "case_id": "case_0107", "metadata": {"source_index": 106}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[5, 1, 3, 7, -5, -3, 2, 6, -2, 4]) == 207", "case_id": "case_0108", "metadata": {"source_index": 107}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-999, -998, -997, -996, 996, 997, 998, 999]) == 15970", "case_id": "case_0109", "metadata": {"source_index": 108}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-999, 999, -998, 998, -997, 997, -996, 996, -995, 995, -994, 994, -993, 993, -992, 992]) == 63796", "case_id": "case_0110", "metadata": {"source_index": 109}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[500, -500, 400, -400, 300, -300, 200, -200, 100, -100, 0]) == 11000", "case_id": "case_0111", "metadata": {"source_index": 110}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-5, -3, -1, 2, 4, 6]) == 50", "case_id": "case_0112", "metadata": {"source_index": 111}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[-999, -1000, 1000, 999, -998, 998, 0, 0, 0, 0, 0]) == 23980", "case_id": "case_0113", "metadata": {"source_index": 112}, "task_id": "reducing-dishes"}
+{"assertion": "assert candidate(satisfaction=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) == 1240", "case_id": "case_0114", "metadata": {"source_index": 113}, "task_id": "reducing-dishes"}

@@ -1,0 +1,22 @@
+{
+  "case_count": 68,
+  "cases_path": "cases/minimum-operations-to-make-binary-array-elements-equal-to-one-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minOperations",
+  "estimated_date": "2024-06-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary array nums.\nYou can do the following operation on the array any number of times (possibly zero):\n\nChoose any index i from the array and flip all the elements from index i to the end of the array.\n\nFlipping an element means changing its value from 0 to 1, and from 1 to 0.\nReturn the minimum number of operations required to make all elements in nums equal to 1.\n\u00a0\nExample 1:\n\nInput: nums = [0,1,1,0,1]\nOutput: 4\nExplanation:\nWe can do the following operations:\n\nChoose the index i = 1. The resulting array will be nums = [0,0,0,1,0].\nChoose the index i = 0. The resulting array will be nums = [1,1,1,0,1].\nChoose the index i = 4. The resulting array will be nums = [1,1,1,0,0].\nChoose the index i = 3. The resulting array will be nums = [1,1,1,1,1].\n\n\nExample 2:\n\nInput: nums = [1,0,0,0]\nOutput: 1\nExplanation:\nWe can do the following operation:\n\nChoose the index i = 1. The resulting array will be nums = [1,1,1,1].\n\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n0 <= nums[i] <= 1\n\n",
+  "question_id": 3192,
+  "reference_solution_path": "reference_solutions/minimum-operations-to-make-binary-array-elements-equal-to-one-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "minimum-operations-to-make-binary-array-elements-equal-to-one-ii"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 101,
+  "cases_path": "cases/find-maximal-uncovered-ranges.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findMaximalUncoveredRanges",
+  "estimated_date": "2023-04-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given\u00a0an integer n\u00a0which is the length of a 0-indexed array nums, and a 0-indexed 2D-array ranges, which is a list of sub-ranges of nums\u00a0(sub-ranges may overlap).\nEach row ranges[i] has exactly 2 cells:\n\nranges[i][0], which shows the start of the ith range (inclusive)\nranges[i][1], which shows the end of the ith range (inclusive)\n\nThese ranges cover some cells of nums\u00a0and leave\u00a0some cells uncovered. Your task is to find all of the uncovered ranges with maximal length.\nReturn a 2D-array answer of the uncovered ranges, sorted by the starting point in ascending order.\nBy all of the\u00a0uncovered ranges with maximal length, we mean satisfying two conditions:\n\nEach uncovered cell should belong to exactly one sub-range\nThere should not exist\u00a0two ranges (l1, r1) and (l2, r2) such that r1 + 1 = l2\n\n\u00a0\nExample 1:\n\nInput: n = 10, ranges = [[3,5],[7,8]]\nOutput: [[0,2],[6,6],[9,9]]\nExplanation: The ranges (3, 5) and (7, 8) are covered, so if we simplify the array nums to a binary array where 0 shows an uncovered cell and 1 shows a covered cell, the array becomes [0,0,0,1,1,1,0,1,1,0] in which we can observe that the ranges (0, 2), (6, 6) and (9, 9) aren't covered.\n\nExample 2:\n\nInput: n = 3, ranges = [[0,2]]\nOutput: []\nExplanation: In this example, the whole of the array nums is covered and there are no uncovered cells so the output is an empty array.\n\nExample 3:\n\nInput: n = 7, ranges = [[2,4],[0,3]]\nOutput: [[5,6]]\nExplanation: The ranges (0, 3) and (2, 4) are covered, so if we simplify the array nums to a binary array where 0 shows an uncovered cell and 1 shows a covered cell, the array becomes [1,1,1,1,1,0,0] in which we can observe that the range (5, 6) is uncovered.\n\n\u00a0\nConstraints:\n\n1 <= n <=\u00a0109\n0 <= ranges.length <= 106\nranges[i].length = 2\n0 <= ranges[i][j] <= n - 1\nranges[i][0] <=\u00a0ranges[i][1]\n\n",
+  "question_id": 2655,
+  "reference_solution_path": "reference_solutions/find-maximal-uncovered-ranges.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findMaximalUncoveredRanges(self, n: int, ranges: List[List[int]]) -> List[List[int]]:\n        ",
+  "tags": [
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "find-maximal-uncovered-ranges"
+}

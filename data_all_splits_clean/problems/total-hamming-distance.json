@@ -1,0 +1,22 @@
+{
+  "case_count": 98,
+  "cases_path": "cases/total-hamming-distance.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().totalHammingDistance",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "The Hamming distance between two integers is the number of positions at which the corresponding bits are different.\nGiven an integer array nums, return the sum of Hamming distances between all the pairs of the integers in nums.\n\u00a0\nExample 1:\n\nInput: nums = [4,14,2]\nOutput: 6\nExplanation: In binary representation, the 4 is 0100, 14 is 1110, and 2 is 0010 (just\nshowing the four bits relevant in this case).\nThe answer will be:\nHammingDistance(4, 14) + HammingDistance(4, 2) + HammingDistance(14, 2) = 2 + 2 + 2 = 6.\n\nExample 2:\n\nInput: nums = [4,14,4]\nOutput: 4\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 104\n0 <= nums[i] <= 109\nThe answer for the given input will fit in a 32-bit integer.\n\n",
+  "question_id": 477,
+  "reference_solution_path": "reference_solutions/total-hamming-distance.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def totalHammingDistance(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Math"
+  ],
+  "task_id": "total-hamming-distance"
+}

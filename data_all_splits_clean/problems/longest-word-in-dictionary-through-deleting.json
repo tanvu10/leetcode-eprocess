@@ -1,0 +1,23 @@
+{
+  "case_count": 94,
+  "cases_path": "cases/longest-word-in-dictionary-through-deleting.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findLongestWord",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s and a string array dictionary, return the longest string in the dictionary that can be formed by deleting some of the given string characters. If there is more than one possible result, return the longest word with the smallest lexicographical order. If there is no possible result, return the empty string.\n\u00a0\nExample 1:\n\nInput: s = \"abpcplea\", dictionary = [\"ale\",\"apple\",\"monkey\",\"plea\"]\nOutput: \"apple\"\n\nExample 2:\n\nInput: s = \"abpcplea\", dictionary = [\"a\",\"b\",\"c\"]\nOutput: \"a\"\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 1000\n1 <= dictionary.length <= 1000\n1 <= dictionary[i].length <= 1000\ns and dictionary[i] consist of lowercase English letters.\n\n",
+  "question_id": 524,
+  "reference_solution_path": "reference_solutions/longest-word-in-dictionary-through-deleting.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findLongestWord(self, s: str, dictionary: List[str]) -> str:\n        ",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "String",
+    "Sorting"
+  ],
+  "task_id": "longest-word-in-dictionary-through-deleting"
+}

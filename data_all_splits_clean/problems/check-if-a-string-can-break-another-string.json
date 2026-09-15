@@ -1,0 +1,22 @@
+{
+  "case_count": 120,
+  "cases_path": "cases/check-if-a-string-can-break-another-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().checkIfCanBreak",
+  "estimated_date": "2020-04-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two strings: s1 and s2 with the same\u00a0size, check if some\u00a0permutation of string s1 can break\u00a0some\u00a0permutation of string s2 or vice-versa. In other words s2 can break s1\u00a0or vice-versa.\nA string x\u00a0can break\u00a0string y\u00a0(both of size n) if x[i] >= y[i]\u00a0(in alphabetical order)\u00a0for all i\u00a0between 0 and n-1.\n\u00a0\nExample 1:\n\nInput: s1 = \"abc\", s2 = \"xya\"\nOutput: true\nExplanation: \"ayx\" is a permutation of s2=\"xya\" which can break to string \"abc\" which is a permutation of s1=\"abc\".\n\nExample 2:\n\nInput: s1 = \"abe\", s2 = \"acd\"\nOutput: false \nExplanation: All permutations for s1=\"abe\" are: \"abe\", \"aeb\", \"bae\", \"bea\", \"eab\" and \"eba\" and all permutation for s2=\"acd\" are: \"acd\", \"adc\", \"cad\", \"cda\", \"dac\" and \"dca\". However, there is not any permutation from s1 which can break some permutation from s2 and vice-versa.\n\nExample 3:\n\nInput: s1 = \"leetcodee\", s2 = \"interview\"\nOutput: true\n\n\u00a0\nConstraints:\n\ns1.length == n\ns2.length == n\n1 <= n <= 10^5\nAll strings consist of lowercase English letters.\n\n",
+  "question_id": 1433,
+  "reference_solution_path": "reference_solutions/check-if-a-string-can-break-another-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkIfCanBreak(self, s1: str, s2: str) -> bool:\n        ",
+  "tags": [
+    "Greedy",
+    "String",
+    "Sorting"
+  ],
+  "task_id": "check-if-a-string-can-break-another-string"
+}

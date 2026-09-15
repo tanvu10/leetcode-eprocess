@@ -1,0 +1,22 @@
+{
+  "case_count": 77,
+  "cases_path": "cases/number-of-spaces-cleaning-robot-cleaned.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfCleanRooms",
+  "estimated_date": "2021-10-31 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A room is represented by a 0-indexed 2D binary matrix room where a 0 represents an empty space and a 1 represents a space with an object. The top left corner of the room will be empty in all test cases.\nA cleaning robot starts at the top left corner of the room and is facing right. The robot will continue heading straight until it reaches the edge of the room or it hits an object, after which it will turn 90 degrees clockwise and repeat this process. The starting space and all spaces that the robot visits are cleaned by it.\nReturn the number of clean spaces in the room if the robot runs indefinitely.\n\u00a0\nExample 1:\n\n\u00a0\n\nInput: room = [[0,0,0],[1,1,0],[0,0,0]]\nOutput: 7\nExplanation:\n\n\u200b\u200b\u200b\u200b\u200b\u200b\u200bThe robot cleans the spaces at (0, 0), (0, 1), and (0, 2).\nThe robot is at the edge of the room, so it turns 90 degrees clockwise and now faces down.\nThe robot cleans the spaces at (1, 2), and (2, 2).\nThe robot is at the edge of the room, so it turns 90 degrees clockwise and now faces left.\nThe robot cleans the spaces at (2, 1), and (2, 0).\nThe robot has cleaned all 7 empty spaces, so return 7.\n\n\nExample 2:\n\n\u00a0\n\nInput: room = [[0,1,0],[1,0,0],[0,0,0]]\nOutput: 1\nExplanation:\n\nThe robot cleans the space at (0, 0).\nThe robot hits an object, so it turns 90 degrees clockwise and now faces down.\nThe robot hits an object, so it turns 90 degrees clockwise and now faces left.\nThe robot is at the edge of the room, so it turns 90 degrees clockwise and now faces up.\nThe robot is at the edge of the room, so it turns 90 degrees clockwise and now faces right.\nThe robot is back at its starting position.\nThe robot has cleaned 1 space, so return 1.\n\n\nExample 3:\n\nInput: room = [[0,0,0],[0,0,0],[0,0,0]]\nOutput: 8\u200b\u200b\u200b\u200b\u200b\u200b\u200b\n\u00a0\n\n\u00a0\nConstraints:\n\nm == room.length\nn == room[r].length\n1 <= m, n <= 300\nroom[r][c] is either 0 or 1.\nroom[0][0] == 0\n\n",
+  "question_id": 2061,
+  "reference_solution_path": "reference_solutions/number-of-spaces-cleaning-robot-cleaned.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfCleanRooms(self, room: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Matrix",
+    "Simulation"
+  ],
+  "task_id": "number-of-spaces-cleaning-robot-cleaned"
+}

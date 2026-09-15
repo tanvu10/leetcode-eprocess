@@ -1,0 +1,21 @@
+{
+  "case_count": 104,
+  "cases_path": "cases/palindrome-removal.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minimumMoves",
+  "estimated_date": "2019-10-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array arr.\nIn one move, you can select a palindromic subarray arr[i], arr[i + 1], ..., arr[j] where i <= j, and remove that subarray from the given array. Note that after removing a subarray, the elements on the left and on the right of that subarray move to fill the gap left by the removal.\nReturn the minimum number of moves needed to remove all numbers from the array.\n\u00a0\nExample 1:\n\nInput: arr = [1,2]\nOutput: 2\n\nExample 2:\n\nInput: arr = [1,3,4,1,5]\nOutput: 3\nExplanation: Remove [4] then remove [1,3,1] then remove [5].\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 100\n1 <= arr[i] <= 20\n\n",
+  "question_id": 1246,
+  "reference_solution_path": "reference_solutions/palindrome-removal.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumMoves(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "palindrome-removal"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 84,
+  "cases_path": "cases/mirror-reflection.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().mirrorReflection",
+  "estimated_date": "2018-06-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is a special square room with mirrors on each of the four walls. Except for the southwest corner, there are receptors on each of the remaining corners, numbered 0, 1, and 2.\nThe square room has walls of length p\u00a0and a laser ray from the southwest corner first meets the east wall at a distance q from the 0th receptor.\nGiven the two integers p and q, return the number of the receptor that the ray meets first.\nThe test cases are guaranteed so that the ray will meet a receptor eventually.\n\u00a0\nExample 1:\n\n\nInput: p = 2, q = 1\nOutput: 2\nExplanation: The ray meets receptor 2 the first time it gets reflected back to the left wall.\n\nExample 2:\n\nInput: p = 3, q = 1\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= q <= p <= 1000\n\n",
+  "question_id": 858,
+  "reference_solution_path": "reference_solutions/mirror-reflection.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def mirrorReflection(self, p: int, q: int) -> int:\n        ",
+  "tags": [
+    "Geometry",
+    "Math",
+    "Number Theory"
+  ],
+  "task_id": "mirror-reflection"
+}

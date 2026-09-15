@@ -1,0 +1,21 @@
+{
+  "case_count": 96,
+  "cases_path": "cases/maximum-alternating-subsequence-sum.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxAlternatingSum",
+  "estimated_date": "2021-06-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "The alternating sum of a 0-indexed array is defined as the sum of the elements at even indices minus the sum of the elements at odd indices.\\r\n\\r\n\\r\n\tFor example, the alternating sum of [4,2,5,3] is (4 + 5) - (2 + 3) = 4.\\r\n\\r\n\\r\nGiven an array nums, return the maximum alternating sum of any subsequence of nums (after reindexing the elements of the subsequence).\\r\n\\r\n\\r\n\\r\n\\r\nA subsequence of an array is a new array generated from the original array by deleting some elements (possibly none) without changing the remaining elements' relative order. For example, [2,7,4] is a subsequence of [4,2,3,7,2,1,4] (the underlined elements), while [2,4,2] is not.\\r\n\\r\n\u00a0\\r\nExample 1:\\r\n\\r\n\\r\nInput: nums = [4,2,5,3]\\r\nOutput: 7\\r\nExplanation: It is optimal to choose the subsequence [4,2,5] with alternating sum (4 + 5) - 2 = 7.\\r\n\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: nums = [5,6,7,8]\\r\nOutput: 8\\r\nExplanation: It is optimal to choose the subsequence [8] with alternating sum 8.\\r\n\\r\n\\r\nExample 3:\\r\n\\r\n\\r\nInput: nums = [6,2,1,2,4,5]\\r\nOutput: 10\\r\nExplanation: It is optimal to choose the subsequence [6,1,5] with alternating sum (6 + 5) - 1 = 10.\\r\n\\r\n\\r\n\u00a0\\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= nums.length <= 105\\r\n\t1 <= nums[i] <= 105\\r\n",
+  "question_id": 1911,
+  "reference_solution_path": "reference_solutions/maximum-alternating-subsequence-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxAlternatingSum(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "maximum-alternating-subsequence-sum"
+}

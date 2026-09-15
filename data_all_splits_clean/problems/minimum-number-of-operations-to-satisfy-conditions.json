@@ -1,0 +1,22 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/minimum-number-of-operations-to-satisfy-conditions.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumOperations",
+  "estimated_date": "2024-04-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D matrix grid of size m x n. In one operation, you can change the value of any cell to any non-negative number. You need to perform some operations such that each cell grid[i][j] is:\n\nEqual to the cell below it, i.e. grid[i][j] == grid[i + 1][j] (if it exists).\nDifferent from the cell to its right, i.e. grid[i][j] != grid[i][j + 1] (if it exists).\n\nReturn the minimum number of operations needed.\n\u00a0\nExample 1:\n\nInput: grid = [[1,0,2],[1,0,2]]\nOutput: 0\nExplanation:\n\nAll the cells in the matrix already satisfy the properties.\n\nExample 2:\n\nInput: grid = [[1,1,1],[0,0,0]]\nOutput: 3\nExplanation:\n\nThe matrix becomes [[1,0,1],[1,0,1]] which satisfies the properties, by doing these 3 operations:\n\nChange grid[1][0] to 1.\nChange grid[0][1] to 0.\nChange grid[1][2] to 1.\n\n\nExample 3:\n\nInput: grid = [[1],[2],[3]]\nOutput: 2\nExplanation:\n\nThere is a single column. We can change the value to 1 in each cell using 2 operations.\n\n\u00a0\nConstraints:\n\n1 <= n, m <= 1000\n0 <= grid[i][j] <= 9\n\n",
+  "question_id": 3122,
+  "reference_solution_path": "reference_solutions/minimum-number-of-operations-to-satisfy-conditions.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumOperations(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "task_id": "minimum-number-of-operations-to-satisfy-conditions"
+}

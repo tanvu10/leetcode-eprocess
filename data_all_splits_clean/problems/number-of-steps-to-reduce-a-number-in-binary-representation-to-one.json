@@ -1,0 +1,21 @@
+{
+  "case_count": 101,
+  "cases_path": "cases/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numSteps",
+  "estimated_date": "2020-04-05 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given the binary representation of an integer as a string s, return the number of steps to reduce it to 1 under the following rules:\n\n\nIf the current number is even, you have to divide it by 2.\n\n\nIf the current number is odd, you have to add 1 to it.\n\n\nIt is guaranteed that you can always reach one for all test cases.\n\u00a0\nExample 1:\n\nInput: s = \"1101\"\nOutput: 6\nExplanation: \"1101\" corressponds to number 13 in their decimal representation.\nStep 1) 13 is odd, add 1 and obtain 14.\u00a0\nStep 2) 14 is even, divide by 2 and obtain 7.\nStep 3) 7 is odd, add 1 and obtain 8.\nStep 4) 8 is even, divide by 2 and obtain 4.\u00a0 \nStep 5) 4 is even, divide by 2 and obtain 2.\u00a0\nStep 6) 2 is even, divide by 2 and obtain 1.\u00a0 \n\nExample 2:\n\nInput: s = \"10\"\nOutput: 1\nExplanation: \"10\" corresponds to number 2 in their decimal representation.\nStep 1) 2 is even, divide by 2 and obtain 1.\u00a0 \n\nExample 3:\n\nInput: s = \"1\"\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= s.length\u00a0<= 500\ns consists of characters '0' or '1'\ns[0] == '1'\n\n",
+  "question_id": 1404,
+  "reference_solution_path": "reference_solutions/number-of-steps-to-reduce-a-number-in-binary-representation-to-one.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numSteps(self, s: str) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "String"
+  ],
+  "task_id": "number-of-steps-to-reduce-a-number-in-binary-representation-to-one"
+}

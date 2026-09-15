@@ -1,0 +1,23 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/minimum-additions-to-make-valid-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().addMinimum",
+  "estimated_date": "2023-04-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string word to which you can insert letters \"a\", \"b\" or \"c\" anywhere and any number of times, return the minimum number of letters that must be inserted so that word becomes valid.\nA string is called valid if it can be formed by concatenating the string \"abc\" several times.\n\u00a0\nExample 1:\n\nInput: word = \"b\"\nOutput: 2\nExplanation: Insert the letter \"a\" right before \"b\", and the letter \"c\" right next to \"b\" to obtain the valid string \"abc\".\n\nExample 2:\n\nInput: word = \"aaa\"\nOutput: 6\nExplanation: Insert letters \"b\" and \"c\" next to each \"a\" to obtain the valid string \"abcabcabc\".\n\nExample 3:\n\nInput: word = \"abc\"\nOutput: 0\nExplanation: word is already valid. No modifications are needed. \n\n\u00a0\nConstraints:\n\n1 <= word.length <= 50\nword consists of letters \"a\", \"b\"\u00a0and \"c\" only.\u00a0\n\n",
+  "question_id": 2645,
+  "reference_solution_path": "reference_solutions/minimum-additions-to-make-valid-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def addMinimum(self, word: str) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "minimum-additions-to-make-valid-string"
+}

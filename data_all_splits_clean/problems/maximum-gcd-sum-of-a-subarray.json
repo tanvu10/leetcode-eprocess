@@ -1,0 +1,23 @@
+{
+  "case_count": 97,
+  "cases_path": "cases/maximum-gcd-sum-of-a-subarray.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maxGcdSum",
+  "estimated_date": "2023-11-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array of integers nums and an integer k.\nThe gcd-sum of an array a is calculated as follows:\n\nLet s be the sum of all the elements of a.\nLet g be the greatest common divisor of all the elements of a.\nThe gcd-sum of a is equal to s * g.\n\nReturn the maximum gcd-sum of a subarray of nums with at least k elements.\n\u00a0\nExample 1:\n\nInput: nums = [2,1,4,4,4,2], k = 2\nOutput: 48\nExplanation: We take the subarray [4,4,4], the gcd-sum of this array is 4 * (4 + 4 + 4) = 48.\nIt can be shown that we can not select any other subarray with a gcd-sum greater than 48.\nExample 2:\n\nInput: nums = [7,3,9,4], k = 1\nOutput: 81\nExplanation: We take the subarray [9], the gcd-sum of this array is 9 * 9 = 81.\nIt can be shown that we can not select any other subarray with a gcd-sum greater than 81.\n\u00a0\nConstraints:\n\nn == nums.length\n1 <= n <= 105\n1 <= nums[i] <= 106\n1 <= k <= n\n\n",
+  "question_id": 2941,
+  "reference_solution_path": "reference_solutions/maximum-gcd-sum-of-a-subarray.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxGcdSum(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Binary Search",
+    "Number Theory"
+  ],
+  "task_id": "maximum-gcd-sum-of-a-subarray"
+}

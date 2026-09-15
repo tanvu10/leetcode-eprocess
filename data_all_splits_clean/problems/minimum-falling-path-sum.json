@@ -1,0 +1,22 @@
+{
+  "case_count": 79,
+  "cases_path": "cases/minimum-falling-path-sum.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minFallingPathSum",
+  "estimated_date": "2018-10-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an n x n array of integers matrix, return the minimum sum of any falling path through matrix.\nA falling path starts at any element in the first row and chooses the element in the next row that is either directly below or diagonally left/right. Specifically, the next element from position (row, col) will be (row + 1, col - 1), (row + 1, col), or (row + 1, col + 1).\n\u00a0\nExample 1:\n\n\nInput: matrix = [[2,1,3],[6,5,4],[7,8,9]]\nOutput: 13\nExplanation: There are two falling paths with a minimum sum as shown.\n\nExample 2:\n\n\nInput: matrix = [[-19,57],[-40,-5]]\nOutput: -59\nExplanation: The falling path with a minimum sum is shown.\n\n\u00a0\nConstraints:\n\nn == matrix.length == matrix[i].length\n1 <= n <= 100\n-100 <= matrix[i][j] <= 100\n\n",
+  "question_id": 931,
+  "reference_solution_path": "reference_solutions/minimum-falling-path-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minFallingPathSum(self, matrix: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "task_id": "minimum-falling-path-sum"
+}

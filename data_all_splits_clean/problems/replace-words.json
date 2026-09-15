@@ -1,0 +1,23 @@
+{
+  "case_count": 184,
+  "cases_path": "cases/replace-words.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().replaceWords",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "In English, we have a concept called root, which can be followed by some other word to form another longer word - let's call this word derivative. For example, when the root \"help\" is followed by the word \"ful\", we can form a derivative \"helpful\".\nGiven a dictionary consisting of many roots and a sentence consisting of words separated by spaces, replace all the derivatives in the sentence with the root forming it. If a derivative can be replaced by more than one root, replace it with the root that has the shortest length.\nReturn the sentence after the replacement.\n\u00a0\nExample 1:\n\nInput: dictionary = [\"cat\",\"bat\",\"rat\"], sentence = \"the cattle was rattled by the battery\"\nOutput: \"the cat was rat by the bat\"\n\nExample 2:\n\nInput: dictionary = [\"a\",\"b\",\"c\"], sentence = \"aadsfasf absbs bbab cadsfafs\"\nOutput: \"a a b c\"\n\n\u00a0\nConstraints:\n\n1 <= dictionary.length <= 1000\n1 <= dictionary[i].length <= 100\ndictionary[i] consists of only lower-case letters.\n1 <= sentence.length <= 106\nsentence consists of only lower-case letters and spaces.\nThe number of words in sentence is in the range [1, 1000]\nThe length of each word in sentence is in the range [1, 1000]\nEvery two consecutive words in sentence will be separated by exactly one space.\nsentence does not have leading or trailing spaces.\n\n",
+  "question_id": 648,
+  "reference_solution_path": "reference_solutions/replace-words.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def replaceWords(self, dictionary: List[str], sentence: str) -> str:\n        ",
+  "tags": [
+    "Trie",
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "task_id": "replace-words"
+}

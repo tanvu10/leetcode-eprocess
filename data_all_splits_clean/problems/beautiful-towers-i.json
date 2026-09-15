@@ -1,0 +1,22 @@
+{
+  "case_count": 184,
+  "cases_path": "cases/beautiful-towers-i.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumSumOfHeights",
+  "estimated_date": "2023-09-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array heights of n integers representing the number of bricks in n consecutive towers. Your task is to remove some bricks to form a mountain-shaped tower arrangement. In this arrangement, the tower heights are non-decreasing, reaching a maximum peak value with one or multiple consecutive towers and then non-increasing.\nReturn the maximum possible sum of heights of a mountain-shaped tower arrangement.\n\u00a0\nExample 1:\n\nInput: heights = [5,3,4,1,1]\nOutput: 13\nExplanation:\nWe remove some bricks to make heights =\u00a0[5,3,3,1,1], the peak is at index 0.\n\nExample 2:\n\nInput: heights = [6,5,3,9,2,7]\nOutput: 22\nExplanation:\nWe remove some bricks to make heights =\u00a0[3,3,3,9,2,2], the peak is at index 3.\n\nExample 3:\n\nInput: heights = [3,2,5,5,2,3]\nOutput: 18\nExplanation:\nWe remove some bricks to make heights = [2,2,5,5,2,2], the peak is at index 2 or 3.\n\n\u00a0\nConstraints:\n\n1 <= n == heights.length <= 103\n1 <= heights[i] <= 109\n\n",
+  "question_id": 2865,
+  "reference_solution_path": "reference_solutions/beautiful-towers-i.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumSumOfHeights(self, heights: List[int]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Array",
+    "Monotonic Stack"
+  ],
+  "task_id": "beautiful-towers-i"
+}

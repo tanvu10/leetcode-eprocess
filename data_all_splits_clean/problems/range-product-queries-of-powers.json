@@ -1,0 +1,22 @@
+{
+  "case_count": 90,
+  "cases_path": "cases/range-product-queries-of-powers.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().productQueries",
+  "estimated_date": "2022-10-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a positive integer n, there exists a 0-indexed array called powers, composed of the minimum number of powers of 2 that sum to n. The array is sorted in non-decreasing order, and there is only one way to form the array.\nYou are also given a 0-indexed 2D integer array queries, where queries[i] = [lefti, righti]. Each queries[i] represents a query where you have to find the product of all powers[j] with lefti <= j <= righti.\nReturn an array answers, equal in length to queries, where answers[i] is the answer to the ith query. Since the answer to the ith query may be too large, each answers[i] should be returned modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: n = 15, queries = [[0,1],[2,2],[0,3]]\nOutput: [2,4,64]\nExplanation:\nFor n = 15, powers = [1,2,4,8]. It can be shown that powers cannot be a smaller size.\nAnswer to 1st query: powers[0] * powers[1] = 1 * 2 = 2.\nAnswer to 2nd query: powers[2] = 4.\nAnswer to 3rd query: powers[0] * powers[1] * powers[2] * powers[3] = 1 * 2 * 4 * 8 = 64.\nEach answer modulo 109 + 7 yields the same answer, so [2,4,64] is returned.\n\nExample 2:\n\nInput: n = 2, queries = [[0,0]]\nOutput: [2]\nExplanation:\nFor n = 2, powers = [2].\nThe answer to the only query is powers[0] = 2. The answer modulo 109 + 7 is the same, so [2] is returned.\n\n\u00a0\nConstraints:\n\n1 <= n <= 109\n1 <= queries.length <= 105\n0 <= starti <= endi < powers.length\n\n",
+  "question_id": 2438,
+  "reference_solution_path": "reference_solutions/range-product-queries-of-powers.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def productQueries(self, n: int, queries: List[List[int]]) -> List[int]:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Prefix Sum"
+  ],
+  "task_id": "range-product-queries-of-powers"
+}

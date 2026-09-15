@@ -1,0 +1,23 @@
+{
+  "case_count": 95,
+  "cases_path": "cases/minimum-operations-to-make-a-uni-value-grid.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minOperations",
+  "estimated_date": "2021-10-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D integer grid of size m x n and an integer x. In one operation, you can add x to or subtract x from any element in the grid.\nA uni-value grid is a grid where all the elements of it are equal.\nReturn the minimum number of operations to make the grid uni-value. If it is not possible, return -1.\n\u00a0\nExample 1:\n\n\nInput: grid = [[2,4],[6,8]], x = 2\nOutput: 4\nExplanation: We can make every element equal to 4 by doing the following: \n- Add x to 2 once.\n- Subtract x from 6 once.\n- Subtract x from 8 twice.\nA total of 4 operations were used.\n\nExample 2:\n\n\nInput: grid = [[1,5],[2,3]], x = 1\nOutput: 5\nExplanation: We can make every element equal to 3.\n\nExample 3:\n\n\nInput: grid = [[1,2],[3,4]], x = 2\nOutput: -1\nExplanation: It is impossible to make every element equal.\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 105\n1 <= m * n <= 105\n1 <= x, grid[i][j] <= 104\n\n",
+  "question_id": 2033,
+  "reference_solution_path": "reference_solutions/minimum-operations-to-make-a-uni-value-grid.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minOperations(self, grid: List[List[int]], x: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Matrix",
+    "Sorting"
+  ],
+  "task_id": "minimum-operations-to-make-a-uni-value-grid"
+}

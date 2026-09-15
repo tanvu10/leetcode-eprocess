@@ -1,0 +1,22 @@
+{
+  "case_count": 96,
+  "cases_path": "cases/maximum-value-of-k-coins-from-piles.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maxValueOfCoins",
+  "estimated_date": "2022-03-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There are n piles of coins on a table. Each pile consists of a positive number of coins of assorted denominations.\nIn one move, you can choose any coin on top of any pile, remove it, and add it to your wallet.\nGiven a list piles, where piles[i] is a list of integers denoting the composition of the ith pile from top to bottom, and a positive integer k, return the maximum total value of coins you can have in your wallet if you choose exactly k coins optimally.\n\u00a0\nExample 1:\n\n\nInput: piles = [[1,100,3],[7,8,9]], k = 2\nOutput: 101\nExplanation:\nThe above diagram shows the different ways we can choose k coins.\nThe maximum total we can obtain is 101.\n\nExample 2:\n\nInput: piles = [[100],[100],[100],[100],[100],[100],[1,1,1,1,1,1,700]], k = 7\nOutput: 706\nExplanation:\nThe maximum total can be obtained if we choose all coins from the last pile.\n\n\u00a0\nConstraints:\n\nn == piles.length\n1 <= n <= 1000\n1 <= piles[i][j] <= 105\n1 <= k <= sum(piles[i].length) <= 2000\n\n",
+  "question_id": 2218,
+  "reference_solution_path": "reference_solutions/maximum-value-of-k-coins-from-piles.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxValueOfCoins(self, piles: List[List[int]], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "task_id": "maximum-value-of-k-coins-from-piles"
+}

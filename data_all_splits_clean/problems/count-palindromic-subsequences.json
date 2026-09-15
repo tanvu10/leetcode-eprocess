@@ -1,0 +1,21 @@
+{
+  "case_count": 149,
+  "cases_path": "cases/count-palindromic-subsequences.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().countPalindromes",
+  "estimated_date": "2022-11-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string of digits s, return the number of palindromic subsequences of s having length 5. Since the answer may be very large, return it modulo 109 + 7.\nNote:\n\nA string is palindromic if it reads the same forward and backward.\nA subsequence is a string that can be derived from another string by deleting some or no characters without changing the order of the remaining characters.\n\n\u00a0\nExample 1:\n\nInput: s = \"103301\"\nOutput: 2\nExplanation: \nThere are 6 possible subsequences of length 5: \"10330\",\"10331\",\"10301\",\"10301\",\"13301\",\"03301\". \nTwo of them (both equal to \"10301\") are palindromic.\n\nExample 2:\n\nInput: s = \"0000000\"\nOutput: 21\nExplanation: All 21 subsequences are \"00000\", which is palindromic.\n\nExample 3:\n\nInput: s = \"9999900000\"\nOutput: 2\nExplanation: The only two palindromic subsequences are \"99999\" and \"00000\".\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 104\ns consists of digits.\n\n",
+  "question_id": 2484,
+  "reference_solution_path": "reference_solutions/count-palindromic-subsequences.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countPalindromes(self, s: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "count-palindromic-subsequences"
+}

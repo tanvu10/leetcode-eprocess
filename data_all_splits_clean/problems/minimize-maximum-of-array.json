@@ -1,0 +1,24 @@
+{
+  "case_count": 114,
+  "cases_path": "cases/minimize-maximum-of-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimizeArrayValue",
+  "estimated_date": "2022-10-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed array nums comprising of n non-negative integers.\nIn one operation, you must:\n\nChoose an integer i such that 1 <= i < n and nums[i] > 0.\nDecrease nums[i] by 1.\nIncrease nums[i - 1] by 1.\n\nReturn the minimum possible value of the maximum integer of nums after performing any number of operations.\n\u00a0\nExample 1:\n\nInput: nums = [3,7,1,6]\nOutput: 5\nExplanation:\nOne set of optimal operations is as follows:\n1. Choose i = 1, and nums becomes [4,6,1,6].\n2. Choose i = 3, and nums becomes [4,6,2,5].\n3. Choose i = 1, and nums becomes [5,5,2,5].\nThe maximum integer of nums is 5. It can be shown that the maximum number cannot be less than 5.\nTherefore, we return 5.\n\nExample 2:\n\nInput: nums = [10,1]\nOutput: 10\nExplanation:\nIt is optimal to leave nums as is, and since 10 is the maximum value, we return 10.\n\n\u00a0\nConstraints:\n\nn == nums.length\n2 <= n <= 105\n0 <= nums[i] <= 109\n\n",
+  "question_id": 2439,
+  "reference_solution_path": "reference_solutions/minimize-maximum-of-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimizeArrayValue(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Binary Search",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "task_id": "minimize-maximum-of-array"
+}

@@ -1,0 +1,24 @@
+{
+  "case_count": 64,
+  "cases_path": "cases/number-of-distinct-islands.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numDistinctIslands",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an m x n binary matrix grid. An island is a group of 1's (representing land) connected 4-directionally (horizontal or vertical.) You may assume all four edges of the grid are surrounded by water.\nAn island is considered to be the same as another if and only if one island can be translated (and not rotated or reflected) to equal the other.\nReturn the number of distinct islands.\n\u00a0\nExample 1:\n\n\nInput: grid = [[1,1,0,0,0],[1,1,0,0,0],[0,0,0,1,1],[0,0,0,1,1]]\nOutput: 1\n\nExample 2:\n\n\nInput: grid = [[1,1,0,1,1],[1,0,0,0,0],[0,0,0,0,1],[1,1,0,1,1]]\nOutput: 3\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 50\ngrid[i][j] is either 0 or 1.\n\n",
+  "question_id": 694,
+  "reference_solution_path": "reference_solutions/number-of-distinct-islands.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numDistinctIslands(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Hash Table",
+    "Hash Function"
+  ],
+  "task_id": "number-of-distinct-islands"
+}

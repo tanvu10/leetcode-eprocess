@@ -1,0 +1,21 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/count-alternating-subarrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countAlternatingSubarrays",
+  "estimated_date": "2024-03-31 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary array nums.\nWe call a subarray alternating if no two adjacent elements in the subarray have the same value.\nReturn the number of alternating subarrays in nums.\n\u00a0\nExample 1:\n\nInput: nums = [0,1,1,1]\nOutput: 5\nExplanation:\nThe following subarrays are alternating: [0], [1], [1], [1], and [0,1].\n\nExample 2:\n\nInput: nums = [1,0,1,0]\nOutput: 10\nExplanation:\nEvery subarray of the array is alternating. There are 10 possible subarrays that we can choose.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\nnums[i] is either 0 or 1.\n\n",
+  "question_id": 3101,
+  "reference_solution_path": "reference_solutions/count-alternating-subarrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countAlternatingSubarrays(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math"
+  ],
+  "task_id": "count-alternating-subarrays"
+}

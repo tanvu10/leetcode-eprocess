@@ -1,0 +1,22 @@
+{
+  "case_count": 82,
+  "cases_path": "cases/count-pairs-of-equal-substrings-with-minimum-difference.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countQuadruples",
+  "estimated_date": "2021-03-14 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings firstString and secondString that are 0-indexed and consist only of lowercase English letters. Count the number of index quadruples (i,j,a,b) that satisfy the following conditions:\n\n0 <= i <= j < firstString.length\n0 <= a <= b < secondString.length\nThe substring of firstString that starts at the ith character and ends at the jth character (inclusive) is equal to the substring of secondString that starts at the ath character and ends at the bth character (inclusive).\nj - a is the minimum possible value among all quadruples that satisfy the previous conditions.\n\nReturn the number of such quadruples.\n\u00a0\nExample 1:\n\nInput: firstString = \"abcd\", secondString = \"bccda\"\nOutput: 1\nExplanation: The quadruple (0,0,4,4) is the only one that satisfies all the conditions and minimizes j - a.\n\nExample 2:\n\nInput: firstString = \"ab\", secondString = \"cd\"\nOutput: 0\nExplanation: There are no quadruples satisfying all the conditions.\n\n\u00a0\nConstraints:\n\n1 <= firstString.length, secondString.length <= 2 * 105\nBoth strings consist only of lowercase English letters.\n\n",
+  "question_id": 1794,
+  "reference_solution_path": "reference_solutions/count-pairs-of-equal-substrings-with-minimum-difference.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countQuadruples(self, firstString: str, secondString: str) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Hash Table",
+    "String"
+  ],
+  "task_id": "count-pairs-of-equal-substrings-with-minimum-difference"
+}

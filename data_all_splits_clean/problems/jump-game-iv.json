@@ -1,0 +1,22 @@
+{
+  "case_count": 60,
+  "cases_path": "cases/jump-game-iv.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minJumps",
+  "estimated_date": "2020-02-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of\u00a0integers arr, you are initially positioned at the first index of the array.\nIn one step you can jump from index i to index:\n\ni + 1 where:\u00a0i + 1 < arr.length.\ni - 1 where:\u00a0i - 1 >= 0.\nj where: arr[i] == arr[j] and i != j.\n\nReturn the minimum number of steps to reach the last index of the array.\nNotice that you can not jump outside of the array at any time.\n\u00a0\nExample 1:\n\nInput: arr = [100,-23,-23,404,100,23,23,23,3,404]\nOutput: 3\nExplanation: You need three jumps from index 0 --> 4 --> 3 --> 9. Note that index 9 is the last index of the array.\n\nExample 2:\n\nInput: arr = [7]\nOutput: 0\nExplanation: Start index is the last index. You do not need to jump.\n\nExample 3:\n\nInput: arr = [7,6,9,6,9,6,9,7]\nOutput: 1\nExplanation: You can jump directly from index 0 to index 7 which is last index of the array.\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 5 * 104\n-108 <= arr[i] <= 108\n\n",
+  "question_id": 1345,
+  "reference_solution_path": "reference_solutions/jump-game-iv.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minJumps(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Breadth-First Search",
+    "Array",
+    "Hash Table"
+  ],
+  "task_id": "jump-game-iv"
+}

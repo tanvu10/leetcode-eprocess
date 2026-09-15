@@ -1,0 +1,21 @@
+{
+  "case_count": 77,
+  "cases_path": "cases/parallel-courses.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumSemesters",
+  "estimated_date": "2019-07-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer n, which indicates that there are n courses labeled from 1 to n. You are also given an array relations where relations[i] = [prevCoursei, nextCoursei], representing a prerequisite relationship between course prevCoursei and course nextCoursei: course prevCoursei has to be taken before course nextCoursei.\nIn one semester, you can take any number of courses as long as you have taken all the prerequisites in the previous semester for the courses you are taking.\nReturn the minimum number of semesters needed to take all courses. If there is no way to take all the courses, return -1.\n\u00a0\nExample 1:\n\n\nInput: n = 3, relations = [[1,3],[2,3]]\nOutput: 2\nExplanation: The figure above represents the given graph.\nIn the first semester, you can take courses 1 and 2.\nIn the second semester, you can take course 3.\n\nExample 2:\n\n\nInput: n = 3, relations = [[1,2],[2,3],[3,1]]\nOutput: -1\nExplanation: No course can be studied because they are prerequisites of each other.\n\n\u00a0\nConstraints:\n\n1 <= n <= 5000\n1 <= relations.length <= 5000\nrelations[i].length == 2\n1 <= prevCoursei, nextCoursei <= n\nprevCoursei != nextCoursei\nAll the pairs [prevCoursei, nextCoursei] are unique.\n\n",
+  "question_id": 1136,
+  "reference_solution_path": "reference_solutions/parallel-courses.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumSemesters(self, n: int, relations: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Graph",
+    "Topological Sort"
+  ],
+  "task_id": "parallel-courses"
+}

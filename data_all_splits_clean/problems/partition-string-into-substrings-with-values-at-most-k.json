@@ -1,0 +1,22 @@
+{
+  "case_count": 109,
+  "cases_path": "cases/partition-string-into-substrings-with-values-at-most-k.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumPartition",
+  "estimated_date": "2023-01-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s consisting of digits from 1 to 9 and an integer k.\nA partition of a string s is called good if:\n\nEach digit of s is part of exactly one substring.\nThe value of each substring is less than or equal to k.\n\nReturn the minimum number of substrings in a good partition of s. If no good partition of s exists, return -1.\nNote that:\n\nThe value of a string is its result when interpreted as an integer. For example, the value of \"123\" is 123 and the value of \"1\" is 1.\nA substring is a contiguous sequence of characters within a string.\n\n\u00a0\nExample 1:\n\nInput: s = \"165462\", k = 60\nOutput: 4\nExplanation: We can partition the string into substrings \"16\", \"54\", \"6\", and \"2\". Each substring has a value less than or equal to k = 60.\nIt can be shown that we cannot partition the string into less than 4 substrings.\n\nExample 2:\n\nInput: s = \"238182\", k = 5\nOutput: -1\nExplanation: There is no good partition for this string.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns[i] is a digit from '1' to '9'.\n1 <= k <= 109\n\n\u00a0\n\n",
+  "question_id": 2522,
+  "reference_solution_path": "reference_solutions/partition-string-into-substrings-with-values-at-most-k.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumPartition(self, s: str, k: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "partition-string-into-substrings-with-values-at-most-k"
+}

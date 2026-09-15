@@ -1,0 +1,21 @@
+{
+  "case_count": 78,
+  "cases_path": "cases/elimination-game.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().lastRemaining",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You have a list arr of all integers in the range [1, n] sorted in a strictly increasing order. Apply the following algorithm on arr:\n\nStarting from left to right, remove the first number and every other number afterward until you reach the end of the list.\nRepeat the previous step again, but this time from right to left, remove the rightmost number and every other number from the remaining numbers.\nKeep repeating the steps again, alternating left to right and right to left, until a single number remains.\n\nGiven the integer n, return the last number that remains in arr.\n\u00a0\nExample 1:\n\nInput: n = 9\nOutput: 6\nExplanation:\narr = [1, 2, 3, 4, 5, 6, 7, 8, 9]\narr = [2, 4, 6, 8]\narr = [2, 6]\narr = [6]\n\nExample 2:\n\nInput: n = 1\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= n <= 109\n\n",
+  "question_id": 390,
+  "reference_solution_path": "reference_solutions/elimination-game.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def lastRemaining(self, n: int) -> int:\n        ",
+  "tags": [
+    "Recursion",
+    "Math"
+  ],
+  "task_id": "elimination-game"
+}

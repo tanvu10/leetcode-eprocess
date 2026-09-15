@@ -1,0 +1,22 @@
+{
+  "case_count": 162,
+  "cases_path": "cases/push-dominoes.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().pushDominoes",
+  "estimated_date": "2018-05-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There are n dominoes in a line, and we place each domino vertically upright. In the beginning, we simultaneously push some of the dominoes either to the left or to the right.\nAfter each second, each domino that is falling to the left pushes the adjacent domino on the left. Similarly, the dominoes falling to the right push their adjacent dominoes standing on the right.\nWhen a vertical domino has dominoes falling on it from both sides, it stays still due to the balance of the forces.\nFor the purposes of this question, we will consider that a falling domino expends no additional force to a falling or already fallen domino.\nYou are given a string dominoes representing the initial state where:\n\ndominoes[i] = 'L', if the ith domino has been pushed to the left,\ndominoes[i] = 'R', if the ith domino has been pushed to the right, and\ndominoes[i] = '.', if the ith domino has not been pushed.\n\nReturn a string representing the final state.\n\u00a0\nExample 1:\n\nInput: dominoes = \"RR.L\"\nOutput: \"RR.L\"\nExplanation: The first domino expends no additional force on the second domino.\n\nExample 2:\n\n\nInput: dominoes = \".L.R...LR..L..\"\nOutput: \"LL.RR.LLRRLL..\"\n\n\u00a0\nConstraints:\n\nn == dominoes.length\n1 <= n <= 105\ndominoes[i] is either 'L', 'R', or '.'.\n\n",
+  "question_id": 838,
+  "reference_solution_path": "reference_solutions/push-dominoes.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def pushDominoes(self, dominoes: str) -> str:\n        ",
+  "tags": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "push-dominoes"
+}

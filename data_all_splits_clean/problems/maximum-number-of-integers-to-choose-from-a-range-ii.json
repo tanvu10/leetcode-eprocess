@@ -1,0 +1,23 @@
+{
+  "case_count": 107,
+  "cases_path": "cases/maximum-number-of-integers-to-choose-from-a-range-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxCount",
+  "estimated_date": "2023-01-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array banned and two integers n and maxSum. You are choosing some number of integers following the below rules:\n\nThe chosen integers have to be in the range [1, n].\nEach integer can be chosen at most once.\nThe chosen integers should not be in the array banned.\nThe sum of the chosen integers should not exceed maxSum.\n\nReturn the maximum number of integers you can choose following the mentioned rules.\n\u00a0\nExample 1:\n\nInput: banned = [1,4,6], n = 6, maxSum = 4\nOutput: 1\nExplanation: You can choose the integer 3.\n3 is in the range [1, 6], and do not appear in banned. The sum of the chosen integers is 3, which does not exceed maxSum.\n\nExample 2:\n\nInput: banned = [4,3,5,6], n = 7, maxSum = 18\nOutput: 3\nExplanation: You can choose the integers 1, 2, and 7.\nAll these integers are in the range [1, 7], all do not appear in banned, and their sum is 10, which does not exceed maxSum.\n\n\u00a0\nConstraints:\n\n1 <= banned.length <= 105\n1 <= banned[i] <= n <= 109\n1 <= maxSum <= 1015\n\n",
+  "question_id": 2557,
+  "reference_solution_path": "reference_solutions/maximum-number-of-integers-to-choose-from-a-range-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxCount(self, banned: List[int], n: int, maxSum: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Binary Search",
+    "Sorting"
+  ],
+  "task_id": "maximum-number-of-integers-to-choose-from-a-range-ii"
+}

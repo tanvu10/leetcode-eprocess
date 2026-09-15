@@ -1,0 +1,22 @@
+{
+  "case_count": 122,
+  "cases_path": "cases/remove-boxes.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().removeBoxes",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given several boxes with different colors represented by different positive numbers.\nYou may experience several rounds to remove boxes until there is no box left. Each time you can choose some continuous boxes with the same color (i.e., composed of k boxes, k >= 1), remove them and get k * k points.\nReturn the maximum points you can get.\n\u00a0\nExample 1:\n\nInput: boxes = [1,3,2,2,2,3,4,3,1]\nOutput: 23\nExplanation:\n[1, 3, 2, 2, 2, 3, 4, 3, 1] \n----> [1, 3, 3, 4, 3, 1] (3*3=9 points) \n----> [1, 3, 3, 3, 1] (1*1=1 points) \n----> [1, 1] (3*3=9 points) \n----> [] (2*2=4 points)\n\nExample 2:\n\nInput: boxes = [1,1,1]\nOutput: 9\n\nExample 3:\n\nInput: boxes = [1]\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= boxes.length <= 100\n1 <= boxes[i]\u00a0<= 100\n\n",
+  "question_id": 546,
+  "reference_solution_path": "reference_solutions/remove-boxes.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def removeBoxes(self, boxes: List[int]) -> int:\n        ",
+  "tags": [
+    "Memoization",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "remove-boxes"
+}

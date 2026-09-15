@@ -1,0 +1,21 @@
+{
+  "case_count": 100,
+  "cases_path": "cases/product-of-array-except-self.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().productExceptSelf",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums, return an array answer such that answer[i] is equal to the product of all the elements of nums except nums[i].\nThe product of any prefix or suffix of nums is guaranteed to fit in a 32-bit integer.\nYou must write an algorithm that runs in\u00a0O(n)\u00a0time and without using the division operation.\n\u00a0\nExample 1:\nInput: nums = [1,2,3,4]\nOutput: [24,12,8,6]\nExample 2:\nInput: nums = [-1,1,0,-3,3]\nOutput: [0,0,9,0,0]\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 105\n-30 <= nums[i] <= 30\nThe input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.\n\n\u00a0\nFollow up:\u00a0Can you solve the problem in O(1)\u00a0extra\u00a0space complexity? (The output array does not count as extra space for space complexity analysis.)\n",
+  "question_id": 238,
+  "reference_solution_path": "reference_solutions/product-of-array-except-self.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "task_id": "product-of-array-except-self"
+}

@@ -1,10 +1,11 @@
 from __future__ import annotations
 from datetime import datetime, timezone
+import math
 from pathlib import Path
 from typing import Any
 from .dataset import ensure_case_split, load_case_split, load_cases, load_problem, subset_cases
 from .evaluator import CandidateEvaluator
-from .evalues import compute_binomial_lr_evalue, should_stop, update_eprocess
+from .evalues import compute_binomial_lr_log_evalue, exp_or_boundary, should_stop_log, update_log_eprocess
 from .jsonio import append_jsonl, read_json, write_json
 from .openai_provider import OpenAIAttemptProvider, ReferenceAttemptProvider
 from .runner import PythonCaseRunner
@@ -72,7 +73,14 @@ def run_one_task(*, config: dict[str, Any], task_id: str, procedure_root: Path, 
     data_root = Path(config['paths']['data_root'])
     problem = load_problem(data_root, task_id)
     cases = load_cases(data_root, task_id)
-    ensure_case_split(data_root, task_id, seed=config['sampling']['split_seed'], search_fraction=config['sampling']['search_fraction'], overwrite=overwrite_splits)
+    ensure_case_split(
+        data_root,
+        task_id,
+        seed=config['sampling']['split_seed'],
+        search_fraction=config['sampling']['search_fraction'],
+        certification_fraction=config['sampling']['certification_fraction'],
+        overwrite=overwrite_splits,
+    )
     split = load_case_split(data_root, task_id)
     search_cases = subset_cases(cases, split['search_indices'])
     cert_cases = subset_cases(cases, split['certification_indices'])
@@ -94,26 +102,24 @@ def run_one_task(*, config: dict[str, Any], task_id: str, procedure_root: Path, 
 
 def run_search_loop(*, config: dict[str, Any], problem, cases, evaluator, provider, run_root: Path) -> LoopState:
     run_root.mkdir(parents=True, exist_ok=True)
-    state = LoopState(problem.task_id, alpha=config['evalues']['alpha'], current_M=config['evalues']['initial_capital'])
+    initial_capital = config['evalues']['initial_capital']
+    state = LoopState(problem.task_id, alpha=config['evalues']['alpha'], current_M=initial_capital, current_log_M=math.log(initial_capital))
+    search_sample_seed = f"{config['sampling']['split_seed']}:{problem.task_id}:search_panel"
     while state.attempt_count < config['attempt_provider']['max_attempts']:
         attempt = provider.next_attempt(problem, state.provider_history())
         if attempt is None:
             break
         append_jsonl(run_root / 'attempts.jsonl', dataclass_to_dict(attempt))
-        grading = evaluator.evaluate_attempt(attempt=attempt, problem=problem, cases=cases, sample_size=config['sampling']['search_case_sample_size'], seed=config['sampling']['split_seed'] + state.attempt_count, sample_with_replacement=config['sampling'].get('sample_with_replacement', False))
+        grading = evaluator.evaluate_attempt(attempt=attempt, problem=problem, cases=cases, sample_size=config['sampling']['search_case_sample_size'], seed=search_sample_seed, sample_with_replacement=config['sampling'].get('sample_with_replacement', False))
         append_jsonl(run_root / 'grading.jsonl', dataclass_to_dict(grading))
-        entry = build_history_entry(config, attempt, grading, state.current_M)
+        entry = build_history_entry(config, attempt, grading, state.current_log_M, enable_stopping=False)
         append_jsonl(run_root / 'eprocess.jsonl', dataclass_to_dict(entry.evalue))
         state.history.append(entry)
         state.current_M = entry.evalue.M_t
+        state.current_log_M = entry.evalue.log_M_t
         update_best(state, entry)
-        state.zero_fail_streak = state.zero_fail_streak + 1 if entry.evalue.z_fail == 0 else 0
-        if entry.stopped_after_attempt:
-            state.stopped = True; state.stop_reason = 'threshold_crossed'; break
-        if state.zero_fail_streak >= config['search_control']['zero_fail_confirmation_batches']:
-            state.stopped = True; state.stop_reason = 'zero_fail_confirmed'; break
-        if state.last_improvement_attempt_index is not None and state.attempt_count - state.last_improvement_attempt_index >= config['search_control']['stagnation_patience']:
-            state.stopped = True; state.stop_reason = 'no_improvement_recent_attempts'; break
+        if entry.evalue.z_fail == 0:
+            state.stopped = True; state.stop_reason = 'zero_fail_on_search_panel'; break
     if state.stop_reason is None:
         state.stop_reason = 'max_attempts_reached' if state.attempt_count >= config['attempt_provider']['max_attempts'] else 'attempt_provider_exhausted'
     write_json(run_root / 'final_summary.json', state.final_summary())
@@ -121,16 +127,18 @@ def run_search_loop(*, config: dict[str, Any], problem, cases, evaluator, provid
 
 def run_certification_loop(*, config: dict[str, Any], problem, cases, evaluator, attempt: AttemptRecord, run_root: Path, rounds: int) -> LoopState:
     run_root.mkdir(parents=True, exist_ok=True)
-    state = LoopState(problem.task_id, alpha=config['evalues']['alpha'], current_M=config['evalues']['initial_capital'], best_attempt_id=attempt.attempt_id, best_code_path=str(attempt.code_path))
+    initial_capital = config['evalues']['initial_capital']
+    state = LoopState(problem.task_id, alpha=config['evalues']['alpha'], current_M=initial_capital, current_log_M=math.log(initial_capital), best_attempt_id=attempt.attempt_id, best_code_path=str(attempt.code_path))
     for idx in range(rounds):
         round_attempt = AttemptRecord(f'{attempt.attempt_id}_cert_{idx + 1:03d}', attempt.task_id, f'{attempt.provider_type}_certification', attempt.code_path, dict(attempt.metadata))
         append_jsonl(run_root / 'attempts.jsonl', dataclass_to_dict(round_attempt))
-        grading = evaluator.evaluate_attempt(attempt=round_attempt, problem=problem, cases=cases, sample_size=config['sampling']['certification_case_sample_size'], seed=config['sampling']['split_seed'] + idx, sample_with_replacement=config['sampling'].get('sample_with_replacement', False))
+        grading = evaluator.evaluate_attempt(attempt=round_attempt, problem=problem, cases=cases, sample_size=config['sampling']['certification_case_sample_size'], seed=f"{config['sampling']['split_seed']}:{problem.task_id}:certification:{idx}", sample_with_replacement=True)
         append_jsonl(run_root / 'grading.jsonl', dataclass_to_dict(grading))
-        entry = build_history_entry(config, round_attempt, grading, state.current_M)
+        entry = build_history_entry(config, round_attempt, grading, state.current_log_M)
         append_jsonl(run_root / 'eprocess.jsonl', dataclass_to_dict(entry.evalue))
         state.history.append(entry)
         state.current_M = entry.evalue.M_t
+        state.current_log_M = entry.evalue.log_M_t
         state.best_z_fail = entry.evalue.z_fail
         if entry.stopped_after_attempt:
             state.stopped = True; state.stop_reason = 'threshold_crossed'; break
@@ -139,17 +147,18 @@ def run_certification_loop(*, config: dict[str, Any], problem, cases, evaluator,
     write_json(run_root / 'final_summary.json', state.final_summary())
     return state
 
-def build_history_entry(config: dict[str, Any], attempt: AttemptRecord, grading, current_M: float) -> HistoryEntry:
+def build_history_entry(config: dict[str, Any], attempt: AttemptRecord, grading, current_log_M: float, *, enable_stopping: bool = True) -> HistoryEntry:
     q0, q1 = config['evalues']['q0'], config['evalues']['q1']
-    e_t = compute_binomial_lr_evalue(grading.failure_cases, grading.total_cases, q0, q1)
-    M_t = update_eprocess(current_M, e_t)
-    step = EValueStep(attempt.attempt_id, grading.failure_cases, grading.total_cases, q0, q1, e_t, current_M, M_t)
-    return HistoryEntry(attempt=attempt, grading=grading, evalue=step, stopped_after_attempt=should_stop(M_t, config['evalues']['alpha']))
+    log_e_t = compute_binomial_lr_log_evalue(grading.failure_cases, grading.total_cases, q0, q1)
+    log_M_t = update_log_eprocess(current_log_M, log_e_t)
+    e_t = exp_or_boundary(log_e_t)
+    M_prev = exp_or_boundary(current_log_M)
+    M_t = exp_or_boundary(log_M_t)
+    step = EValueStep(attempt.attempt_id, grading.failure_cases, grading.total_cases, q0, q1, e_t, M_prev, M_t, log_e_t, current_log_M, log_M_t)
+    return HistoryEntry(attempt=attempt, grading=grading, evalue=step, stopped_after_attempt=enable_stopping and should_stop_log(log_M_t, config['evalues']['alpha']))
 
 def update_best(state: LoopState, entry: HistoryEntry) -> None:
-    current = (entry.evalue.z_fail, entry.grading.runtime_sec_mean or float('inf'), -entry.evalue.e_t)
-    previous = (state.best_z_fail if state.best_z_fail is not None else float('inf'), float('inf'), float('inf'))
-    if current < previous:
+    if state.best_z_fail is None or entry.evalue.z_fail < state.best_z_fail:
         entry.became_best_candidate = True
         state.best_attempt_id = entry.attempt.attempt_id
         state.best_code_path = str(entry.attempt.code_path)

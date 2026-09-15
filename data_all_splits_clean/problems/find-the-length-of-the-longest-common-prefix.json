@@ -1,0 +1,23 @@
+{
+  "case_count": 121,
+  "cases_path": "cases/find-the-length-of-the-longest-common-prefix.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestCommonPrefix",
+  "estimated_date": "2024-02-18 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two arrays with positive integers arr1 and arr2.\nA prefix of a positive integer is an integer formed by one or more of its digits, starting from its leftmost digit. For example, 123 is a prefix of the integer 12345, while 234 is not.\nA common prefix of two integers a and b is an integer c, such that c is a prefix of both a and b. For example, 5655359 and 56554 have common prefixes 565 and 5655 while 1223 and 43456 do not have a common prefix.\nYou need to find the length of the longest common prefix between all pairs of integers (x, y) such that x belongs to arr1 and y belongs to arr2.\nReturn the length of the longest common prefix among all pairs. If no common prefix exists among them, return 0.\n\u00a0\nExample 1:\n\nInput: arr1 = [1,10,100], arr2 = [1000]\nOutput: 3\nExplanation: There are 3 pairs (arr1[i], arr2[j]):\n- The longest common prefix of (1, 1000) is 1.\n- The longest common prefix of (10, 1000) is 10.\n- The longest common prefix of (100, 1000) is 100.\nThe longest common prefix is 100 with a length of 3.\n\nExample 2:\n\nInput: arr1 = [1,2,3], arr2 = [4,4,4]\nOutput: 0\nExplanation: There exists no common prefix for any pair (arr1[i], arr2[j]), hence we return 0.\nNote that common prefixes between elements of the same array do not count.\n\n\u00a0\nConstraints:\n\n1 <= arr1.length, arr2.length <= 5 * 104\n1 <= arr1[i], arr2[i] <= 108\n\n",
+  "question_id": 3043,
+  "reference_solution_path": "reference_solutions/find-the-length-of-the-longest-common-prefix.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestCommonPrefix(self, arr1: List[int], arr2: List[int]) -> int:\n        ",
+  "tags": [
+    "Trie",
+    "Array",
+    "Hash Table",
+    "String"
+  ],
+  "task_id": "find-the-length-of-the-longest-common-prefix"
+}

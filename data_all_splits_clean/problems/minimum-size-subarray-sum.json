@@ -1,0 +1,23 @@
+{
+  "case_count": 73,
+  "cases_path": "cases/minimum-size-subarray-sum.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minSubArrayLen",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of positive integers nums and a positive integer target, return the minimal length of a subarray whose sum is greater than or equal to target. If there is no such subarray, return 0 instead.\n\u00a0\nExample 1:\n\nInput: target = 7, nums = [2,3,1,2,4,3]\nOutput: 2\nExplanation: The subarray [4,3] has the minimal length under the problem constraint.\n\nExample 2:\n\nInput: target = 4, nums = [1,4,4]\nOutput: 1\n\nExample 3:\n\nInput: target = 11, nums = [1,1,1,1,1,1,1,1]\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= target <= 109\n1 <= nums.length <= 105\n1 <= nums[i] <= 104\n\n\u00a0\nFollow up: If you have figured out the O(n) solution, try coding another solution of which the time complexity is O(n log(n)).",
+  "question_id": 209,
+  "reference_solution_path": "reference_solutions/minimum-size-subarray-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minSubArrayLen(self, target: int, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search",
+    "Prefix Sum",
+    "Sliding Window"
+  ],
+  "task_id": "minimum-size-subarray-sum"
+}

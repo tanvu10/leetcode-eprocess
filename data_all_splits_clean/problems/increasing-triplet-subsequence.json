@@ -1,0 +1,21 @@
+{
+  "case_count": 124,
+  "cases_path": "cases/increasing-triplet-subsequence.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().increasingTriplet",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums, return true if there exists a triple of indices (i, j, k) such that i < j < k and nums[i] < nums[j] < nums[k]. If no such indices exists, return false.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,4,5]\nOutput: true\nExplanation: Any triplet where i < j < k is valid.\n\nExample 2:\n\nInput: nums = [5,4,3,2,1]\nOutput: false\nExplanation: No triplet exists.\n\nExample 3:\n\nInput: nums = [2,1,5,0,4,6]\nOutput: true\nExplanation: The triplet (3, 4, 5) is valid because nums[3] == 0 < nums[4] == 4 < nums[5] == 6.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 5 * 105\n-231 <= nums[i] <= 231 - 1\n\n\u00a0\nFollow up: Could you implement a solution that runs in O(n) time complexity and O(1) space complexity?",
+  "question_id": 334,
+  "reference_solution_path": "reference_solutions/increasing-triplet-subsequence.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def increasingTriplet(self, nums: List[int]) -> bool:\n        ",
+  "tags": [
+    "Greedy",
+    "Array"
+  ],
+  "task_id": "increasing-triplet-subsequence"
+}

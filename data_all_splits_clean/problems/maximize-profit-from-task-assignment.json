@@ -1,0 +1,23 @@
+{
+  "case_count": 205,
+  "cases_path": "cases/maximize-profit-from-task-assignment.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxProfit",
+  "estimated_date": "2025-03-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array workers, where workers[i] represents the skill level of the ith worker. You are also given a 2D integer array tasks, where:\n\ntasks[i][0] represents the skill requirement needed to complete the task.\ntasks[i][1] represents the profit earned from completing the task.\n\nEach worker can complete at most one task, and they can only take a task if their skill level is equal to the task's skill requirement. An additional worker joins today who can take up any task, regardless of the skill requirement.\nReturn the maximum total profit that can be earned by optimally assigning the tasks to the workers.\n\u00a0\nExample 1:\n\nInput: workers = [1,2,3,4,5], tasks = [[1,100],[2,400],[3,100],[3,400]]\nOutput: 1000\nExplanation:\n\nWorker 0 completes task 0.\nWorker 1 completes task 1.\nWorker 2 completes task 3.\nThe additional worker completes task 2.\n\n\nExample 2:\n\nInput: workers = [10,10000,100000000], tasks = [[1,100]]\nOutput: 100\nExplanation:\nSince no worker matches the skill requirement, only the additional worker can complete task 0.\n\nExample 3:\n\nInput: workers = [7], tasks = [[3,3],[3,3]]\nOutput: 3\nExplanation:\nThe additional worker completes task 1. Worker 0 cannot work since no task has a skill requirement of 7.\n\n\u00a0\nConstraints:\n\n1 <= workers.length <= 105\n1 <= workers[i] <= 109\n1 <= tasks.length <= 105\ntasks[i].length == 2\n1 <= tasks[i][0], tasks[i][1] <= 109\n\n",
+  "question_id": 3476,
+  "reference_solution_path": "reference_solutions/maximize-profit-from-task-assignment.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxProfit(self, workers: List[int], tasks: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "maximize-profit-from-task-assignment"
+}

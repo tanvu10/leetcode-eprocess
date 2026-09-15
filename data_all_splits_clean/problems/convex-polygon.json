@@ -1,0 +1,22 @@
+{
+  "case_count": 112,
+  "cases_path": "cases/convex-polygon.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().isConvex",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array of points on the X-Y plane points where points[i] = [xi, yi]. The points form a polygon when joined sequentially.\nReturn true if this polygon is convex and false otherwise.\nYou may assume the polygon formed by given points is always a simple polygon. In other words, we ensure that exactly two edges intersect at each vertex and that edges otherwise don't intersect each other.\n\u00a0\nExample 1:\n\n\nInput: points = [[0,0],[0,5],[5,5],[5,0]]\nOutput: true\n\nExample 2:\n\n\nInput: points = [[0,0],[0,10],[10,10],[10,0],[5,5]]\nOutput: false\n\n\u00a0\nConstraints:\n\n3 <= points.length <= 104\npoints[i].length == 2\n-104 <= xi, yi <= 104\nAll the given points are unique.\n\n",
+  "question_id": 469,
+  "reference_solution_path": "reference_solutions/convex-polygon.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def isConvex(self, points: List[List[int]]) -> bool:\n        ",
+  "tags": [
+    "Geometry",
+    "Array",
+    "Math"
+  ],
+  "task_id": "convex-polygon"
+}

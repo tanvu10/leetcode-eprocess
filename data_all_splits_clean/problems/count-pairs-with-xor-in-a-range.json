@@ -1,0 +1,22 @@
+{
+  "case_count": 100,
+  "cases_path": "cases/count-pairs-with-xor-in-a-range.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().countPairs",
+  "estimated_date": "2021-03-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a (0-indexed) integer array nums and two integers low and high, return the number of nice pairs.\\r\n\\r\nA nice pair is a pair (i, j) where 0 <= i < j < nums.length and low <= (nums[i] XOR nums[j]) <= high.\\r\n\\r\n\u00a0\\r\nExample 1:\\r\n\\r\n\\r\nInput: nums = [1,4,2,7], low = 2, high = 6\\r\nOutput: 6\\r\nExplanation: All nice pairs (i, j) are as follows:\\r\n    - (0, 1): nums[0] XOR nums[1] = 5 \\r\n    - (0, 2): nums[0] XOR nums[2] = 3\\r\n    - (0, 3): nums[0] XOR nums[3] = 6\\r\n    - (1, 2): nums[1] XOR nums[2] = 6\\r\n    - (1, 3): nums[1] XOR nums[3] = 3\\r\n    - (2, 3): nums[2] XOR nums[3] = 5\\r\n\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: nums = [9,8,4,2,1], low = 5, high = 14\\r\nOutput: 8\\r\nExplanation: All nice pairs (i, j) are as follows:\\r\n\u200b\u200b\u200b\u200b\u200b    - (0, 2): nums[0] XOR nums[2] = 13\\r\n\u00a0   - (0, 3): nums[0] XOR nums[3] = 11\\r\n\u00a0   - (0, 4): nums[0] XOR nums[4] = 8\\r\n\u00a0   - (1, 2): nums[1] XOR nums[2] = 12\\r\n\u00a0   - (1, 3): nums[1] XOR nums[3] = 10\\r\n\u00a0   - (1, 4): nums[1] XOR nums[4] = 9\\r\n\u00a0   - (2, 3): nums[2] XOR nums[3] = 6\\r\n\u00a0   - (2, 4): nums[2] XOR nums[4] = 5\\r\n\\r\n\u00a0\\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= nums.length <= 2 * 104\\r\n\t1 <= nums[i] <= 2 * 104\\r\n\t1 <= low <= high <= 2 * 104\\r\n",
+  "question_id": 1803,
+  "reference_solution_path": "reference_solutions/count-pairs-with-xor-in-a-range.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countPairs(self, nums: List[int], low: int, high: int) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Trie",
+    "Array"
+  ],
+  "task_id": "count-pairs-with-xor-in-a-range"
+}

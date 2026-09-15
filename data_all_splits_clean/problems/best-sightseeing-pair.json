@@ -1,0 +1,21 @@
+{
+  "case_count": 106,
+  "cases_path": "cases/best-sightseeing-pair.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxScoreSightseeingPair",
+  "estimated_date": "2019-03-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array values where values[i] represents the value of the ith sightseeing spot. Two sightseeing spots i and j have a distance j - i between them.\nThe score of a pair (i < j) of sightseeing spots is values[i] + values[j] + i - j: the sum of the values of the sightseeing spots, minus the distance between them.\nReturn the maximum score of a pair of sightseeing spots.\n\u00a0\nExample 1:\n\nInput: values = [8,1,5,2,6]\nOutput: 11\nExplanation: i = 0, j = 2, values[i] + values[j] + i - j = 8 + 5 + 0 - 2 = 11\n\nExample 2:\n\nInput: values = [1,2]\nOutput: 2\n\n\u00a0\nConstraints:\n\n2 <= values.length <= 5 * 104\n1 <= values[i] <= 1000\n\n",
+  "question_id": 1014,
+  "reference_solution_path": "reference_solutions/best-sightseeing-pair.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxScoreSightseeingPair(self, values: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "best-sightseeing-pair"
+}

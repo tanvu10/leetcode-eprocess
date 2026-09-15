@@ -1,0 +1,22 @@
+{
+  "case_count": 122,
+  "cases_path": "cases/minimum-cost-to-equalize-array.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minCostToEqualizeArray",
+  "estimated_date": "2024-05-05 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums and two integers cost1 and cost2. You are allowed to perform either of the following operations any number of times:\n\nChoose an index i from nums and increase nums[i] by 1 for a cost of cost1.\nChoose two different indices i, j, from nums and increase nums[i] and nums[j] by 1 for a cost of cost2.\n\nReturn the minimum cost required to make all elements in the array equal. \nSince the answer may be very large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: nums = [4,1], cost1 = 5, cost2 = 2\nOutput: 15\nExplanation: \nThe following operations can be performed to make the values equal:\n\nIncrease nums[1] by 1 for a cost of 5. nums becomes [4,2].\nIncrease nums[1] by 1 for a cost of 5. nums becomes [4,3].\nIncrease nums[1] by 1 for a cost of 5. nums becomes [4,4].\n\nThe total cost is 15.\n\nExample 2:\n\nInput: nums = [2,3,3,3,5], cost1 = 2, cost2 = 1\nOutput: 6\nExplanation: \nThe following operations can be performed to make the values equal:\n\nIncrease nums[0] and nums[1] by 1 for a cost of 1. nums becomes [3,4,3,3,5].\nIncrease nums[0] and nums[2] by 1 for a cost of 1. nums becomes [4,4,4,3,5].\nIncrease nums[0] and nums[3] by 1 for a cost of 1. nums becomes [5,4,4,4,5].\nIncrease nums[1] and nums[2] by 1 for a cost of 1. nums becomes [5,5,5,4,5].\nIncrease nums[3] by 1 for a cost of 2. nums becomes [5,5,5,5,5].\n\nThe total cost is 6.\n\nExample 3:\n\nInput: nums = [3,5,3], cost1 = 1, cost2 = 3\nOutput: 4\nExplanation:\nThe following operations can be performed to make the values equal:\n\nIncrease nums[0] by 1 for a cost of 1. nums becomes [4,5,3].\nIncrease nums[0] by 1 for a cost of 1. nums becomes [5,5,3].\nIncrease nums[2] by 1 for a cost of 1. nums becomes [5,5,4].\nIncrease nums[2] by 1 for a cost of 1. nums becomes [5,5,5].\n\nThe total cost is 4.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 106\n1 <= cost1 <= 106\n1 <= cost2 <= 106\n\n",
+  "question_id": 3139,
+  "reference_solution_path": "reference_solutions/minimum-cost-to-equalize-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minCostToEqualizeArray(self, nums: List[int], cost1: int, cost2: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Enumeration"
+  ],
+  "task_id": "minimum-cost-to-equalize-array"
+}

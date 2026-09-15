@@ -1,0 +1,24 @@
+{
+  "case_count": 90,
+  "cases_path": "cases/maximum-sum-with-at-most-k-elements.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxSum",
+  "estimated_date": "2025-02-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D integer matrix grid of size n x m, an integer array limits of length n, and an integer k. The task is to find the maximum sum of at most k elements from the matrix grid such that:\n\n\nThe number of elements taken from the ith row of grid does not exceed limits[i].\n\n\nReturn the maximum sum.\n\u00a0\nExample 1:\n\nInput: grid = [[1,2],[3,4]], limits = [1,2], k = 2\nOutput: 7\nExplanation:\n\nFrom the second row, we can take at most 2 elements. The elements taken are 4 and 3.\nThe maximum possible sum of at most 2 selected elements is 4 + 3 = 7.\n\n\nExample 2:\n\nInput: grid = [[5,3,7],[8,2,6]], limits = [2,2], k = 3\nOutput: 21\nExplanation:\n\nFrom the first row, we can take at most 2 elements. The element taken is 7.\nFrom the second row, we can take at most 2 elements. The elements taken are 8 and 6.\nThe maximum possible sum of at most 3 selected elements is 7 + 8 + 6 = 21.\n\n\n\u00a0\nConstraints:\n\nn == grid.length == limits.length\nm == grid[i].length\n1 <= n, m <= 500\n0 <= grid[i][j] <= 105\n0 <= limits[i] <= m\n0 <= k <= min(n * m, sum(limits))\n\n",
+  "question_id": 3462,
+  "reference_solution_path": "reference_solutions/maximum-sum-with-at-most-k-elements.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxSum(self, grid: List[List[int]], limits: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Matrix",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "maximum-sum-with-at-most-k-elements"
+}

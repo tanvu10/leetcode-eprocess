@@ -1,4 +1,7 @@
 .env
 outputs
-
-
+.env_vu
+/data_all_splits
+/data_expanded
+.pytest_cache
+/data

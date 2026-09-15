@@ -1,0 +1,21 @@
+{
+  "case_count": 104,
+  "cases_path": "cases/shortest-word-distance-iii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().shortestWordDistance",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of strings wordsDict and two strings that already exist in the array word1 and word2, return the shortest distance between the occurrence of these two words in the list.\nNote that word1 and word2 may be the same. It is guaranteed that they represent two individual words in the list.\n\u00a0\nExample 1:\nInput: wordsDict = [\"practice\", \"makes\", \"perfect\", \"coding\", \"makes\"], word1 = \"makes\", word2 = \"coding\"\nOutput: 1\nExample 2:\nInput: wordsDict = [\"practice\", \"makes\", \"perfect\", \"coding\", \"makes\"], word1 = \"makes\", word2 = \"makes\"\nOutput: 3\n\n\u00a0\nConstraints:\n\n1 <= wordsDict.length <= 105\n1 <= wordsDict[i].length <= 10\nwordsDict[i] consists of lowercase English letters.\nword1 and word2 are in wordsDict.\n\n",
+  "question_id": 245,
+  "reference_solution_path": "reference_solutions/shortest-word-distance-iii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def shortestWordDistance(self, wordsDict: List[str], word1: str, word2: str) -> int:\n        ",
+  "tags": [
+    "Array",
+    "String"
+  ],
+  "task_id": "shortest-word-distance-iii"
+}

@@ -1,0 +1,24 @@
+{
+  "case_count": 63,
+  "cases_path": "cases/number-of-closed-islands.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().closedIsland",
+  "estimated_date": "2019-11-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a 2D\u00a0grid consists of 0s (land)\u00a0and 1s (water).\u00a0 An island is a maximal 4-directionally connected group of 0s and a closed island\u00a0is an island totally\u00a0(all left, top, right, bottom) surrounded by 1s.\nReturn the number of closed islands.\n\u00a0\nExample 1:\n\n\nInput: grid = [[1,1,1,1,1,1,1,0],[1,0,0,0,0,1,1,0],[1,0,1,0,1,1,1,0],[1,0,0,0,0,1,0,1],[1,1,1,1,1,1,1,0]]\nOutput: 2\nExplanation: \nIslands in gray are closed because they are completely surrounded by water (group of 1s).\nExample 2:\n\n\nInput: grid = [[0,0,1,0,0],[0,1,0,1,0],[0,1,1,1,0]]\nOutput: 1\n\nExample 3:\n\nInput: grid = [[1,1,1,1,1,1,1],\n\u00a0              [1,0,0,0,0,0,1],\n\u00a0              [1,0,1,1,1,0,1],\n\u00a0              [1,0,1,0,1,0,1],\n\u00a0              [1,0,1,1,1,0,1],\n\u00a0              [1,0,0,0,0,0,1],\n               [1,1,1,1,1,1,1]]\nOutput: 2\n\n\u00a0\nConstraints:\n\n1 <= grid.length, grid[0].length <= 100\n0 <= grid[i][j] <=1\n\n",
+  "question_id": 1254,
+  "reference_solution_path": "reference_solutions/number-of-closed-islands.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def closedIsland(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union Find",
+    "Array",
+    "Matrix"
+  ],
+  "task_id": "number-of-closed-islands"
+}

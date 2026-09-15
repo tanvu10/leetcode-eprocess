@@ -1,0 +1,24 @@
+{
+  "case_count": 78,
+  "cases_path": "cases/substrings-that-begin-and-end-with-the-same-letter.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfSubstrings",
+  "estimated_date": "2021-11-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed string s consisting of only lowercase English letters. Return the number of substrings in s that begin and end with the same character.\nA substring is a contiguous non-empty sequence of characters within a string.\n\u00a0\nExample 1:\n\nInput: s = \"abcba\"\nOutput: 7\nExplanation:\nThe substrings of length 1 that start and end with the same letter are: \"a\", \"b\", \"c\", \"b\", and \"a\".\nThe substring of length 3 that starts and ends with the same letter is: \"bcb\".\nThe substring of length 5 that starts and ends with the same letter is: \"abcba\".\n\nExample 2:\n\nInput: s = \"abacad\"\nOutput: 9\nExplanation:\nThe substrings of length 1 that start and end with the same letter are: \"a\", \"b\", \"a\", \"c\", \"a\", and \"d\".\nThe substrings of length 3 that start and end with the same letter are: \"aba\" and \"aca\".\nThe substring of length 5 that starts and ends with the same letter is: \"abaca\".\n\nExample 3:\n\nInput: s = \"a\"\nOutput: 1\nExplanation:\nThe substring of length 1 that starts and ends with the same letter is: \"a\".\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns consists only of lowercase English letters.\n\n",
+  "question_id": 2083,
+  "reference_solution_path": "reference_solutions/substrings-that-begin-and-end-with-the-same-letter.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfSubstrings(self, s: str) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "Math",
+    "String",
+    "Counting",
+    "Prefix Sum"
+  ],
+  "task_id": "substrings-that-begin-and-end-with-the-same-letter"
+}

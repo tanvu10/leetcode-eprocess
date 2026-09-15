@@ -1,0 +1,22 @@
+{
+  "case_count": 88,
+  "cases_path": "cases/number-of-music-playlists.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numMusicPlaylists",
+  "estimated_date": "2018-10-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Your music player contains n different songs. You want to listen to goal songs (not necessarily different) during your trip. To avoid boredom, you will create a playlist so that:\n\nEvery song is played at least once.\nA song can only be played again only if k other songs have been played.\n\nGiven n, goal, and k, return the number of possible playlists that you can create. Since the answer can be very large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: n = 3, goal = 3, k = 1\nOutput: 6\nExplanation: There are 6 possible playlists: [1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], and [3, 2, 1].\n\nExample 2:\n\nInput: n = 2, goal = 3, k = 0\nOutput: 6\nExplanation: There are 6 possible playlists: [1, 1, 2], [1, 2, 1], [2, 1, 1], [2, 2, 1], [2, 1, 2], and [1, 2, 2].\n\nExample 3:\n\nInput: n = 2, goal = 3, k = 1\nOutput: 2\nExplanation: There are 2 possible playlists: [1, 2, 1] and [2, 1, 2].\n\n\u00a0\nConstraints:\n\n0 <= k < n <= goal <= 100\n\n",
+  "question_id": 920,
+  "reference_solution_path": "reference_solutions/number-of-music-playlists.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numMusicPlaylists(self, n: int, goal: int, k: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "Dynamic Programming",
+    "Combinatorics"
+  ],
+  "task_id": "number-of-music-playlists"
+}

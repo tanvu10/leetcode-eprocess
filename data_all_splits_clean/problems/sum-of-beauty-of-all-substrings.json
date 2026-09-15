@@ -1,0 +1,22 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/sum-of-beauty-of-all-substrings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().beautySum",
+  "estimated_date": "2021-02-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "The beauty of a string is the difference in frequencies between the most frequent and least frequent characters.\n\nFor example, the beauty of \"abaacc\" is 3 - 1 = 2.\n\nGiven a string s, return the sum of beauty of all of its substrings.\n\u00a0\nExample 1:\n\nInput: s = \"aabcb\"\nOutput: 5\nExplanation: The substrings with non-zero beauty are [\"aab\",\"aabc\",\"aabcb\",\"abcb\",\"bcb\"], each with beauty equal to 1.\nExample 2:\n\nInput: s = \"aabcbaa\"\nOutput: 17\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 500\ns consists of only lowercase English letters.\n\n",
+  "question_id": 1781,
+  "reference_solution_path": "reference_solutions/sum-of-beauty-of-all-substrings.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def beautySum(self, s: str) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "task_id": "sum-of-beauty-of-all-substrings"
+}

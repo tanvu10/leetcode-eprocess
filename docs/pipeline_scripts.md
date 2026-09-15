@@ -98,6 +98,28 @@ python scripts/build_dataset.py \
   --count-hard 80
 ```
 
+Expanded source-test benchmark:
+
+```bash
+python scripts/build_dataset.py \
+  --data-root data_expanded \
+  --all-eligible
+```
+
+Larger train+test benchmark:
+
+```bash
+python scripts/build_dataset.py \
+  --data-root data_all_splits \
+  --all-eligible \
+  --all-source-splits
+
+python scripts/clean_dataset_by_reference.py \
+  --source-data-root data_all_splits \
+  --dest-data-root data_all_splits_clean \
+  --overwrite
+```
+
 What it does:
 
 1. Loads `newfacade/LeetCodeDataset` from Hugging Face.
@@ -107,6 +129,8 @@ What it does:
 5. Saves test cases under `data/cases`.
 6. Saves accepted reference solutions under `data/reference_solutions`.
 7. Writes `data/manifest.json`.
+
+In the default sampled mode, the builder keeps the original stratified random target counts and may use train fallback only for shortfalls. In `--all-eligible` mode, it uses every eligible Medium/Hard task from the source `test` split only by default, uses at least 60 extracted assertion cases, avoids train fallback, and records inclusion/exclusion reasons in the manifest. Add `--all-source-splits` to use both Hugging Face `train` and `test` as the task pool. For large train+test runs, use `clean_dataset_by_reference.py` afterward so every retained task has a saved reference solution that passes all generated local cases.
 
 You usually do not need to rerun this unless you want to rebuild or change the dataset selection.
 

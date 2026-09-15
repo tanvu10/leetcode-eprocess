@@ -1,0 +1,23 @@
+{
+  "case_count": 125,
+  "cases_path": "cases/smallest-missing-non-negative-integer-after-operations.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findSmallestInteger",
+  "estimated_date": "2023-03-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array nums and an integer value.\nIn one operation, you can add or subtract value from any element of nums.\n\nFor example, if nums = [1,2,3] and value = 2, you can choose to subtract value from nums[0] to make nums = [-1,2,3].\n\nThe MEX (minimum excluded) of an array is the smallest missing non-negative integer in it.\n\nFor example, the MEX of [-1,2,3] is 0 while the MEX of [1,0,3] is 2.\n\nReturn the maximum MEX of nums after applying the mentioned operation any number of times.\n\u00a0\nExample 1:\n\nInput: nums = [1,-10,7,13,6,8], value = 5\nOutput: 4\nExplanation: One can achieve this result by applying the following operations:\n- Add value to nums[1] twice to make nums = [1,0,7,13,6,8]\n- Subtract value from nums[2] once to make nums = [1,0,2,13,6,8]\n- Subtract value from nums[3] twice to make nums = [1,0,2,3,6,8]\nThe MEX of nums is 4. It can be shown that 4 is the maximum MEX we can achieve.\n\nExample 2:\n\nInput: nums = [1,-10,7,13,6,8], value = 7\nOutput: 2\nExplanation: One can achieve this result by applying the following operation:\n- subtract value from nums[2] once to make nums = [1,-10,0,13,6,8]\nThe MEX of nums is 2. It can be shown that 2 is the maximum MEX we can achieve.\n\n\u00a0\nConstraints:\n\n1 <= nums.length, value <= 105\n-109 <= nums[i] <= 109\n\n",
+  "question_id": 2598,
+  "reference_solution_path": "reference_solutions/smallest-missing-non-negative-integer-after-operations.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findSmallestInteger(self, nums: List[int], value: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Hash Table",
+    "Math"
+  ],
+  "task_id": "smallest-missing-non-negative-integer-after-operations"
+}

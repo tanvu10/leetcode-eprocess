@@ -1,0 +1,22 @@
+{
+  "case_count": 145,
+  "cases_path": "cases/number-of-ways-to-divide-a-long-corridor.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numberOfWays",
+  "estimated_date": "2022-01-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Along a long library corridor, there is a line of seats and decorative plants. You are given a 0-indexed string corridor of length n consisting of letters 'S' and 'P' where each 'S' represents a seat and each 'P' represents a plant.\nOne room divider has already been installed to the left of index 0, and another to the right of index n - 1. Additional room dividers can be installed. For each position between indices i - 1 and i (1 <= i <= n - 1), at most one divider can be installed.\nDivide the corridor into non-overlapping sections, where each section has exactly two seats with any number of plants. There may be multiple ways to perform the division. Two ways are different if there is a position with a room divider installed in the first way but not in the second way.\nReturn the number of ways to divide the corridor. Since the answer may be very large, return it modulo 109 + 7. If there is no way, return 0.\n\u00a0\nExample 1:\n\n\nInput: corridor = \"SSPPSPS\"\nOutput: 3\nExplanation: There are 3 different ways to divide the corridor.\nThe black bars in the above image indicate the two room dividers already installed.\nNote that in each of the ways, each section has exactly two seats.\n\nExample 2:\n\n\nInput: corridor = \"PPSPSP\"\nOutput: 1\nExplanation: There is only 1 way to divide the corridor, by not installing any additional dividers.\nInstalling any would create some section that does not have exactly two seats.\n\nExample 3:\n\n\nInput: corridor = \"S\"\nOutput: 0\nExplanation: There is no way to divide the corridor because there will always be a section that does not have exactly two seats.\n\n\u00a0\nConstraints:\n\nn == corridor.length\n1 <= n <= 105\ncorridor[i] is either 'S' or 'P'.\n\n",
+  "question_id": 2147,
+  "reference_solution_path": "reference_solutions/number-of-ways-to-divide-a-long-corridor.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfWays(self, corridor: str) -> int:\n        ",
+  "tags": [
+    "Math",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "number-of-ways-to-divide-a-long-corridor"
+}

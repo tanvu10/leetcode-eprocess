@@ -1,0 +1,18 @@
+{
+  "case_count": 88,
+  "cases_path": "cases/maximize-active-section-with-trade-i.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxActiveSectionsAfterTrade",
+  "estimated_date": "2025-03-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary string s of length n, where:\n\n'1' represents an active section.\n'0' represents an inactive section.\n\nYou can perform at most one trade to maximize the number of active sections in s. In a trade, you:\n\nConvert a contiguous block of '1's that is surrounded by '0's to all '0's.\nAfterward, convert a contiguous block of '0's that is surrounded by '1's to all '1's.\n\nReturn the maximum number of active sections in s after making the optimal trade.\nNote: Treat s as if it is augmented with a '1' at both ends, forming t = '1' + s + '1'. The augmented '1's do not contribute to the final count.\n\u00a0\nExample 1:\n\nInput: s = \"01\"\nOutput: 1\nExplanation:\nBecause there is no block of '1's surrounded by '0's, no valid trade is possible. The maximum number of active sections is 1.\n\nExample 2:\n\nInput: s = \"0100\"\nOutput: 4\nExplanation:\n\nString \"0100\" \u2192 Augmented to \"101001\".\nChoose \"0100\", convert \"101001\" \u2192 \"100001\" \u2192 \"111111\".\nThe final string without augmentation is \"1111\". The maximum number of active sections is 4.\n\n\nExample 3:\n\nInput: s = \"1000100\"\nOutput: 7\nExplanation:\n\nString \"1000100\" \u2192 Augmented to \"110001001\".\nChoose \"000100\", convert \"110001001\" \u2192 \"110000001\" \u2192 \"111111111\".\nThe final string without augmentation is \"1111111\". The maximum number of active sections is 7.\n\n\nExample 4:\n\nInput: s = \"01010\"\nOutput: 4\nExplanation:\n\nString \"01010\" \u2192 Augmented to \"1010101\".\nChoose \"010\", convert \"1010101\" \u2192 \"1000101\" \u2192 \"1111101\".\nThe final string without augmentation is \"11110\". The maximum number of active sections is 4.\n\n\n\u00a0\nConstraints:\n\n1 <= n == s.length <= 105\ns[i] is either '0' or '1'\n\n",
+  "question_id": 3499,
+  "reference_solution_path": "reference_solutions/maximize-active-section-with-trade-i.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxActiveSectionsAfterTrade(self, s: str) -> int:\n        ",
+  "tags": [],
+  "task_id": "maximize-active-section-with-trade-i"
+}

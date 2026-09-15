@@ -1,0 +1,23 @@
+{
+  "case_count": 77,
+  "cases_path": "cases/find-the-longest-substring-containing-vowels-in-even-counts.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findTheLongestSubstring",
+  "estimated_date": "2020-03-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given the string s, return the size of the longest substring containing each vowel an even number of times. That is, 'a', 'e', 'i', 'o', and 'u' must appear an even number of times.\n\u00a0\nExample 1:\n\nInput: s = \"eleetminicoworoep\"\nOutput: 13\nExplanation: The longest substring is \"leetminicowor\" which contains two each of the vowels: e, i and o and zero of the vowels: a and u.\n\nExample 2:\n\nInput: s = \"leetcodeisgreat\"\nOutput: 5\nExplanation: The longest substring is \"leetc\" which contains two e's.\n\nExample 3:\n\nInput: s = \"bcbcbc\"\nOutput: 6\nExplanation: In this case, the given string \"bcbcbc\" is the longest because all vowels: a, e, i, o and u appear zero times.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 5 x 10^5\ns\u00a0contains only lowercase English letters.\n\n",
+  "question_id": 1371,
+  "reference_solution_path": "reference_solutions/find-the-longest-substring-containing-vowels-in-even-counts.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findTheLongestSubstring(self, s: str) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Hash Table",
+    "String",
+    "Prefix Sum"
+  ],
+  "task_id": "find-the-longest-substring-containing-vowels-in-even-counts"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 89,
+  "cases_path": "cases/palindrome-partitioning-iii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().palindromePartition",
+  "estimated_date": "2019-12-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s containing lowercase letters and an integer k. You need to :\n\nFirst, change some characters of s to other lowercase English letters.\nThen divide s into k non-empty disjoint substrings such that each substring is a palindrome.\n\nReturn the minimal number of characters that you need to change to divide the string.\n\u00a0\nExample 1:\n\nInput: s = \"abc\", k = 2\nOutput: 1\nExplanation:\u00a0You can split the string into \"ab\" and \"c\", and change 1 character in \"ab\" to make it palindrome.\n\nExample 2:\n\nInput: s = \"aabbc\", k = 3\nOutput: 0\nExplanation:\u00a0You can split the string into \"aa\", \"bb\" and \"c\", all of them are palindrome.\nExample 3:\n\nInput: s = \"leetcode\", k = 8\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= k <= s.length <= 100.\ns only contains lowercase English letters.\n\n",
+  "question_id": 1278,
+  "reference_solution_path": "reference_solutions/palindrome-partitioning-iii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def palindromePartition(self, s: str, k: int) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "palindrome-partitioning-iii"
+}

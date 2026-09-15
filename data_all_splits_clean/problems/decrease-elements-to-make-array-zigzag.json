@@ -1,0 +1,21 @@
+{
+  "case_count": 148,
+  "cases_path": "cases/decrease-elements-to-make-array-zigzag.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().movesToMakeZigzag",
+  "estimated_date": "2019-08-04 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array nums of integers, a move\u00a0consists of choosing any element and decreasing it by 1.\nAn array A is a\u00a0zigzag array\u00a0if either:\n\nEvery even-indexed element is greater than adjacent elements, ie.\u00a0A[0] > A[1] < A[2] > A[3] < A[4] > ...\nOR, every odd-indexed element is greater than adjacent elements, ie.\u00a0A[0] < A[1] > A[2] < A[3] > A[4] < ...\n\nReturn the minimum number of moves to transform the given array nums into a zigzag array.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3]\nOutput: 2\nExplanation: We can decrease 2 to 0 or 3 to 1.\n\nExample 2:\n\nInput: nums = [9,6,1,6,2]\nOutput: 4\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 1000\n1 <= nums[i] <= 1000\n\n",
+  "question_id": 1144,
+  "reference_solution_path": "reference_solutions/decrease-elements-to-make-array-zigzag.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def movesToMakeZigzag(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array"
+  ],
+  "task_id": "decrease-elements-to-make-array-zigzag"
+}

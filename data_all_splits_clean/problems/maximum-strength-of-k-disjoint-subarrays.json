@@ -1,0 +1,22 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/maximum-strength-of-k-disjoint-subarrays.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maximumStrength",
+  "estimated_date": "2024-03-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array of integers nums with length n, and a positive odd integer k.\nSelect exactly k disjoint subarrays sub1, sub2, ..., subk from nums such that the last element of subi appears before the first element of sub{i+1} for all 1 <= i <= k-1. The goal is to maximize their combined strength.\nThe strength of the selected subarrays is defined as:\nstrength = k * sum(sub1)- (k - 1) * sum(sub2) + (k - 2) * sum(sub3) - ... - 2 * sum(sub{k-1}) + sum(subk)\nwhere sum(subi) is the sum of the elements in the i-th subarray.\nReturn the maximum possible strength that can be obtained from selecting exactly k disjoint subarrays from nums.\nNote that the chosen subarrays don't need to cover the entire array.\n\u00a0\nExample 1:\nInput: nums = [1,2,3,-1,2], k = 3\nOutput: 22\nExplanation:\nThe best possible way to select 3 subarrays is: nums[0..2], nums[3..3], and nums[4..4]. The strength is calculated as follows:\nstrength = 3 * (1 + 2 + 3) - 2 * (-1) + 2 = 22\n\u00a0\nExample 2:\nInput: nums = [12,-2,-2,-2,-2], k = 5\nOutput: 64\nExplanation:\nThe only possible way to select 5 disjoint subarrays is: nums[0..0], nums[1..1], nums[2..2], nums[3..3], and nums[4..4]. The strength is calculated as follows:\nstrength = 5 * 12 - 4 * (-2) + 3 * (-2) - 2 * (-2) + (-2) = 64\nExample 3:\nInput: nums = [-1,-2,-3], k = 1\nOutput: -1\nExplanation:\nThe best possible way to select 1 subarray is: nums[0..0]. The strength is -1.\n\u00a0\nConstraints:\n\n1 <= n <= 104\n-109 <= nums[i] <= 109\n1 <= k <= n\n1 <= n * k <= 106\nk is odd.\n\n",
+  "question_id": 3077,
+  "reference_solution_path": "reference_solutions/maximum-strength-of-k-disjoint-subarrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumStrength(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "task_id": "maximum-strength-of-k-disjoint-subarrays"
+}

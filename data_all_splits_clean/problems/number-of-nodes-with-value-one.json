@@ -1,0 +1,23 @@
+{
+  "case_count": 78,
+  "cases_path": "cases/number-of-nodes-with-value-one.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfNodes",
+  "estimated_date": "2022-10-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is an undirected connected tree with n nodes labeled from 1 to n and n - 1 edges. You are given the integer n. The parent node of a node with a label v is the node with the label floor (v / 2). The root of the tree is the node with the label 1.\n\nFor example, if n = 7, then the node with the label 3 has the node with the label floor(3 / 2) = 1 as its parent, and the node with the label 7 has the node with the label floor(7 / 2) = 3 as its parent.\n\nYou are also given an integer array queries. Initially, every node has a value 0 on it. For each query queries[i], you should flip all values in the subtree of the node with the label queries[i].\nReturn the total number of nodes with the value 1 after processing all the queries.\nNote that:\n\nFlipping the value of a node means that the node with the value 0 becomes 1 and vice versa.\nfloor(x) is equivalent to rounding x down to the nearest integer.\n\n\u00a0\nExample 1:\n\n\nInput: n = 5 , queries = [1,2,5]\nOutput: 3\nExplanation: The diagram above shows the tree structure and its status after performing the queries. The blue node represents the value 0, and the red node represents the value 1.\nAfter processing the queries, there are three red nodes (nodes with value 1): 1, 3, and 5.\n\nExample 2:\n\n\nInput: n = 3, queries = [2,3,3]\nOutput: 1\nExplanation: The diagram above shows the tree structure and its status after performing the queries. The blue node represents the value 0, and the red node represents the value 1.\nAfter processing the queries, there are one red node (node with value 1): 2.\n\n\u00a0\nConstraints:\n\n1 <= n <= 105\n1 <= queries.length <= 105\n1 <= queries[i] <= n\n\n",
+  "question_id": 2445,
+  "reference_solution_path": "reference_solutions/number-of-nodes-with-value-one.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfNodes(self, n: int, queries: List[int]) -> int:\n        ",
+  "tags": [
+    "Tree",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Binary Tree"
+  ],
+  "task_id": "number-of-nodes-with-value-one"
+}

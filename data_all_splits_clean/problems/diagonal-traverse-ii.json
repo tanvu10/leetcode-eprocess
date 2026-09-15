@@ -1,0 +1,22 @@
+{
+  "case_count": 70,
+  "cases_path": "cases/diagonal-traverse-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findDiagonalOrder",
+  "estimated_date": "2020-04-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a 2D integer array nums, return all elements of nums in diagonal order as shown in the below images.\n\u00a0\nExample 1:\n\n\nInput: nums = [[1,2,3],[4,5,6],[7,8,9]]\nOutput: [1,4,2,7,5,3,8,6,9]\n\nExample 2:\n\n\nInput: nums = [[1,2,3,4,5],[6,7],[8],[9,10,11],[12,13,14,15,16]]\nOutput: [1,6,2,8,7,3,9,4,12,10,5,13,11,14,15,16]\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i].length <= 105\n1 <= sum(nums[i].length) <= 105\n1 <= nums[i][j] <= 105\n\n",
+  "question_id": 1424,
+  "reference_solution_path": "reference_solutions/diagonal-traverse-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findDiagonalOrder(self, nums: List[List[int]]) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "diagonal-traverse-ii"
+}

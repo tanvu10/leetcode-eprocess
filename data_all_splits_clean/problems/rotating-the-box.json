@@ -1,0 +1,22 @@
+{
+  "case_count": 114,
+  "cases_path": "cases/rotating-the-box.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().rotateTheBox",
+  "estimated_date": "2021-05-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an m x n matrix of characters boxGrid representing a side-view of a box. Each cell of the box is one of the following:\n\nA stone '#'\nA stationary obstacle '*'\nEmpty '.'\n\nThe box is rotated 90 degrees clockwise, causing some of the stones to fall due to gravity. Each stone falls down until it lands on an obstacle, another stone, or the bottom of the box. Gravity does not affect the obstacles' positions, and the inertia from the box's rotation does not affect the stones' horizontal positions.\nIt is guaranteed that each stone in boxGrid rests on an obstacle, another stone, or the bottom of the box.\nReturn an n x m matrix representing the box after the rotation described above.\n\u00a0\nExample 1:\n\n\nInput: boxGrid = [[\"#\",\".\",\"#\"]]\nOutput: [[\".\"],\n\u00a0        [\"#\"],\n\u00a0        [\"#\"]]\n\nExample 2:\n\n\nInput: boxGrid = [[\"#\",\".\",\"*\",\".\"],\n\u00a0             [\"#\",\"#\",\"*\",\".\"]]\nOutput: [[\"#\",\".\"],\n\u00a0        [\"#\",\"#\"],\n\u00a0        [\"*\",\"*\"],\n\u00a0        [\".\",\".\"]]\n\nExample 3:\n\n\nInput: boxGrid = [[\"#\",\"#\",\"*\",\".\",\"*\",\".\"],\n\u00a0             [\"#\",\"#\",\"#\",\"*\",\".\",\".\"],\n\u00a0             [\"#\",\"#\",\"#\",\".\",\"#\",\".\"]]\nOutput: [[\".\",\"#\",\"#\"],\n\u00a0        [\".\",\"#\",\"#\"],\n\u00a0        [\"#\",\"#\",\"*\"],\n\u00a0        [\"#\",\"*\",\".\"],\n\u00a0        [\"#\",\".\",\"*\"],\n\u00a0        [\"#\",\".\",\".\"]]\n\n\u00a0\nConstraints:\n\nm == boxGrid.length\nn == boxGrid[i].length\n1 <= m, n <= 500\nboxGrid[i][j] is either '#', '*', or '.'.\n\n",
+  "question_id": 1861,
+  "reference_solution_path": "reference_solutions/rotating-the-box.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def rotateTheBox(self, boxGrid: List[List[str]]) -> List[List[str]]:\n        ",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "Matrix"
+  ],
+  "task_id": "rotating-the-box"
+}

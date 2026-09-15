@@ -1,0 +1,23 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/allocate-mailboxes.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minDistance",
+  "estimated_date": "2020-06-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given the array houses where houses[i] is the location of the ith house along a street and an integer k, allocate k mailboxes in the street.\nReturn the minimum total distance between each house and its nearest mailbox.\nThe test cases are generated so that the answer fits in a 32-bit integer.\n\u00a0\nExample 1:\n\n\nInput: houses = [1,4,8,10,20], k = 3\nOutput: 5\nExplanation: Allocate mailboxes in position 3, 9 and 20.\nMinimum total distance from each houses to nearest mailboxes is |3-1| + |4-3| + |9-8| + |10-9| + |20-20| = 5 \n\nExample 2:\n\n\nInput: houses = [2,3,5,12,18], k = 2\nOutput: 9\nExplanation: Allocate mailboxes in position 3 and 14.\nMinimum total distance from each houses to nearest mailboxes is |2-3| + |3-3| + |5-3| + |12-14| + |18-14| = 9.\n\n\u00a0\nConstraints:\n\n1 <= k <= houses.length <= 100\n1 <= houses[i] <= 104\nAll the integers of houses are unique.\n\n",
+  "question_id": 1478,
+  "reference_solution_path": "reference_solutions/allocate-mailboxes.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minDistance(self, houses: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "task_id": "allocate-mailboxes"
+}

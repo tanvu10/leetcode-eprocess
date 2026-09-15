@@ -1,0 +1,21 @@
+{
+  "case_count": 80,
+  "cases_path": "cases/count-number-of-homogenous-substrings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countHomogenous",
+  "estimated_date": "2021-02-14 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, return the number of homogenous substrings of s. Since the answer may be too large, return it modulo 109 + 7.\nA string is homogenous if all the characters of the string are the same.\nA substring is a contiguous sequence of characters within a string.\n\u00a0\nExample 1:\n\nInput: s = \"abbcccaa\"\nOutput: 13\nExplanation: The homogenous substrings are listed as below:\n\"a\"   appears 3 times.\n\"aa\"  appears 1 time.\n\"b\"   appears 2 times.\n\"bb\"  appears 1 time.\n\"c\"   appears 3 times.\n\"cc\"  appears 2 times.\n\"ccc\" appears 1 time.\n3 + 1 + 2 + 1 + 3 + 2 + 1 = 13.\nExample 2:\n\nInput: s = \"xy\"\nOutput: 2\nExplanation: The homogenous substrings are \"x\" and \"y\".\nExample 3:\n\nInput: s = \"zzzzz\"\nOutput: 15\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns consists of lowercase letters.\n\n",
+  "question_id": 1759,
+  "reference_solution_path": "reference_solutions/count-number-of-homogenous-substrings.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countHomogenous(self, s: str) -> int:\n        ",
+  "tags": [
+    "Math",
+    "String"
+  ],
+  "task_id": "count-number-of-homogenous-substrings"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 257,
+  "cases_path": "cases/swap-adjacent-in-lr-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().canTransform",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "In a string composed of 'L', 'R', and 'X' characters, like \"RXXLRXRXL\", a move consists of either replacing one occurrence of \"XL\" with \"LX\", or replacing one occurrence of \"RX\" with \"XR\". Given the starting string start and the ending string result, return True if and only if there exists a sequence of moves to transform start to result.\n\u00a0\nExample 1:\n\nInput: start = \"RXXLRXRXL\", result = \"XRLXXRRLX\"\nOutput: true\nExplanation: We can transform start to result following these steps:\nRXXLRXRXL ->\nXRXLRXRXL ->\nXRLXRXRXL ->\nXRLXXRRXL ->\nXRLXXRRLX\n\nExample 2:\n\nInput: start = \"X\", result = \"L\"\nOutput: false\n\n\u00a0\nConstraints:\n\n1 <= start.length\u00a0<= 104\nstart.length == result.length\nBoth start and result will only consist of characters in 'L', 'R', and\u00a0'X'.\n\n",
+  "question_id": 777,
+  "reference_solution_path": "reference_solutions/swap-adjacent-in-lr-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canTransform(self, start: str, result: str) -> bool:\n        ",
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "task_id": "swap-adjacent-in-lr-string"
+}

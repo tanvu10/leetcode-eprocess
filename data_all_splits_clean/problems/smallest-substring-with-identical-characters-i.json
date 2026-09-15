@@ -1,0 +1,22 @@
+{
+  "case_count": 120,
+  "cases_path": "cases/smallest-substring-with-identical-characters-i.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minLength",
+  "estimated_date": "2024-12-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary string s of length n and an integer numOps.\nYou are allowed to perform the following operation on s at most numOps times:\n\nSelect any index i (where 0 <= i < n) and flip s[i]. If s[i] == '1', change s[i] to '0' and vice versa.\n\nYou need to minimize the length of the longest substring of s such that all the characters in the substring are identical.\nReturn the minimum length after the operations.\n\u00a0\nExample 1:\n\nInput: s = \"000001\", numOps = 1\nOutput: 2\nExplanation:\u00a0\nBy changing s[2] to '1', s becomes \"001001\". The longest substrings with identical characters are s[0..1] and s[3..4].\n\nExample 2:\n\nInput: s = \"0000\", numOps = 2\nOutput: 1\nExplanation:\u00a0\nBy changing s[0] and s[2] to '1', s becomes \"1010\".\n\nExample 3:\n\nInput: s = \"0101\", numOps = 0\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= n == s.length <= 1000\ns consists only of '0' and '1'.\n0 <= numOps <= n\n\n",
+  "question_id": 3398,
+  "reference_solution_path": "reference_solutions/smallest-substring-with-identical-characters-i.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def minLength(self, s: str, numOps: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search",
+    "Enumeration"
+  ],
+  "task_id": "smallest-substring-with-identical-characters-i"
+}

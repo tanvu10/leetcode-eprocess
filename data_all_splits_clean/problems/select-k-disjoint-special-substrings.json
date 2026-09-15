@@ -1,0 +1,24 @@
+{
+  "case_count": 95,
+  "cases_path": "cases/select-k-disjoint-special-substrings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxSubstringLength",
+  "estimated_date": "2025-02-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s of length n and an integer k, determine whether it is possible to select k disjoint special substrings.\nA special substring is a substring where:\n\nAny character present inside the substring should not appear outside it in the string.\nThe substring is not the entire string s.\n\nNote that all k substrings must be disjoint, meaning they cannot overlap.\nReturn true if it is possible to select k such disjoint special substrings; otherwise, return false.\n\u00a0\nExample 1:\n\nInput: s = \"abcdbaefab\", k = 2\nOutput: true\nExplanation:\n\nWe can select two disjoint special substrings: \"cd\" and \"ef\".\n\"cd\" contains the characters 'c' and 'd', which do not appear elsewhere in s.\n\"ef\" contains the characters 'e' and 'f', which do not appear elsewhere in s.\n\n\nExample 2:\n\nInput: s = \"cdefdc\", k = 3\nOutput: false\nExplanation:\nThere can be at most 2 disjoint special substrings: \"e\" and \"f\". Since k = 3, the output is false.\n\nExample 3:\n\nInput: s = \"abeabe\", k = 0\nOutput: true\n\n\u00a0\nConstraints:\n\n2 <= n == s.length <= 5 * 104\n0 <= k <= 26\ns consists only of lowercase English letters.\n\n",
+  "question_id": 3458,
+  "reference_solution_path": "reference_solutions/select-k-disjoint-special-substrings.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maxSubstringLength(self, s: str, k: int) -> bool:\n        ",
+  "tags": [
+    "Greedy",
+    "Hash Table",
+    "String",
+    "Dynamic Programming",
+    "Sorting"
+  ],
+  "task_id": "select-k-disjoint-special-substrings"
+}

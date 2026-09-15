@@ -1,0 +1,21 @@
+{
+  "case_count": 106,
+  "cases_path": "cases/find-the-number-of-copy-arrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countArrays",
+  "estimated_date": "2025-02-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array original of length n and a 2D array bounds of length n x 2, where bounds[i] = [ui, vi].\nYou need to find the number of possible arrays copy of length n such that:\n\n(copy[i] - copy[i - 1]) == (original[i] - original[i - 1]) for 1 <= i <= n - 1.\nui <= copy[i] <= vi for 0 <= i <= n - 1.\n\nReturn the number of such arrays.\n\u00a0\nExample 1:\n\nInput: original = [1,2,3,4], bounds = [[1,2],[2,3],[3,4],[4,5]]\nOutput: 2\nExplanation:\nThe possible arrays are:\n\n[1, 2, 3, 4]\n[2, 3, 4, 5]\n\n\nExample 2:\n\nInput: original = [1,2,3,4], bounds = [[1,10],[2,9],[3,8],[4,7]]\nOutput: 4\nExplanation:\nThe possible arrays are:\n\n[1, 2, 3, 4]\n[2, 3, 4, 5]\n[3, 4, 5, 6]\n[4, 5, 6, 7]\n\n\nExample 3:\n\nInput: original = [1,2,1,2], bounds = [[1,1],[2,3],[3,3],[2,3]]\nOutput: 0\nExplanation:\nNo array is possible.\n\n\u00a0\nConstraints:\n\n2 <= n == original.length <= 105\n1 <= original[i] <= 109\nbounds.length == n\nbounds[i].length == 2\n1 <= bounds[i][0] <= bounds[i][1] <= 109\n\n",
+  "question_id": 3468,
+  "reference_solution_path": "reference_solutions/find-the-number-of-copy-arrays.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def countArrays(self, original: List[int], bounds: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math"
+  ],
+  "task_id": "find-the-number-of-copy-arrays"
+}

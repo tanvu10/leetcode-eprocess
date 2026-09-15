@@ -1,0 +1,24 @@
+{
+  "case_count": 67,
+  "cases_path": "cases/right-triangles.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfRightTriangles",
+  "estimated_date": "2024-04-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 2D boolean matrix grid.\nA collection of 3 elements of grid is a right triangle if one of its elements is in the same row with another element and in the same column with the third element. The 3 elements may not be next to each other.\nReturn an integer that is the number of right triangles that can be made with 3 elements of grid such that all of them have a value of 1.\n\u00a0\nExample 1:\n\n\n\n\n0\n1\n0\n\n\n0\n1\n1\n\n\n0\n1\n0\n\n\n\n\n\n\n0\n1\n0\n\n\n0\n1\n1\n\n\n0\n1\n0\n\n\n\n\n\n\n0\n1\n0\n\n\n0\n1\n1\n\n\n0\n1\n0\n\n\n\n\n\nInput: grid = [[0,1,0],[0,1,1],[0,1,0]]\nOutput: 2\nExplanation:\nThere are two right triangles with elements of the value 1. Notice that the blue ones do not\u00a0form a right triangle because the 3 elements are in the same column.\n\nExample 2:\n\n\n\n\n1\n0\n0\n0\n\n\n0\n1\n0\n1\n\n\n1\n0\n0\n0\n\n\n\n\n\nInput: grid = [[1,0,0,0],[0,1,0,1],[1,0,0,0]]\nOutput: 0\nExplanation:\nThere are no right triangles with elements of the value 1. \u00a0Notice that the blue ones do not form a right triangle.\n\nExample 3:\n\n\n\n\n1\n0\n1\n\n\n1\n0\n0\n\n\n1\n0\n0\n\n\n\n\n\n\n1\n0\n1\n\n\n1\n0\n0\n\n\n1\n0\n0\n\n\n\n\n\nInput: grid = [[1,0,1],[1,0,0],[1,0,0]]\nOutput: 2\nExplanation:\nThere are two right triangles with elements of the value 1.\n\n\u00a0\nConstraints:\n\n1 <= grid.length <= 1000\n1 <= grid[i].length <= 1000\n0 <= grid[i][j] <= 1\n\n",
+  "question_id": 3128,
+  "reference_solution_path": "reference_solutions/right-triangles.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfRightTriangles(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Combinatorics",
+    "Counting"
+  ],
+  "task_id": "right-triangles"
+}

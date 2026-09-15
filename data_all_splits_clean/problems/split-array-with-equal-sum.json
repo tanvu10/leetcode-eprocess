@@ -1,0 +1,22 @@
+{
+  "case_count": 109,
+  "cases_path": "cases/split-array-with-equal-sum.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().splitArray",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums of length n, return true if there is a triplet (i, j, k) which satisfies the following conditions:\n\n0 < i, i + 1 < j, j + 1 < k < n - 1\nThe sum of subarrays (0, i - 1), (i + 1, j - 1), (j + 1, k - 1) and (k + 1, n - 1) is equal.\n\nA subarray (l, r) represents a slice of the original array starting from the element indexed l to the element indexed r.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,1,2,1,2,1]\nOutput: true\nExplanation:\ni = 1, j = 3, k = 5. \nsum(0, i - 1) = sum(0, 0) = 1\nsum(i + 1, j - 1) = sum(2, 2) = 1\nsum(j + 1, k - 1) = sum(4, 4) = 1\nsum(k + 1, n - 1) = sum(6, 6) = 1\n\nExample 2:\n\nInput: nums = [1,2,1,2,1,2,1,2]\nOutput: false\n\n\u00a0\nConstraints:\n\nn ==\u00a0nums.length\n1 <= n <= 2000\n-106 <= nums[i] <= 106\n\n",
+  "question_id": 548,
+  "reference_solution_path": "reference_solutions/split-array-with-equal-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def splitArray(self, nums: List[int]) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "task_id": "split-array-with-equal-sum"
+}

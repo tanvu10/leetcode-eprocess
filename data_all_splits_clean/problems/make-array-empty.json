@@ -1,0 +1,26 @@
+{
+  "case_count": 216,
+  "cases_path": "cases/make-array-empty.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().countOperationsToEmptyArray",
+  "estimated_date": "2023-04-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums containing distinct numbers, and you can perform the following operations until the array is empty:\n\nIf the first element has the smallest value, remove it\nOtherwise, put the first element at the end of the array.\n\nReturn an integer denoting the number of operations it takes to make nums empty.\n\u00a0\nExample 1:\n\nInput: nums = [3,4,-1]\nOutput: 5\n\n\n\n\nOperation\nArray\n\n\n\n\n1\n[4, -1, 3]\n\n\n2\n[-1, 3, 4]\n\n\n3\n[3, 4]\n\n\n4\n[4]\n\n\n5\n[]\n\n\n\nExample 2:\n\nInput: nums = [1,2,4,3]\nOutput: 5\n\n\n\n\nOperation\nArray\n\n\n\n\n1\n[2, 4, 3]\n\n\n2\n[4, 3]\n\n\n3\n[3, 4]\n\n\n4\n[4]\n\n\n5\n[]\n\n\n\nExample 3:\n\nInput: nums = [1,2,3]\nOutput: 3\n\n\n\n\nOperation\nArray\n\n\n\n\n1\n[2, 3]\n\n\n2\n[3]\n\n\n3\n[]\n\n\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n-109\u00a0<= nums[i] <= 109\nAll values in nums are distinct.\n\n",
+  "question_id": 2659,
+  "reference_solution_path": "reference_solutions/make-array-empty.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countOperationsToEmptyArray(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Binary Indexed Tree",
+    "Segment Tree",
+    "Array",
+    "Binary Search",
+    "Ordered Set",
+    "Sorting"
+  ],
+  "task_id": "make-array-empty"
+}

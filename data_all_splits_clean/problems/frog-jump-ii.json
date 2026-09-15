@@ -1,0 +1,22 @@
+{
+  "case_count": 106,
+  "cases_path": "cases/frog-jump-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxJump",
+  "estimated_date": "2022-12-04 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array stones sorted in strictly increasing order representing the positions of stones in a river.\nA frog, initially on the first stone, wants to travel to the last stone and then return to the first stone. However, it can jump to any stone at most once.\nThe length of a jump is the absolute difference between the position of the stone the frog is currently on and the position of the stone to which the frog jumps.\n\nMore formally, if the frog is at stones[i] and is jumping to stones[j], the length of the jump is |stones[i] - stones[j]|.\n\nThe cost of a path is the maximum length of a jump among all jumps in the path.\nReturn the minimum cost of a path for the frog.\n\u00a0\nExample 1:\n\n\nInput: stones = [0,2,5,6,7]\nOutput: 5\nExplanation: The above figure represents one of the optimal paths the frog can take.\nThe cost of this path is 5, which is the maximum length of a jump.\nSince it is not possible to achieve a cost of less than 5, we return it.\n\nExample 2:\n\n\nInput: stones = [0,3,9]\nOutput: 9\nExplanation: \nThe frog can jump directly to the last stone and come back to the first stone. \nIn this case, the length of each jump will be 9. The cost for the path will be max(9, 9) = 9.\nIt can be shown that this is the minimum achievable cost.\n\n\u00a0\nConstraints:\n\n2 <= stones.length <= 105\n0 <= stones[i] <= 109\nstones[0] == 0\nstones is sorted in a strictly increasing order.\n\n",
+  "question_id": 2498,
+  "reference_solution_path": "reference_solutions/frog-jump-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxJump(self, stones: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Binary Search"
+  ],
+  "task_id": "frog-jump-ii"
+}

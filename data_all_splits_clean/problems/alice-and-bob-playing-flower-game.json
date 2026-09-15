@@ -1,0 +1,20 @@
+{
+  "case_count": 66,
+  "cases_path": "cases/alice-and-bob-playing-flower-game.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().flowerGame",
+  "estimated_date": "2024-01-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Alice and Bob are playing a turn-based game on a circular field surrounded by flowers. The circle represents the field, and there are x flowers in the clockwise direction between Alice and Bob, and y flowers in the anti-clockwise direction between them.\nThe game proceeds as follows:\n\nAlice takes the first turn.\nIn each turn, a player must choose either the clockwise or anti-clockwise direction and pick one flower from that side.\nAt the end of the turn, if there are no flowers left at all, the current player captures their opponent and wins the game.\n\nGiven two integers, n and m, the task is to compute the number of possible pairs (x, y) that satisfy the conditions:\n\nAlice must win the game according to the described rules.\nThe number of flowers x in the clockwise direction must be in the range [1,n].\nThe number of flowers y in the anti-clockwise direction must be in the range [1,m].\n\nReturn the number of possible pairs (x, y) that satisfy the conditions mentioned in the statement.\n\u00a0\nExample 1:\n\nInput: n = 3, m = 2\nOutput: 3\nExplanation: The following pairs satisfy conditions described in the statement: (1,2), (3,2), (2,1).\n\nExample 2:\n\nInput: n = 1, m = 1\nOutput: 0\nExplanation: No pairs satisfy the conditions described in the statement.\n\n\u00a0\nConstraints:\n\n1 <= n, m <= 105\n\n",
+  "question_id": 3021,
+  "reference_solution_path": "reference_solutions/alice-and-bob-playing-flower-game.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def flowerGame(self, n: int, m: int) -> int:\n        ",
+  "tags": [
+    "Math"
+  ],
+  "task_id": "alice-and-bob-playing-flower-game"
+}

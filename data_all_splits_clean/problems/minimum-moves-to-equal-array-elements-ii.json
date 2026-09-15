@@ -1,0 +1,22 @@
+{
+  "case_count": 79,
+  "cases_path": "cases/minimum-moves-to-equal-array-elements-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minMoves2",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums of size n, return the minimum number of moves required to make all array elements equal.\nIn one move, you can increment or decrement an element of the array by 1.\nTest cases are designed so that the answer will fit in a 32-bit integer.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3]\nOutput: 2\nExplanation:\nOnly two moves are needed (remember each move increments or decrements one element):\n[1,2,3]  =>  [2,2,3]  =>  [2,2,2]\n\nExample 2:\n\nInput: nums = [1,10,2,9]\nOutput: 16\n\n\u00a0\nConstraints:\n\nn == nums.length\n1 <= nums.length <= 105\n-109 <= nums[i] <= 109\n\n",
+  "question_id": 462,
+  "reference_solution_path": "reference_solutions/minimum-moves-to-equal-array-elements-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minMoves2(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Math",
+    "Sorting"
+  ],
+  "task_id": "minimum-moves-to-equal-array-elements-ii"
+}

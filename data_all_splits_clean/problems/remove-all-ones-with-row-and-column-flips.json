@@ -1,0 +1,23 @@
+{
+  "case_count": 82,
+  "cases_path": "cases/remove-all-ones-with-row-and-column-flips.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().removeOnes",
+  "estimated_date": "2022-01-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an m x n binary matrix grid.\nIn one operation, you can choose any row or column and flip each value in that row or column (i.e., changing all 0's to 1's, and all 1's to 0's).\nReturn true if it is possible to remove all 1's from grid using any number of operations or false otherwise.\n\u00a0\nExample 1:\n\n\nInput: grid = [[0,1,0],[1,0,1],[0,1,0]]\nOutput: true\nExplanation: One possible way to remove all 1's from grid is to:\n- Flip the middle row\n- Flip the middle column\n\nExample 2:\n\n\nInput: grid = [[1,1,0],[0,0,0],[0,0,0]]\nOutput: false\nExplanation: It is impossible to remove all 1's from grid.\n\nExample 3:\n\n\nInput: grid = [[0]]\nOutput: true\nExplanation: There are no 1's in grid.\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 300\ngrid[i][j] is either 0 or 1.\n\n",
+  "question_id": 2128,
+  "reference_solution_path": "reference_solutions/remove-all-ones-with-row-and-column-flips.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def removeOnes(self, grid: List[List[int]]) -> bool:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Math",
+    "Matrix"
+  ],
+  "task_id": "remove-all-ones-with-row-and-column-flips"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 101,
+  "cases_path": "cases/validate-stack-sequences.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().validateStackSequences",
+  "estimated_date": "2018-11-25 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two integer arrays pushed and popped each with distinct values, return true if this could have been the result of a sequence of push and pop operations on an initially empty stack, or false otherwise.\n\u00a0\nExample 1:\n\nInput: pushed = [1,2,3,4,5], popped = [4,5,3,2,1]\nOutput: true\nExplanation: We might do the following sequence:\npush(1), push(2), push(3), push(4),\npop() -> 4,\npush(5),\npop() -> 5, pop() -> 3, pop() -> 2, pop() -> 1\n\nExample 2:\n\nInput: pushed = [1,2,3,4,5], popped = [4,3,5,1,2]\nOutput: false\nExplanation: 1 cannot be popped before 2.\n\n\u00a0\nConstraints:\n\n1 <= pushed.length <= 1000\n0 <= pushed[i] <= 1000\nAll the elements of pushed are unique.\npopped.length == pushed.length\npopped is a permutation of pushed.\n\n",
+  "question_id": 946,
+  "reference_solution_path": "reference_solutions/validate-stack-sequences.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def validateStackSequences(self, pushed: List[int], popped: List[int]) -> bool:\n        ",
+  "tags": [
+    "Stack",
+    "Array",
+    "Simulation"
+  ],
+  "task_id": "validate-stack-sequences"
+}

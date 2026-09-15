@@ -1,0 +1,21 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/alphabet-board-path.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().alphabetBoardPath",
+  "estimated_date": "2019-07-28 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "On an alphabet board, we start at position (0, 0), corresponding to character\u00a0board[0][0].\\r\n\\r\nHere, board = [\"abcde\", \"fghij\", \"klmno\", \"pqrst\", \"uvwxy\", \"z\"], as shown in the diagram below.\\r\n\\r\n\\r\n\\r\nWe may make the following moves:\\r\n\\r\n\\r\n\t'U' moves our position up one row, if the position exists on the board;\\r\n\t'D' moves our position down one row, if the position exists on the board;\\r\n\t'L' moves our position left one column, if the position exists on the board;\\r\n\t'R' moves our position right one column, if the position exists on the board;\\r\n\t'!'\u00a0adds the character board[r][c] at our current position (r, c)\u00a0to the\u00a0answer.\\r\n\\r\n\\r\n(Here, the only positions that exist on the board are positions with letters on them.)\\r\n\\r\nReturn a sequence of moves that makes our answer equal to target\u00a0in the minimum number of moves.\u00a0 You may return any path that does so.\\r\n\\r\n\u00a0\\r\nExample 1:\\r\nInput: target = \"leet\"\\r\nOutput: \"DDR!UURRR!!DDD!\"\\r\nExample 2:\\r\nInput: target = \"code\"\\r\nOutput: \"RR!DDRR!UUL!R!\"\\r\n\\r\n\u00a0\\r\nConstraints:\\r\n\\r\n\\r\n\t1 <= target.length <= 100\\r\n\ttarget consists only of English lowercase letters.\\r\n",
+  "question_id": 1138,
+  "reference_solution_path": "reference_solutions/alphabet-board-path.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def alphabetBoardPath(self, target: str) -> str:\n        ",
+  "tags": [
+    "Hash Table",
+    "String"
+  ],
+  "task_id": "alphabet-board-path"
+}

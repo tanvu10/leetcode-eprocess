@@ -10,7 +10,8 @@ attempt_provider:
   temperature: 0.2
 sampling:
   split_seed: 20260712
-  search_fraction: 0.5
+  search_fraction: 0.4
+  certification_fraction: 0.3
   search_case_sample_size: 8
   certification_case_sample_size: 16
   sample_with_replacement: false
@@ -23,8 +24,6 @@ evalues:
   q1: 0.10
   initial_capital: 1.0
 search_control:
-  zero_fail_confirmation_batches: 2
-  stagnation_patience: 2
   small_failure_threshold: 1
   moderate_failure_threshold: 3
 llm:
@@ -39,4 +38,3 @@ llm:
 logging:
   save_jsonl: true
   save_config_snapshot: true
-

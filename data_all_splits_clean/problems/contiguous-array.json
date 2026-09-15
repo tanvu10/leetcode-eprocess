@@ -1,0 +1,22 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/contiguous-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findMaxLength",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a binary array nums, return the maximum length of a contiguous subarray with an equal number of 0 and 1.\n\u00a0\nExample 1:\n\nInput: nums = [0,1]\nOutput: 2\nExplanation: [0, 1] is the longest contiguous subarray with an equal number of 0 and 1.\n\nExample 2:\n\nInput: nums = [0,1,0]\nOutput: 2\nExplanation: [0, 1] (or [1, 0]) is a longest contiguous subarray with equal number of 0 and 1.\n\nExample 3:\n\nInput: nums = [0,1,1,1,1,1,0,0,0]\nOutput: 6\nExplanation: [1,1,1,0,0,0] is the longest contiguous subarray with equal number of 0 and 1.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\nnums[i] is either 0 or 1.\n\n",
+  "question_id": 525,
+  "reference_solution_path": "reference_solutions/contiguous-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "task_id": "contiguous-array"
+}

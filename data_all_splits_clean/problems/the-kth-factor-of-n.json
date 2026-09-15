@@ -1,0 +1,21 @@
+{
+  "case_count": 81,
+  "cases_path": "cases/the-kth-factor-of-n.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().kthFactor",
+  "estimated_date": "2020-06-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two positive integers n and k. A factor of an integer n is defined as an integer i where n % i == 0.\nConsider a list of all factors of n sorted in ascending order, return the kth factor in this list or return -1 if n has less than k factors.\n\u00a0\nExample 1:\n\nInput: n = 12, k = 3\nOutput: 3\nExplanation: Factors list is [1, 2, 3, 4, 6, 12], the 3rd factor is 3.\n\nExample 2:\n\nInput: n = 7, k = 2\nOutput: 7\nExplanation: Factors list is [1, 7], the 2nd factor is 7.\n\nExample 3:\n\nInput: n = 4, k = 4\nOutput: -1\nExplanation: Factors list is [1, 2, 4], there is only 3 factors. We should return -1.\n\n\u00a0\nConstraints:\n\n1 <= k <= n <= 1000\n\n\u00a0\nFollow up:\nCould you solve this problem in less than O(n) complexity?\n",
+  "question_id": 1492,
+  "reference_solution_path": "reference_solutions/the-kth-factor-of-n.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def kthFactor(self, n: int, k: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "Number Theory"
+  ],
+  "task_id": "the-kth-factor-of-n"
+}

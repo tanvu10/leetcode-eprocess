@@ -1,0 +1,21 @@
+{
+  "case_count": 158,
+  "cases_path": "cases/replace-the-substring-for-balanced-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().balancedString",
+  "estimated_date": "2019-10-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s of length n containing only four kinds of characters: 'Q', 'W', 'E', and 'R'.\nA string is said to be balanced if each of its characters appears n / 4 times where n is the length of the string.\nReturn the minimum length of the substring that can be replaced with any other string of the same length to make s balanced. If s is already balanced, return 0.\n\u00a0\nExample 1:\n\nInput: s = \"QWER\"\nOutput: 0\nExplanation: s is already balanced.\n\nExample 2:\n\nInput: s = \"QQWE\"\nOutput: 1\nExplanation: We need to replace a 'Q' to 'R', so that \"RQWE\" (or \"QRWE\") is balanced.\n\nExample 3:\n\nInput: s = \"QQQW\"\nOutput: 2\nExplanation: We can replace the first \"QQ\" to \"ER\". \n\n\u00a0\nConstraints:\n\nn == s.length\n4 <= n <= 105\nn is a multiple of 4.\ns contains only 'Q', 'W', 'E', and 'R'.\n\n",
+  "question_id": 1234,
+  "reference_solution_path": "reference_solutions/replace-the-substring-for-balanced-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def balancedString(self, s: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "replace-the-substring-for-balanced-string"
+}

@@ -1,0 +1,24 @@
+{
+  "case_count": 112,
+  "cases_path": "cases/minimum-time-to-complete-all-tasks.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().findMinimumTime",
+  "estimated_date": "2023-03-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is a computer that can run an unlimited number of tasks at the same time. You are given a 2D integer array tasks where tasks[i] = [starti, endi, durationi] indicates that the ith task should run for a total of durationi seconds (not necessarily continuous) within the inclusive time range [starti, endi].\nYou may turn on the computer only when it needs to run a task. You can also turn it off if it is idle.\nReturn the minimum time during which the computer should be turned on to complete all tasks.\n\u00a0\nExample 1:\n\nInput: tasks = [[2,3,1],[4,5,1],[1,5,2]]\nOutput: 2\nExplanation: \n- The first task can be run in the inclusive time range [2, 2].\n- The second task can be run in the inclusive time range [5, 5].\n- The third task can be run in the two inclusive time ranges [2, 2] and [5, 5].\nThe computer will be on for a total of 2 seconds.\n\nExample 2:\n\nInput: tasks = [[1,3,2],[2,5,3],[5,6,2]]\nOutput: 4\nExplanation: \n- The first task can be run in the inclusive time range [2, 3].\n- The second task can be run in the inclusive time ranges [2, 3] and [5, 5].\n- The third task can be run in the two inclusive time range [5, 6].\nThe computer will be on for a total of 4 seconds.\n\n\u00a0\nConstraints:\n\n1 <= tasks.length <= 2000\ntasks[i].length == 3\n1 <= starti, endi <= 2000\n1 <= durationi <= endi - starti + 1 \n\n",
+  "question_id": 2589,
+  "reference_solution_path": "reference_solutions/minimum-time-to-complete-all-tasks.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findMinimumTime(self, tasks: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "Array",
+    "Binary Search",
+    "Sorting"
+  ],
+  "task_id": "minimum-time-to-complete-all-tasks"
+}

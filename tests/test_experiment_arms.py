@@ -1,0 +1,377 @@
+import json
+
+import requests
+
+from leetcode_eprocess.experiment import (
+    ARM_ONE_SHOT,
+    ARM_REPAIR_EPROCESS,
+    ARM_REPAIR_FIXED,
+    flatten_experiment_summary,
+    run_experiment_one_task,
+    write_experiment_results,
+)
+from leetcode_eprocess.evaluator import CandidateEvaluator
+from leetcode_eprocess.openai_provider import OpenAIAttemptProvider
+from leetcode_eprocess.runner import PythonCaseRunner
+from leetcode_eprocess.types import ProblemSpec
+
+
+def write_reference_toy_problem(data_root, task_id, *, case_count=60):
+    (data_root / "problems").mkdir(parents=True, exist_ok=True)
+    (data_root / "cases").mkdir(parents=True, exist_ok=True)
+    (data_root / "reference_solutions").mkdir(parents=True, exist_ok=True)
+    (data_root / "reference_solutions" / f"{task_id}.py").write_text(
+        "class Solution:\n    def f(self):\n        return 1\n",
+        encoding="utf-8",
+    )
+    (data_root / "problems" / f"{task_id}.json").write_text(
+        json.dumps(
+            {
+                "task_id": task_id,
+                "question_id": 0,
+                "difficulty": "Medium",
+                "tags": [],
+                "problem_description": "Return one.",
+                "starter_code": "class Solution:\n    def f(self):\n        pass\n",
+                "entry_point": "Solution().f",
+                "reference_solution_path": f"reference_solutions/{task_id}.py",
+                "cases_path": f"cases/{task_id}.jsonl",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    with (data_root / "cases" / f"{task_id}.jsonl").open("w", encoding="utf-8") as f:
+        for index in range(case_count):
+            f.write(
+                json.dumps(
+                    {
+                        "task_id": task_id,
+                        "case_id": f"case_{index + 1:04d}",
+                        "assertion": "assert candidate() == 1",
+                    }
+                )
+                + "\n"
+            )
+
+
+def experiment_config(tmp_path):
+    return {
+        "paths": {
+            "data_root": str(tmp_path / "data"),
+            "runs_root": str(tmp_path / "runs"),
+            "temp_root": str(tmp_path / "tmp"),
+        },
+        "attempt_provider": {"provider_type": "reference", "max_attempts": 3},
+        "sampling": {
+            "split_seed": 20260712,
+            "search_fraction": 0.4,
+            "certification_fraction": 0.3,
+            "search_case_sample_size": 8,
+            "certification_case_sample_size": 16,
+            "sample_with_replacement": False,
+        },
+        "execution": {"timeout_sec": 3, "cleanup_workdir": True},
+        "evalues": {"alpha": 0.1, "q0": 0.30, "q1": 0.10, "initial_capital": 1.0},
+        "search_control": {"small_failure_threshold": 1, "moderate_failure_threshold": 3},
+    }
+
+
+def test_three_arm_experiment_uses_shared_repair_candidate_and_cert_sequence(tmp_path):
+    cfg = experiment_config(tmp_path)
+    write_reference_toy_problem(tmp_path / "data", "toy-task")
+    evaluator = CandidateEvaluator(PythonCaseRunner(tmp_path / "tmp", timeout_sec=3))
+
+    summary = run_experiment_one_task(
+        config=cfg,
+        task_id="toy-task",
+        procedure_root=tmp_path / "runs" / "unit",
+        evaluator=evaluator,
+        provider_type="reference",
+        certification_rounds=3,
+        overwrite_splits=True,
+    )
+
+    arms = summary["arms"]
+    assert set(arms) == {ARM_ONE_SHOT, ARM_REPAIR_FIXED, ARM_REPAIR_EPROCESS}
+    assert arms[ARM_ONE_SHOT]["audit"]["failed"] == 0
+    assert arms[ARM_REPAIR_FIXED]["certified"]
+    assert arms[ARM_REPAIR_EPROCESS]["certified"]
+    assert arms[ARM_REPAIR_FIXED]["total_draws"] == 48
+    assert arms[ARM_REPAIR_EPROCESS]["total_draws"] == 16
+    assert arms[ARM_REPAIR_FIXED]["audit"] == arms[ARM_REPAIR_EPROCESS]["audit"]
+
+    sequence = json.loads(
+        (tmp_path / "runs" / "unit" / "task_toy-task" / "certification_sequence.json").read_text(encoding="utf-8")
+    )
+    fixed_grading = json.loads(
+        (tmp_path / "runs" / "unit" / "task_toy-task" / ARM_REPAIR_FIXED / "grading.jsonl").read_text(encoding="utf-8")
+    )
+    eprocess_grading = json.loads(
+        (tmp_path / "runs" / "unit" / "task_toy-task" / ARM_REPAIR_EPROCESS / "grading.jsonl").read_text(encoding="utf-8")
+    )
+    assert fixed_grading["sampled_case_ids"] == sequence["case_ids"]
+    assert eprocess_grading["sampled_case_ids"] == sequence["case_ids"][:16]
+
+
+def test_experiment_results_table_has_one_row_per_task_arm_seed(tmp_path):
+    cfg = experiment_config(tmp_path)
+    write_reference_toy_problem(tmp_path / "data", "toy-task")
+    evaluator = CandidateEvaluator(PythonCaseRunner(tmp_path / "tmp", timeout_sec=3))
+    task_summary = run_experiment_one_task(
+        config=cfg,
+        task_id="toy-task",
+        procedure_root=tmp_path / "runs" / "unit",
+        evaluator=evaluator,
+        provider_type="reference",
+        certification_rounds=3,
+        overwrite_splits=True,
+    )
+    task_summary["status"] = "ok"
+    summary = {
+        "procedure_root": str(tmp_path / "runs" / "unit"),
+        "mode": "experiment_arms",
+        "provider_type": "reference",
+        "arms": [ARM_ONE_SHOT, ARM_REPAIR_FIXED, ARM_REPAIR_EPROCESS],
+        "task_ids": ["toy-task"],
+        "tasks": [task_summary],
+    }
+
+    rows = write_experiment_results(tmp_path / "runs" / "unit", summary, cfg)
+    rows_by_arm = {row["arm"]: row for row in rows}
+
+    assert [row["seed"] for row in rows] == [20260712, 20260712, 20260712]
+    assert set(rows_by_arm) == {ARM_ONE_SHOT, ARM_REPAIR_FIXED, ARM_REPAIR_EPROCESS}
+    assert rows_by_arm[ARM_ONE_SHOT]["audit_failures"] == 0
+    assert rows_by_arm[ARM_ONE_SHOT]["certification_draws"] is None
+    assert rows_by_arm[ARM_REPAIR_FIXED]["certification_draws"] == 48
+    assert rows_by_arm[ARM_REPAIR_FIXED]["fixed_sample_p_value"] is not None
+    assert rows_by_arm[ARM_REPAIR_EPROCESS]["certification_draws"] == 16
+    assert rows_by_arm[ARM_REPAIR_EPROCESS]["final_e_value"] is not None
+    assert rows_by_arm[ARM_REPAIR_EPROCESS]["repair_gain_vs_one_shot_audit_fail_rate"] == 0.0
+    assert rows_by_arm[ARM_ONE_SHOT]["execution_time_sec"] is not None
+    assert rows_by_arm[ARM_REPAIR_FIXED]["execution_time_sec"] is not None
+    assert rows_by_arm[ARM_REPAIR_EPROCESS]["execution_time_sec"] is not None
+    assert (tmp_path / "runs" / "unit" / "task_arm_seed_results.jsonl").exists()
+    assert (tmp_path / "runs" / "unit" / "task_arm_seed_results.csv").exists()
+    assert (tmp_path / "runs" / "unit" / "eprocess_ebh_summary.json").exists()
+    assert (tmp_path / "runs" / "unit" / "eprocess_ebh_results.csv").exists()
+
+
+def test_flattened_error_task_keeps_three_arm_rows(tmp_path):
+    cfg = experiment_config(tmp_path)
+    summary = {
+        "provider_type": "reference",
+        "tasks": [
+            {
+                "task_id": "bad-task",
+                "difficulty": "Hard",
+                "status": "error",
+                "error_type": "RuntimeError",
+                "error": "boom",
+            }
+        ],
+    }
+
+    rows = flatten_experiment_summary(summary, cfg)
+    assert len(rows) == 3
+    assert {row["arm"] for row in rows} == {ARM_ONE_SHOT, ARM_REPAIR_FIXED, ARM_REPAIR_EPROCESS}
+    assert all(row["status"] == "error" for row in rows)
+
+
+def test_openai_attempt_metadata_records_usage_and_latency(tmp_path, monkeypatch):
+    class FakeResponse:
+        ok = True
+
+        def json(self):
+            return {
+                "usage": {
+                    "input_tokens": 11,
+                    "output_tokens": 13,
+                    "total_tokens": 24,
+                },
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": json.dumps(
+                                    {
+                                        "summary": "Return one.",
+                                        "python_code": "class Solution:\n    def f(self):\n        return 1\n",
+                                    }
+                                ),
+                            }
+                        ],
+                    }
+                ],
+            }
+
+    class FakeSession:
+        def post(self, *args, **kwargs):
+            return FakeResponse()
+
+    cfg = experiment_config(tmp_path)
+    cfg["llm"] = {
+        "model": "gpt-5-nano",
+        "api_base": "https://api.openai.test/v1",
+        "api_key_env_var": "OPENAI_API_KEY",
+        "max_output_tokens": 8000,
+        "timeout_sec": 120,
+        "max_history_items": 4,
+        "store": False,
+        "reasoning_effort": "minimal",
+    }
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    problem = ProblemSpec(
+        task_id="toy-task",
+        question_id=0,
+        difficulty="Medium",
+        tags=[],
+        problem_description="Return one.",
+        starter_code="class Solution:\n    def f(self):\n        pass\n",
+        entry_point="Solution().f",
+    )
+
+    attempt = OpenAIAttemptProvider(
+        task_id="toy-task",
+        artifacts_root=tmp_path / "attempts",
+        config=cfg,
+        session=FakeSession(),
+    ).next_attempt(problem, [])
+
+    assert attempt.metadata["input_tokens"] == 11
+    assert attempt.metadata["output_tokens"] == 13
+    assert attempt.metadata["total_tokens"] == 24
+    assert attempt.metadata["api_latency_sec"] >= 0
+
+
+def test_openai_attempt_retries_transient_disconnect(tmp_path, monkeypatch):
+    class FakeResponse:
+        ok = True
+
+        def json(self):
+            return {
+                "usage": {"input_tokens": 1, "output_tokens": 2, "total_tokens": 3},
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": json.dumps(
+                                    {
+                                        "summary": "Return one.",
+                                        "python_code": "class Solution:\n    def f(self):\n        return 1\n",
+                                    }
+                                ),
+                            }
+                        ],
+                    }
+                ],
+            }
+
+    class FakeSession:
+        def __init__(self):
+            self.calls = 0
+
+        def post(self, *args, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise requests.ConnectionError("remote disconnected")
+            return FakeResponse()
+
+    cfg = experiment_config(tmp_path)
+    cfg["llm"] = {
+        "model": "gpt-5-nano",
+        "api_base": "https://api.openai.test/v1",
+        "api_key_env_var": "OPENAI_API_KEY",
+        "max_output_tokens": 8000,
+        "timeout_sec": 120,
+        "max_history_items": 4,
+        "store": False,
+        "reasoning_effort": "minimal",
+        "max_retries": 1,
+        "retry_initial_delay_sec": 0,
+    }
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    problem = ProblemSpec(
+        task_id="toy-task",
+        question_id=0,
+        difficulty="Medium",
+        tags=[],
+        problem_description="Return one.",
+        starter_code="class Solution:\n    def f(self):\n        pass\n",
+        entry_point="Solution().f",
+    )
+    session = FakeSession()
+
+    attempt = OpenAIAttemptProvider(
+        task_id="toy-task",
+        artifacts_root=tmp_path / "attempts",
+        config=cfg,
+        session=session,
+    ).next_attempt(problem, [])
+
+    assert session.calls == 2
+    assert attempt.metadata["openai_retry_count"] == 1
+    assert attempt.metadata["total_tokens"] == 3
+
+
+def test_openai_attempt_repairs_malformed_json_with_code_field(tmp_path, monkeypatch):
+    class FakeResponse:
+        ok = True
+
+        def json(self):
+            return {
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": '{"summary":"Return one." "python_code":"class Solution:\\n    def f(self):\\n        return 1\\n"}',
+                            }
+                        ],
+                    }
+                ],
+            }
+
+    class FakeSession:
+        def post(self, *args, **kwargs):
+            return FakeResponse()
+
+    cfg = experiment_config(tmp_path)
+    cfg["llm"] = {
+        "model": "gpt-5-nano",
+        "api_base": "https://api.openai.test/v1",
+        "api_key_env_var": "OPENAI_API_KEY",
+        "max_output_tokens": 8000,
+        "timeout_sec": 120,
+        "max_history_items": 4,
+        "store": False,
+        "reasoning_effort": "minimal",
+    }
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    problem = ProblemSpec(
+        task_id="toy-task",
+        question_id=0,
+        difficulty="Medium",
+        tags=[],
+        problem_description="Return one.",
+        starter_code="class Solution:\n    def f(self):\n        pass\n",
+        entry_point="Solution().f",
+    )
+
+    attempt = OpenAIAttemptProvider(
+        task_id="toy-task",
+        artifacts_root=tmp_path / "attempts",
+        config=cfg,
+        session=FakeSession(),
+    ).next_attempt(problem, [])
+    structured = json.loads((tmp_path / "attempts" / "task_toy-task" / "attempt_001" / "structured_response.json").read_text(encoding="utf-8"))
+
+    assert attempt.metadata["recovered_from_malformed_json"] is True
+    assert structured["recovered_from_malformed_json"] is True
+    assert "class Solution" in (tmp_path / "attempts" / "task_toy-task" / "attempt_001" / "candidate.py").read_text(encoding="utf-8")

@@ -1,0 +1,24 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/count-the-number-of-square-free-subsets.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().squareFreeSubsets",
+  "estimated_date": "2023-02-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a positive integer 0-indexed\u00a0array nums.\nA subset of the array nums is square-free if the product of its elements is a square-free integer.\nA square-free integer is an integer that is divisible by no square number other than 1.\nReturn the number of square-free non-empty subsets of the array nums. Since the answer may be too large, return it modulo 109 + 7.\nA non-empty\u00a0subset of nums is an array that can be obtained by deleting some (possibly none but not all) elements from nums. Two subsets are different if and only if the chosen indices to delete are different.\n\u00a0\nExample 1:\n\nInput: nums = [3,4,4,5]\nOutput: 3\nExplanation: There are 3 square-free subsets in this example:\n- The subset consisting of the 0th element [3]. The product of its elements is 3, which is a square-free integer.\n- The subset consisting of the 3rd element [5]. The product of its elements is 5, which is a square-free integer.\n- The subset consisting of 0th and 3rd elements [3,5]. The product of its elements is 15, which is a square-free integer.\nIt can be proven that there are no more than 3 square-free subsets in the given array.\nExample 2:\n\nInput: nums = [1]\nOutput: 1\nExplanation: There is 1 square-free subset in this example:\n- The subset consisting of the 0th element [1]. The product of its elements is 1, which is a square-free integer.\nIt can be proven that there is no more than 1 square-free subset in the given array.\n\n\u00a0\nConstraints:\n\n1 <= nums.length\u00a0<= 1000\n1 <= nums[i] <= 30\n\n",
+  "question_id": 2572,
+  "reference_solution_path": "reference_solutions/count-the-number-of-square-free-subsets.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def squareFreeSubsets(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Math",
+    "Dynamic Programming",
+    "Bitmask"
+  ],
+  "task_id": "count-the-number-of-square-free-subsets"
+}

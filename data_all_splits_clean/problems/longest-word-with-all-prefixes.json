@@ -1,0 +1,21 @@
+{
+  "case_count": 115,
+  "cases_path": "cases/longest-word-with-all-prefixes.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestWord",
+  "estimated_date": "2021-05-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of strings words, find the longest string in words such that every prefix of it is also in words.\n\nFor example, let words = [\"a\", \"app\", \"ap\"]. The string \"app\" has prefixes \"ap\" and \"a\", all of which are in words.\n\nReturn the string described above. If there is more than one string with the same length, return the lexicographically smallest one, and if no string exists, return \"\".\n\u00a0\nExample 1:\n\nInput: words = [\"k\",\"ki\",\"kir\",\"kira\", \"kiran\"]\nOutput: \"kiran\"\nExplanation: \"kiran\" has prefixes \"kira\", \"kir\", \"ki\", and \"k\", and all of them appear in words.\n\nExample 2:\n\nInput: words = [\"a\", \"banana\", \"app\", \"appl\", \"ap\", \"apply\", \"apple\"]\nOutput: \"apple\"\nExplanation: Both \"apple\" and \"apply\" have all their prefixes in words.\nHowever, \"apple\" is lexicographically smaller, so we return that.\n\nExample 3:\n\nInput: words = [\"abc\", \"bc\", \"ab\", \"qwe\"]\nOutput: \"\"\n\n\u00a0\nConstraints:\n\n1 <= words.length <= 105\n1 <= words[i].length <= 105\n1 <= sum(words[i].length) <= 105\nwords[i] consists only of lowercase English letters.\n\n",
+  "question_id": 1858,
+  "reference_solution_path": "reference_solutions/longest-word-with-all-prefixes.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestWord(self, words: List[str]) -> str:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Trie"
+  ],
+  "task_id": "longest-word-with-all-prefixes"
+}

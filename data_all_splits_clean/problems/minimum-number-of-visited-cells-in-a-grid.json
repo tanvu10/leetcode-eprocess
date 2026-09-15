@@ -1,0 +1,27 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/minimum-number-of-visited-cells-in-a-grid.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minimumVisitedCells",
+  "estimated_date": "2023-04-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed m x n integer matrix grid. Your initial position is at the top-left cell (0, 0).\nStarting from the cell (i, j), you can move to one of the following cells:\n\nCells (i, k) with j < k <= grid[i][j] + j (rightward movement), or\nCells (k, j) with i < k <= grid[i][j] + i (downward movement).\n\nReturn the minimum number of cells you need to visit to reach the bottom-right cell (m - 1, n - 1). If there is no valid path, return -1.\n\u00a0\nExample 1:\n\n\nInput: grid = [[3,4,2,1],[4,2,3,1],[2,1,0,0],[2,4,0,0]]\nOutput: 4\nExplanation: The image above shows one of the paths that visits exactly 4 cells.\n\nExample 2:\n\n\nInput: grid = [[3,4,2,1],[4,2,1,1],[2,1,1,0],[3,4,1,0]]\nOutput: 3\nExplanation: The image above shows one of the paths that visits exactly 3 cells.\n\nExample 3:\n\n\nInput: grid = [[2,1,0],[1,0,0]]\nOutput: -1\nExplanation: It can be proven that no path exists.\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 105\n1 <= m * n <= 105\n0 <= grid[i][j] < m * n\ngrid[m - 1][n - 1] == 0\n\n",
+  "question_id": 2617,
+  "reference_solution_path": "reference_solutions/minimum-number-of-visited-cells-in-a-grid.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumVisitedCells(self, grid: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Breadth-First Search",
+    "Union Find",
+    "Array",
+    "Dynamic Programming",
+    "Matrix",
+    "Monotonic Stack",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "minimum-number-of-visited-cells-in-a-grid"
+}

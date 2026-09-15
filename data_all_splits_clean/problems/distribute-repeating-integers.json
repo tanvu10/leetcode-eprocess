@@ -1,0 +1,24 @@
+{
+  "case_count": 62,
+  "cases_path": "cases/distribute-repeating-integers.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().canDistribute",
+  "estimated_date": "2020-11-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array of n integers, nums, where there are at most 50 unique values in the array. You are also given an array of m customer order quantities, quantity, where quantity[i] is the amount of integers the ith customer ordered. Determine if it is possible to distribute nums such that:\n\nThe ith customer gets exactly quantity[i] integers,\nThe integers the ith customer gets are all equal, and\nEvery customer is satisfied.\n\nReturn true if it is possible to distribute nums according to the above conditions.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,4], quantity = [2]\nOutput: false\nExplanation: The 0th customer cannot be given two different integers.\n\nExample 2:\n\nInput: nums = [1,2,3,3], quantity = [2]\nOutput: true\nExplanation: The 0th customer is given [3,3]. The integers [1,2] are not used.\n\nExample 3:\n\nInput: nums = [1,1,2,2], quantity = [2,2]\nOutput: true\nExplanation: The 0th customer is given [1,1], and the 1st customer is given [2,2].\n\n\u00a0\nConstraints:\n\nn == nums.length\n1 <= n <= 105\n1 <= nums[i] <= 1000\nm == quantity.length\n1 <= m <= 10\n1 <= quantity[i] <= 105\nThere are at most 50 unique values in nums.\n\n",
+  "question_id": 1655,
+  "reference_solution_path": "reference_solutions/distribute-repeating-integers.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canDistribute(self, nums: List[int], quantity: List[int]) -> bool:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bitmask"
+  ],
+  "task_id": "distribute-repeating-integers"
+}

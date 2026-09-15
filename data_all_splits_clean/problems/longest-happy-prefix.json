@@ -1,0 +1,23 @@
+{
+  "case_count": 162,
+  "cases_path": "cases/longest-happy-prefix.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().longestPrefix",
+  "estimated_date": "2020-03-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A string is called a happy prefix if is a non-empty prefix which is also a suffix (excluding itself).\nGiven a string s, return the longest happy prefix of s. Return an empty string \"\" if no such prefix exists.\n\u00a0\nExample 1:\n\nInput: s = \"level\"\nOutput: \"l\"\nExplanation: s contains 4 prefix excluding itself (\"l\", \"le\", \"lev\", \"leve\"), and suffix (\"l\", \"el\", \"vel\", \"evel\"). The largest prefix which is also suffix is given by \"l\".\n\nExample 2:\n\nInput: s = \"ababab\"\nOutput: \"abab\"\nExplanation: \"abab\" is the largest prefix which is also suffix. They can overlap in the original string.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns contains only lowercase English letters.\n\n",
+  "question_id": 1392,
+  "reference_solution_path": "reference_solutions/longest-happy-prefix.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestPrefix(self, s: str) -> str:\n        ",
+  "tags": [
+    "String",
+    "String Matching",
+    "Hash Function",
+    "Rolling Hash"
+  ],
+  "task_id": "longest-happy-prefix"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/pour-water-between-buckets-to-make-water-levels-equal.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().equalizeWater",
+  "estimated_date": "2022-01-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You have n buckets each containing some gallons of water in it, represented by a 0-indexed integer array buckets, where the ith bucket contains buckets[i] gallons of water. You are also given an integer loss.\nYou want to make the amount of water in each bucket equal. You can pour any amount of water from one bucket to another bucket (not necessarily an integer). However, every time you pour k gallons of water, you spill loss percent of k.\nReturn the maximum amount of water in each bucket after making the amount of water equal. Answers within 10-5 of the actual answer will be accepted.\n\u00a0\nExample 1:\n\nInput: buckets = [1,2,7], loss = 80\nOutput: 2.00000\nExplanation: Pour 5 gallons of water from buckets[2] to buckets[0].\n5 * 80% = 4 gallons are spilled and buckets[0] only receives 5 - 4 = 1 gallon of water.\nAll buckets have 2 gallons of water in them so return 2.\n\nExample 2:\n\nInput: buckets = [2,4,6], loss = 50\nOutput: 3.50000\nExplanation: Pour 0.5 gallons of water from buckets[1] to buckets[0].\n0.5 * 50% = 0.25 gallons are spilled and buckets[0] only receives 0.5 - 0.25 = 0.25 gallons of water.\nNow, buckets = [2.25, 3.5, 6].\nPour 2.5 gallons of water from buckets[2] to buckets[0].\n2.5 * 50% = 1.25 gallons are spilled and buckets[0] only receives 2.5 - 1.25 = 1.25 gallons of water.\nAll buckets have 3.5 gallons of water in them so return 3.5.\n\nExample 3:\n\nInput: buckets = [3,3,3,3], loss = 40\nOutput: 3.00000\nExplanation: All buckets already have the same amount of water in them.\n\n\u00a0\nConstraints:\n\n1 <= buckets.length <= 105\n0 <= buckets[i] <= 105\n0 <= loss <= 99\n\n",
+  "question_id": 2137,
+  "reference_solution_path": "reference_solutions/pour-water-between-buckets-to-make-water-levels-equal.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def equalizeWater(self, buckets: List[int], loss: int) -> float:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search"
+  ],
+  "task_id": "pour-water-between-buckets-to-make-water-levels-equal"
+}

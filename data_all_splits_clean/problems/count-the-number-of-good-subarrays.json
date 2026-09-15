@@ -1,0 +1,22 @@
+{
+  "case_count": 116,
+  "cases_path": "cases/count-the-number-of-good-subarrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countGood",
+  "estimated_date": "2023-01-15 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums and an integer k, return the number of good subarrays of nums.\nA subarray arr is good if there are at least k pairs of indices (i, j) such that i < j and arr[i] == arr[j].\nA subarray is a contiguous non-empty sequence of elements within an array.\n\u00a0\nExample 1:\n\nInput: nums = [1,1,1,1,1], k = 10\nOutput: 1\nExplanation: The only good subarray is the array nums itself.\n\nExample 2:\n\nInput: nums = [3,1,4,3,2,2,4], k = 2\nOutput: 4\nExplanation: There are 4 different good subarrays:\n- [3,1,4,3,2,2] that has 2 pairs.\n- [3,1,4,3,2,2,4] that has 3 pairs.\n- [1,4,3,2,2,4] that has 2 pairs.\n- [4,3,2,2,4] that has 2 pairs.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i], k <= 109\n\n",
+  "question_id": 2537,
+  "reference_solution_path": "reference_solutions/count-the-number-of-good-subarrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countGood(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "task_id": "count-the-number-of-good-subarrays"
+}

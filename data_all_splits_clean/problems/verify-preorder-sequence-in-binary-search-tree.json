@@ -1,0 +1,26 @@
+{
+  "case_count": 97,
+  "cases_path": "cases/verify-preorder-sequence-in-binary-search-tree.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().verifyPreorder",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of unique integers preorder, return true if it is the correct preorder traversal sequence of a binary search tree.\n\u00a0\nExample 1:\n\n\nInput: preorder = [5,2,1,3,6]\nOutput: true\n\nExample 2:\n\nInput: preorder = [5,2,6,1,3]\nOutput: false\n\n\u00a0\nConstraints:\n\n1 <= preorder.length <= 104\n1 <= preorder[i] <= 104\nAll the elements of preorder are unique.\n\n\u00a0\nFollow up: Could you do it using only constant space complexity?\n",
+  "question_id": 255,
+  "reference_solution_path": "reference_solutions/verify-preorder-sequence-in-binary-search-tree.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def verifyPreorder(self, preorder: List[int]) -> bool:\n        ",
+  "tags": [
+    "Stack",
+    "Tree",
+    "Binary Search Tree",
+    "Recursion",
+    "Array",
+    "Binary Tree",
+    "Monotonic Stack"
+  ],
+  "task_id": "verify-preorder-sequence-in-binary-search-tree"
+}

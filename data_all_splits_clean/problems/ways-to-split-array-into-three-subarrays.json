@@ -1,0 +1,23 @@
+{
+  "case_count": 93,
+  "cases_path": "cases/ways-to-split-array-into-three-subarrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().waysToSplit",
+  "estimated_date": "2021-01-03 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A split of an integer array is good if:\n\nThe array is split into three non-empty contiguous subarrays - named left, mid, right respectively from left to right.\nThe sum of the elements in left is less than or equal to the sum of the elements in mid, and the sum of the elements in mid is less than or equal to the sum of the elements in right.\n\nGiven nums, an array of non-negative integers, return the number of good ways to split nums. As the number may be too large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: nums = [1,1,1]\nOutput: 1\nExplanation: The only good way to split nums is [1] [1] [1].\nExample 2:\n\nInput: nums = [1,2,2,2,5,0]\nOutput: 3\nExplanation: There are three good ways of splitting nums:\n[1] [2] [2,2,5,0]\n[1] [2,2] [2,5,0]\n[1,2] [2,2] [5,0]\n\nExample 3:\n\nInput: nums = [3,2,1]\nOutput: 0\nExplanation: There is no good way to split nums.\n\u00a0\nConstraints:\n\n3 <= nums.length <= 105\n0 <= nums[i] <= 104\n\n",
+  "question_id": 1712,
+  "reference_solution_path": "reference_solutions/ways-to-split-array-into-three-subarrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def waysToSplit(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Prefix Sum"
+  ],
+  "task_id": "ways-to-split-array-into-three-subarrays"
+}

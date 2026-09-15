@@ -1,0 +1,24 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/minimum-cost-tree-from-leaf-values.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().mctFromLeafValues",
+  "estimated_date": "2019-07-21 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array arr of positive integers, consider all binary trees such that:\n\nEach node has either 0 or 2 children;\nThe values of arr correspond to the values of each leaf in an in-order traversal of the tree.\nThe value of each non-leaf node is equal to the product of the largest leaf value in its left and right subtree, respectively.\n\nAmong all possible binary trees considered, return the smallest possible sum of the values of each non-leaf node. It is guaranteed this sum fits into a 32-bit integer.\nA node is a leaf if and only if it has zero children.\n\u00a0\nExample 1:\n\n\nInput: arr = [6,2,4]\nOutput: 32\nExplanation: There are two possible trees shown.\nThe first has a non-leaf node sum 36, and the second has non-leaf node sum 32.\n\nExample 2:\n\n\nInput: arr = [4,11]\nOutput: 44\n\n\u00a0\nConstraints:\n\n2 <= arr.length <= 40\n1 <= arr[i] <= 15\nIt is guaranteed that the answer fits into a 32-bit signed integer (i.e., it is less than 231).\n\n",
+  "question_id": 1130,
+  "reference_solution_path": "reference_solutions/minimum-cost-tree-from-leaf-values.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def mctFromLeafValues(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "Array",
+    "Dynamic Programming",
+    "Monotonic Stack"
+  ],
+  "task_id": "minimum-cost-tree-from-leaf-values"
+}

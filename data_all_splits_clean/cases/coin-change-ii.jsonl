@@ -1,0 +1,124 @@
+{"assertion": "assert candidate(amount=20, coins=[1, 5, 10]) == 9", "case_id": "case_0001", "metadata": {"source_index": 0}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1, coins=[1]) == 1", "case_id": "case_0002", "metadata": {"source_index": 1}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=0, coins=[1, 2, 5]) == 1", "case_id": "case_0003", "metadata": {"source_index": 2}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[1, 5, 10, 25, 50]) == 432699251", "case_id": "case_0004", "metadata": {"source_index": 3}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=100, coins=[3, 7, 40, 9]) == 48", "case_id": "case_0005", "metadata": {"source_index": 4}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6249, coins=[186, 419, 83, 408]) == 19", "case_id": "case_0006", "metadata": {"source_index": 5}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=15, coins=[1, 3, 5, 7]) == 19", "case_id": "case_0007", "metadata": {"source_index": 6}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=10, coins=[1, 3, 4, 5]) == 12", "case_id": "case_0008", "metadata": {"source_index": 7}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=10, coins=[10]) == 1", "case_id": "case_0009", "metadata": {"source_index": 8}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=50, coins=[1, 18, 27, 34, 50]) == 7", "case_id": "case_0010", "metadata": {"source_index": 9}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[3, 5, 7, 8, 9, 10]) == 351757492460", "case_id": "case_0011", "metadata": {"source_index": 10}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=100, coins=[3, 6, 9]) == 0", "case_id": "case_0012", "metadata": {"source_index": 11}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3, coins=[2]) == 0", "case_id": "case_0013", "metadata": {"source_index": 12}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=25, coins=[1, 2, 5]) == 42", "case_id": "case_0014", "metadata": {"source_index": 13}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5, coins=[1, 2, 5]) == 4", "case_id": "case_0015", "metadata": {"source_index": 14}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=100, coins=[1, 2, 5, 10, 20, 50]) == 4562", "case_id": "case_0016", "metadata": {"source_index": 15}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1000, coins=[3, 5, 7, 8, 9, 10, 11]) == 1952879228", "case_id": "case_0017", "metadata": {"source_index": 16}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[4, 12, 23, 34, 51]) == 1913606", "case_id": "case_0018", "metadata": {"source_index": 17}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1800, coins=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512]) == 120836624716", "case_id": "case_0019", "metadata": {"source_index": 18}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[50, 100, 150, 200, 250, 300, 350]) == 94425", "case_id": "case_0020", "metadata": {"source_index": 19}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2500, coins=[11, 22, 33, 44, 55, 66, 77, 88, 99]) == 0", "case_id": "case_0021", "metadata": {"source_index": 20}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2500, coins=[13, 17, 19, 23, 29, 31]) == 10673219", "case_id": "case_0022", "metadata": {"source_index": 21}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[23, 47, 61, 83, 97, 101]) == 358270", "case_id": "case_0023", "metadata": {"source_index": 22}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4200, coins=[11, 22, 33, 44, 55, 66, 77, 88, 99]) == 0", "case_id": "case_0024", "metadata": {"source_index": 23}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[3, 9, 18, 36, 72, 144]) == 0", "case_id": "case_0025", "metadata": {"source_index": 24}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=8000, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]) == 0", "case_id": "case_0026", "metadata": {"source_index": 25}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3333, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27]) == 186150339220814", "case_id": "case_0027", "metadata": {"source_index": 26}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1200, coins=[2, 5, 10, 25, 50, 100]) == 2459925", "case_id": "case_0028", "metadata": {"source_index": 27}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[11, 22, 33, 44, 55]) == 0", "case_id": "case_0029", "metadata": {"source_index": 28}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[11, 17, 29, 31]) == 8465", "case_id": "case_0030", "metadata": {"source_index": 29}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[4, 9, 15, 25, 30, 50, 75]) == 816870821", "case_id": "case_0031", "metadata": {"source_index": 30}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3750, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]) == 6877248457909551", "case_id": "case_0032", "metadata": {"source_index": 31}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4800, coins=[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]) == 402020904793077", "case_id": "case_0033", "metadata": {"source_index": 32}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[1, 2, 5, 10, 20, 50, 100]) == 298945088016", "case_id": "case_0034", "metadata": {"source_index": 33}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=10000, coins=[2, 3, 5, 7, 11, 13, 17, 19, 23]) == 11569288968418829417", "case_id": "case_0035", "metadata": {"source_index": 34}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3750, coins=[125, 250, 500, 1000, 2000]) == 166", "case_id": "case_0036", "metadata": {"source_index": 35}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2750, coins=[4, 9, 14, 19, 24, 29, 34, 39, 44, 49]) == 1980385268761", "case_id": "case_0037", "metadata": {"source_index": 36}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6000, coins=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512]) == 1608946754650872", "case_id": "case_0038", "metadata": {"source_index": 37}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000]) == 17776167706", "case_id": "case_0039", "metadata": {"source_index": 38}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[5, 10, 20, 50, 100, 200]) == 94862488", "case_id": "case_0040", "metadata": {"source_index": 39}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6000, coins=[11, 22, 33, 44, 55, 66]) == 0", "case_id": "case_0041", "metadata": {"source_index": 40}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5555, coins=[7, 14, 21, 28, 35, 42, 49, 56, 63]) == 0", "case_id": "case_0042", "metadata": {"source_index": 41}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2048, coins=[2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]) == 2320518947", "case_id": "case_0043", "metadata": {"source_index": 42}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[1, 11, 13, 19, 21, 31, 37]) == 95941704933", "case_id": "case_0044", "metadata": {"source_index": 43}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2700, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]) == 385226325096527", "case_id": "case_0045", "metadata": {"source_index": 44}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4999, coins=[1, 2, 5, 10, 25, 50, 100, 200, 500]) == 14978475244405", "case_id": "case_0046", "metadata": {"source_index": 45}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=700, coins=[3, 7, 11, 13, 17, 19, 23, 29]) == 45005473", "case_id": "case_0047", "metadata": {"source_index": 46}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]) == 171076578684392", "case_id": "case_0048", "metadata": {"source_index": 47}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2500, coins=[2, 3, 5, 7, 11, 13]) == 28227697415", "case_id": "case_0049", "metadata": {"source_index": 48}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=500, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27, 30]) == 0", "case_id": "case_0050", "metadata": {"source_index": 49}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]) == 1916917910649679", "case_id": "case_0051", "metadata": {"source_index": 50}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=500, coins=[11, 22, 33, 44, 55]) == 0", "case_id": "case_0052", "metadata": {"source_index": 51}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=8000, coins=[1, 2, 5, 10, 20, 50, 100]) == 39042657518121", "case_id": "case_0053", "metadata": {"source_index": 52}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[3, 5, 7, 11, 13, 17, 19, 23]) == 38017360391", "case_id": "case_0054", "metadata": {"source_index": 53}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[17, 23, 29, 31, 37]) == 519429", "case_id": "case_0055", "metadata": {"source_index": 54}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2700, coins=[3, 6, 9, 12, 15, 18, 21, 24, 27]) == 35818551286815", "case_id": "case_0056", "metadata": {"source_index": 55}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[50, 200, 500, 1000]) == 22", "case_id": "case_0057", "metadata": {"source_index": 56}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=500, coins=[11, 19, 29, 37, 47, 59, 71, 83]) == 3292", "case_id": "case_0058", "metadata": {"source_index": 57}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[1, 3, 7, 11]) == 5867703", "case_id": "case_0059", "metadata": {"source_index": 58}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[15, 25, 35, 45, 55]) == 582580", "case_id": "case_0060", "metadata": {"source_index": 59}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[1, 4, 9, 16, 25, 36, 49]) == 928443384056", "case_id": "case_0061", "metadata": {"source_index": 60}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2500, coins=[7, 17, 27, 37, 47, 57, 67, 77]) == 115681732", "case_id": "case_0062", "metadata": {"source_index": 61}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[1, 3, 4, 12, 24, 48]) == 1799991438", "case_id": "case_0063", "metadata": {"source_index": 62}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[2, 5, 10, 20, 50, 100]) == 238303231", "case_id": "case_0064", "metadata": {"source_index": 63}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[20, 25, 50, 100, 200, 500]) == 831886", "case_id": "case_0065", "metadata": {"source_index": 64}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[2, 4, 6, 8, 10, 12, 14, 16, 18]) == 19131722793601739", "case_id": "case_0066", "metadata": {"source_index": 65}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[33, 66, 99, 132, 165, 198, 231, 264, 297]) == 0", "case_id": "case_0067", "metadata": {"source_index": 66}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2222, coins=[2, 4, 6, 8, 10, 12, 14, 16, 18]) == 186150339220814", "case_id": "case_0068", "metadata": {"source_index": 67}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=200, coins=[1, 3, 5, 7, 9]) == 89740", "case_id": "case_0069", "metadata": {"source_index": 68}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4567, coins=[2, 5, 10, 20, 50]) == 188174063", "case_id": "case_0070", "metadata": {"source_index": 69}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=800, coins=[10, 20, 50, 100, 200, 500]) == 2064", "case_id": "case_0071", "metadata": {"source_index": 70}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3333, coins=[13, 23, 33, 43, 53, 63, 73, 83, 93, 103]) == 3570286683", "case_id": "case_0072", "metadata": {"source_index": 71}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[10, 25, 50, 100, 200, 500]) == 29674", "case_id": "case_0073", "metadata": {"source_index": 72}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[5, 11, 17, 23, 29]) == 378081", "case_id": "case_0074", "metadata": {"source_index": 73}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6000, coins=[1, 2, 3, 5, 11, 23, 37, 41]) == 5179949524521356", "case_id": "case_0075", "metadata": {"source_index": 74}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[1, 10, 25, 50, 100, 200]) == 11051256", "case_id": "case_0076", "metadata": {"source_index": 75}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4999, coins=[1, 3, 9, 27, 81, 243, 729, 2187, 6561]) == 3946672836", "case_id": "case_0077", "metadata": {"source_index": 76}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1200, coins=[4, 8, 15, 16, 23, 42]) == 3481694", "case_id": "case_0078", "metadata": {"source_index": 77}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=999, coins=[1, 4, 9, 16, 25, 36, 49, 64, 81]) == 528165615", "case_id": "case_0079", "metadata": {"source_index": 78}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1111, coins=[1, 4, 9, 16, 25, 36, 49, 64, 81]) == 1122054398", "case_id": "case_0080", "metadata": {"source_index": 79}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6666, coins=[1, 2, 3, 5, 8, 13, 21, 34, 55]) == 858790214643388609", "case_id": "case_0081", "metadata": {"source_index": 80}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[3, 5, 7, 9, 11, 13, 15]) == 2941614132296", "case_id": "case_0082", "metadata": {"source_index": 81}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1234, coins=[13, 21, 34, 55, 89, 144, 233, 377, 610, 987]) == 10948", "case_id": "case_0083", "metadata": {"source_index": 82}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[1, 2, 4, 8, 16, 32, 64]) == 1356535733168", "case_id": "case_0084", "metadata": {"source_index": 83}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]) == 23221589514", "case_id": "case_0085", "metadata": {"source_index": 84}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1200, coins=[5, 15, 25, 50, 100, 200]) == 115862", "case_id": "case_0086", "metadata": {"source_index": 85}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[1, 3, 4, 10, 20, 50]) == 18144427661", "case_id": "case_0087", "metadata": {"source_index": 86}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[2, 5, 11, 23, 47]) == 30080239", "case_id": "case_0088", "metadata": {"source_index": 87}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3456, coins=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]) == 35362292367933393", "case_id": "case_0089", "metadata": {"source_index": 88}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=800, coins=[5, 10, 20, 50, 100, 200]) == 38835", "case_id": "case_0090", "metadata": {"source_index": 89}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1234, coins=[1, 2, 5, 10, 20, 50, 100]) == 754797589", "case_id": "case_0091", "metadata": {"source_index": 90}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[11, 22, 33, 44, 55]) == 0", "case_id": "case_0092", "metadata": {"source_index": 91}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[7, 11, 13, 17, 19, 23]) == 40067247", "case_id": "case_0093", "metadata": {"source_index": 92}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1800, coins=[1, 3, 5, 7, 9, 11, 13, 15, 17, 19]) == 1067122993784732", "case_id": "case_0094", "metadata": {"source_index": 93}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=7000, coins=[1, 5, 10, 25, 50, 100, 200, 500]) == 399576201827", "case_id": "case_0095", "metadata": {"source_index": 94}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[8, 16, 24, 32, 40, 48, 56]) == 5078412464", "case_id": "case_0096", "metadata": {"source_index": 95}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[2, 5, 11, 25, 40, 60]) == 12079534", "case_id": "case_0097", "metadata": {"source_index": 96}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1800, coins=[2, 6, 12, 18, 24, 30]) == 192387751", "case_id": "case_0098", "metadata": {"source_index": 97}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[7, 11, 13, 17, 19]) == 712518", "case_id": "case_0099", "metadata": {"source_index": 98}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3500, coins=[5, 15, 25, 35, 45, 55, 65, 75]) == 10998232465", "case_id": "case_0100", "metadata": {"source_index": 99}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1234, coins=[3, 5, 7, 11, 13, 17, 19]) == 1209189166", "case_id": "case_0101", "metadata": {"source_index": 100}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=750, coins=[7, 14, 21, 28, 35, 42]) == 0", "case_id": "case_0102", "metadata": {"source_index": 101}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[1, 3, 5, 7, 9, 11, 13]) == 707531982781", "case_id": "case_0103", "metadata": {"source_index": 102}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[5, 11, 17, 23, 29, 35, 41, 47, 53, 59]) == 7799502297011", "case_id": "case_0104", "metadata": {"source_index": 103}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[5, 10, 25, 50, 100]) == 9370181", "case_id": "case_0105", "metadata": {"source_index": 104}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1800, coins=[15, 25, 35, 45, 55, 65, 75, 85, 95, 105]) == 79077323", "case_id": "case_0106", "metadata": {"source_index": 105}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=7777, coins=[13, 26, 39, 52, 65, 78, 91, 104, 117]) == 0", "case_id": "case_0107", "metadata": {"source_index": 106}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=9000, coins=[15, 25, 35, 45, 55, 65]) == 1244874855", "case_id": "case_0108", "metadata": {"source_index": 107}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4000, coins=[7, 14, 21, 28, 35]) == 0", "case_id": "case_0109", "metadata": {"source_index": 108}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4321, coins=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) == 8412107116918783059141522248", "case_id": "case_0110", "metadata": {"source_index": 109}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[101, 103, 107, 109]) == 0", "case_id": "case_0111", "metadata": {"source_index": 110}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2500, coins=[2, 5, 11, 17, 23, 29, 35, 41, 47]) == 623719935720", "case_id": "case_0112", "metadata": {"source_index": 111}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=500, coins=[1, 2, 5, 10, 20, 50, 100]) == 5824071", "case_id": "case_0113", "metadata": {"source_index": 112}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[1, 2, 5, 10, 20, 50, 100, 200, 500]) == 18682149631801", "case_id": "case_0114", "metadata": {"source_index": 113}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=2000, coins=[1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]) == 264830889564", "case_id": "case_0115", "metadata": {"source_index": 114}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=4500, coins=[7, 13, 19, 23, 37, 41]) == 275308289", "case_id": "case_0116", "metadata": {"source_index": 115}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=8888, coins=[11, 22, 33, 44, 55, 66, 77, 88, 99]) == 15453068500547", "case_id": "case_0117", "metadata": {"source_index": 116}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1500, coins=[7, 14, 21, 28, 35, 42, 49, 56, 63, 70]) == 0", "case_id": "case_0118", "metadata": {"source_index": 117}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=7000, coins=[3, 5, 7, 11, 13, 17, 19]) == 34788754338474", "case_id": "case_0119", "metadata": {"source_index": 118}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=3000, coins=[1, 3, 5, 10, 25, 50]) == 11669586691", "case_id": "case_0120", "metadata": {"source_index": 119}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=1999, coins=[111, 222, 333, 444, 555, 666, 777, 888]) == 0", "case_id": "case_0121", "metadata": {"source_index": 120}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=999, coins=[1, 2, 4, 8, 16, 32, 64]) == 944362512", "case_id": "case_0122", "metadata": {"source_index": 121}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=6000, coins=[3, 6, 12, 24, 48, 96]) == 8807842176", "case_id": "case_0123", "metadata": {"source_index": 122}, "task_id": "coin-change-ii"}
+{"assertion": "assert candidate(amount=5000, coins=[1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39]) == 1027087367648016934506457070508", "case_id": "case_0124", "metadata": {"source_index": 123}, "task_id": "coin-change-ii"}

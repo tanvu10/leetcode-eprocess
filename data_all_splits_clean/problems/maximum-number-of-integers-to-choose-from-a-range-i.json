@@ -1,0 +1,24 @@
+{
+  "case_count": 101,
+  "cases_path": "cases/maximum-number-of-integers-to-choose-from-a-range-i.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxCount",
+  "estimated_date": "2023-01-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array banned and two integers n and maxSum. You are choosing some number of integers following the below rules:\n\nThe chosen integers have to be in the range [1, n].\nEach integer can be chosen at most once.\nThe chosen integers should not be in the array banned.\nThe sum of the chosen integers should not exceed maxSum.\n\nReturn the maximum number of integers you can choose following the mentioned rules.\n\u00a0\nExample 1:\n\nInput: banned = [1,6,5], n = 5, maxSum = 6\nOutput: 2\nExplanation: You can choose the integers 2 and 4.\n2 and 4 are from the range [1, 5], both did not appear in banned, and their sum is 6, which did not exceed maxSum.\n\nExample 2:\n\nInput: banned = [1,2,3,4,5,6,7], n = 8, maxSum = 1\nOutput: 0\nExplanation: You cannot choose any integer while following the mentioned conditions.\n\nExample 3:\n\nInput: banned = [11], n = 7, maxSum = 50\nOutput: 7\nExplanation: You can choose the integers 1, 2, 3, 4, 5, 6, and 7.\nThey are from the range [1, 7], all did not appear in banned, and their sum is 28, which did not exceed maxSum.\n\n\u00a0\nConstraints:\n\n1 <= banned.length <= 104\n1 <= banned[i], n <= 104\n1 <= maxSum <= 109\n\n",
+  "question_id": 2554,
+  "reference_solution_path": "reference_solutions/maximum-number-of-integers-to-choose-from-a-range-i.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxCount(self, banned: List[int], n: int, maxSum: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Sorting"
+  ],
+  "task_id": "maximum-number-of-integers-to-choose-from-a-range-i"
+}

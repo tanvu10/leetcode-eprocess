@@ -1,0 +1,23 @@
+{
+  "case_count": 181,
+  "cases_path": "cases/valid-parenthesis-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().checkValidString",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s containing only three types of characters: '(', ')' and '*', return true if s is valid.\nThe following rules define a valid string:\n\nAny left parenthesis '(' must have a corresponding right parenthesis ')'.\nAny right parenthesis ')' must have a corresponding left parenthesis '('.\nLeft parenthesis '(' must go before the corresponding right parenthesis ')'.\n'*' could be treated as a single right parenthesis ')' or a single left parenthesis '(' or an empty string \"\".\n\n\u00a0\nExample 1:\nInput: s = \"()\"\nOutput: true\nExample 2:\nInput: s = \"(*)\"\nOutput: true\nExample 3:\nInput: s = \"(*))\"\nOutput: true\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 100\ns[i] is '(', ')' or '*'.\n\n",
+  "question_id": 678,
+  "reference_solution_path": "reference_solutions/valid-parenthesis-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "valid-parenthesis-string"
+}

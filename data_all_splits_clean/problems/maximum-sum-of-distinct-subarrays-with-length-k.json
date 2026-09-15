@@ -1,0 +1,22 @@
+{
+  "case_count": 102,
+  "cases_path": "cases/maximum-sum-of-distinct-subarrays-with-length-k.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumSubarraySum",
+  "estimated_date": "2022-11-06 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums and an integer k. Find the maximum subarray sum of all the subarrays of nums that meet the following conditions:\n\nThe length of the subarray is k, and\nAll the elements of the subarray are distinct.\n\nReturn the maximum subarray sum of all the subarrays that meet the conditions. If no subarray meets the conditions, return 0.\nA subarray is a contiguous non-empty sequence of elements within an array.\n\u00a0\nExample 1:\n\nInput: nums = [1,5,4,2,9,9,9], k = 3\nOutput: 15\nExplanation: The subarrays of nums with length 3 are:\n- [1,5,4] which meets the requirements and has a sum of 10.\n- [5,4,2] which meets the requirements and has a sum of 11.\n- [4,2,9] which meets the requirements and has a sum of 15.\n- [2,9,9] which does not meet the requirements because the element 9 is repeated.\n- [9,9,9] which does not meet the requirements because the element 9 is repeated.\nWe return 15 because it is the maximum subarray sum of all the subarrays that meet the conditions\n\nExample 2:\n\nInput: nums = [4,4,4], k = 3\nOutput: 0\nExplanation: The subarrays of nums with length 3 are:\n- [4,4,4] which does not meet the requirements because the element 4 is repeated.\nWe return 0 because no subarrays meet the conditions.\n\n\u00a0\nConstraints:\n\n1 <= k <= nums.length <= 105\n1 <= nums[i] <= 105\n\n",
+  "question_id": 2461,
+  "reference_solution_path": "reference_solutions/maximum-sum-of-distinct-subarrays-with-length-k.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumSubarraySum(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Sliding Window"
+  ],
+  "task_id": "maximum-sum-of-distinct-subarrays-with-length-k"
+}

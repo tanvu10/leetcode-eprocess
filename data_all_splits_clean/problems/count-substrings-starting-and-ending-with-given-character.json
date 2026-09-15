@@ -1,0 +1,22 @@
+{
+  "case_count": 105,
+  "cases_path": "cases/count-substrings-starting-and-ending-with-given-character.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countSubstrings",
+  "estimated_date": "2024-03-17 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s and a character c. Return the total number of substrings of s that start and end with c.\n\u00a0\nExample 1:\n\nInput: s = \"abada\", c = \"a\"\nOutput: 6\nExplanation: Substrings starting and ending with \"a\" are: \"abada\", \"abada\", \"abada\", \"abada\", \"abada\", \"abada\".\n\nExample 2:\n\nInput: s = \"zzz\", c = \"z\"\nOutput: 6\nExplanation: There are a total of 6 substrings in s and all start and end with \"z\".\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns and c consist\u00a0only of lowercase English letters.\n\n",
+  "question_id": 3084,
+  "reference_solution_path": "reference_solutions/count-substrings-starting-and-ending-with-given-character.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countSubstrings(self, s: str, c: str) -> int:\n        ",
+  "tags": [
+    "Math",
+    "String",
+    "Counting"
+  ],
+  "task_id": "count-substrings-starting-and-ending-with-given-character"
+}

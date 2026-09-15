@@ -1,0 +1,26 @@
+{
+  "case_count": 109,
+  "cases_path": "cases/number-of-squareful-arrays.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numSquarefulPerms",
+  "estimated_date": "2019-02-17 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "An array is squareful if the sum of every pair of adjacent elements is a perfect square.\nGiven an integer array nums, return the number of permutations of nums that are squareful.\nTwo permutations perm1 and perm2 are different if there is some index i such that perm1[i] != perm2[i].\n\u00a0\nExample 1:\n\nInput: nums = [1,17,8]\nOutput: 2\nExplanation: [1,8,17] and [17,8,1] are the valid permutations.\n\nExample 2:\n\nInput: nums = [2,2,2]\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 12\n0 <= nums[i] <= 109\n\n",
+  "question_id": 996,
+  "reference_solution_path": "reference_solutions/number-of-squareful-arrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numSquarefulPerms(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Hash Table",
+    "Math",
+    "Dynamic Programming",
+    "Backtracking",
+    "Bitmask"
+  ],
+  "task_id": "number-of-squareful-arrays"
+}

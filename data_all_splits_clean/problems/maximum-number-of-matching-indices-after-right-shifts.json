@@ -1,0 +1,22 @@
+{
+  "case_count": 112,
+  "cases_path": "cases/maximum-number-of-matching-indices-after-right-shifts.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumMatchingIndices",
+  "estimated_date": "2024-12-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two integer arrays, nums1 and nums2, of the same length.\nAn index i is considered matching if nums1[i] == nums2[i].\nReturn the maximum number of matching indices after performing any number of right shifts on nums1.\nA right shift is defined as shifting the element at index i to index (i + 1) % n, for all indices.\n\u00a0\nExample 1:\n\nInput: nums1 = [3,1,2,3,1,2], nums2 = [1,2,3,1,2,3]\nOutput: 6\nExplanation:\nIf we right shift nums1 2 times, it becomes [1, 2, 3, 1, 2, 3]. Every index matches, so the output is 6.\n\nExample 2:\n\nInput: nums1 = [1,4,2,5,3,1], nums2 = [2,3,1,2,4,6]\nOutput: 3\nExplanation:\nIf we right shift nums1 3 times, it becomes [5, 3, 1, 1, 4, 2]. Indices 1, 2, and 4 match, so the output is 3.\n\n\u00a0\nConstraints:\n\nnums1.length == nums2.length\n1 <= nums1.length, nums2.length <= 3000\n1 <= nums1[i], nums2[i] <= 109\n\n",
+  "question_id": 3400,
+  "reference_solution_path": "reference_solutions/maximum-number-of-matching-indices-after-right-shifts.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def maximumMatchingIndices(self, nums1: List[int], nums2: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "Simulation"
+  ],
+  "task_id": "maximum-number-of-matching-indices-after-right-shifts"
+}

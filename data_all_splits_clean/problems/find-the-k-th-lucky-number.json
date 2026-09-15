@@ -1,0 +1,22 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/find-the-k-th-lucky-number.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().kthLuckyNumber",
+  "estimated_date": "2023-07-30 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "We know that 4 and 7 are lucky digits. Also, a number is called lucky\u00a0if it contains only lucky digits.\nYou are given an integer k, return the kth\u00a0lucky number represented as a string.\n\u00a0\nExample 1:\n\nInput: k = 4\nOutput: \"47\"\nExplanation: The first lucky number is 4, the second one is 7, the third one is 44 and the fourth one is 47.\n\nExample 2:\n\nInput: k = 10\nOutput: \"477\"\nExplanation: Here are lucky numbers sorted in increasing order:\n4, 7, 44, 47, 74, 77, 444, 447, 474, 477. So the 10th lucky number is 477.\nExample 3:\n\nInput: k = 1000\nOutput: \"777747447\"\nExplanation: It can be shown that the 1000th lucky number is 777747447.\n\n\u00a0\nConstraints:\n\n1 <= k <= 109\n\n",
+  "question_id": 2802,
+  "reference_solution_path": "reference_solutions/find-the-k-th-lucky-number.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def kthLuckyNumber(self, k: int) -> str:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Math",
+    "String"
+  ],
+  "task_id": "find-the-k-th-lucky-number"
+}

@@ -1,0 +1,24 @@
+{
+  "case_count": 112,
+  "cases_path": "cases/car-pooling.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().carPooling",
+  "estimated_date": "2019-06-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is a car with capacity empty seats. The vehicle only drives east (i.e., it cannot turn around and drive west).\nYou are given the integer capacity and an array trips where trips[i] = [numPassengersi, fromi, toi] indicates that the ith trip has numPassengersi passengers and the locations to pick them up and drop them off are fromi and toi respectively. The locations are given as the number of kilometers due east from the car's initial location.\nReturn true if it is possible to pick up and drop off all passengers for all the given trips, or false otherwise.\n\u00a0\nExample 1:\n\nInput: trips = [[2,1,5],[3,3,7]], capacity = 4\nOutput: false\n\nExample 2:\n\nInput: trips = [[2,1,5],[3,3,7]], capacity = 5\nOutput: true\n\n\u00a0\nConstraints:\n\n1 <= trips.length <= 1000\ntrips[i].length == 3\n1 <= numPassengersi <= 100\n0 <= fromi < toi <= 1000\n1 <= capacity <= 105\n\n",
+  "question_id": 1094,
+  "reference_solution_path": "reference_solutions/car-pooling.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def carPooling(self, trips: List[List[int]], capacity: int) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Prefix Sum",
+    "Sorting",
+    "Simulation",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "car-pooling"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 68,
+  "cases_path": "cases/bomb-enemy.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxKilledEnemies",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an m x n matrix grid where each cell is either a wall 'W', an enemy 'E' or empty '0', return the maximum enemies you can kill using one bomb. You can only place the bomb in an empty cell.\nThe bomb kills all the enemies in the same row and column from the planted point until it hits the wall since it is too strong to be destroyed.\n\u00a0\nExample 1:\n\n\nInput: grid = [[\"0\",\"E\",\"0\",\"0\"],[\"E\",\"0\",\"W\",\"E\"],[\"0\",\"E\",\"0\",\"0\"]]\nOutput: 3\n\nExample 2:\n\n\nInput: grid = [[\"W\",\"W\",\"W\"],[\"0\",\"0\",\"0\"],[\"E\",\"E\",\"E\"]]\nOutput: 1\n\n\u00a0\nConstraints:\n\nm == grid.length\nn == grid[i].length\n1 <= m, n <= 500\ngrid[i][j] is either 'W', 'E', or '0'.\n\n",
+  "question_id": 361,
+  "reference_solution_path": "reference_solutions/bomb-enemy.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxKilledEnemies(self, grid: List[List[str]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "task_id": "bomb-enemy"
+}

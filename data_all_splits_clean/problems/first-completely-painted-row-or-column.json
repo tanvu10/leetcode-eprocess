@@ -1,0 +1,22 @@
+{
+  "case_count": 71,
+  "cases_path": "cases/first-completely-painted-row-or-column.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().firstCompleteIndex",
+  "estimated_date": "2023-04-30 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array arr, and an m x n integer matrix mat. arr and mat both contain all the integers in the range [1, m * n].\nGo through each index i in arr starting from index 0 and paint the cell in mat containing the integer arr[i].\nReturn the smallest index i at which either a row or a column will be completely painted in mat.\n\u00a0\nExample 1:\n\n\nInput: arr = [1,3,4,2], mat = [[1,4],[2,3]]\nOutput: 2\nExplanation: The moves are shown in order, and both the first row and second column of the matrix become fully painted at arr[2].\n\nExample 2:\n\n\nInput: arr = [2,8,7,4,1,3,5,6,9], mat = [[3,2,5],[1,4,6],[8,7,9]]\nOutput: 3\nExplanation: The second column becomes fully painted at arr[3].\n\n\u00a0\nConstraints:\n\nm == mat.length\nn = mat[i].length\narr.length == m * n\n1 <= m, n <= 105\n1 <= m * n <= 105\n1 <= arr[i], mat[r][c] <= m * n\nAll the integers of arr are unique.\nAll the integers of mat are unique.\n\n",
+  "question_id": 2661,
+  "reference_solution_path": "reference_solutions/first-completely-painted-row-or-column.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def firstCompleteIndex(self, arr: List[int], mat: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Matrix"
+  ],
+  "task_id": "first-completely-painted-row-or-column"
+}

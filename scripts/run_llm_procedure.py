@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import argparse, sys
+import argparse, random, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from leetcode_eprocess.config import load_config
@@ -13,6 +13,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument('--task-id', action='append', default=[])
     p.add_argument('--difficulty', choices=['Medium', 'Hard'])
     p.add_argument('--source-split', choices=['test', 'train'], help='Optionally run only tasks from the original dataset split.')
+    p.add_argument('--sample-task-seed', type=int, help='Shuffle selected tasks with this seed before applying --limit.')
     p.add_argument('--limit', type=int)
     p.add_argument('--provider', choices=['openai', 'reference'])
     p.add_argument('--run-label')
@@ -30,6 +31,8 @@ def main() -> int:
         manifest = load_manifest(cfg['paths']['data_root'])
         allowed = {task['task_id'] for task in manifest['tasks'] if task.get('source_split') == args.source_split}
         task_ids = [task_id for task_id in task_ids if task_id in allowed]
+    if args.sample_task_seed is not None:
+        random.Random(args.sample_task_seed).shuffle(task_ids)
     if args.limit: task_ids = task_ids[:args.limit]
     if not task_ids: raise SystemExit('No tasks selected. Use --task-id, --difficulty, or --limit.')
     summary = run_tasks(config=cfg, task_ids=task_ids, run_label=args.run_label, provider_type=args.provider, certification_rounds=args.certification_rounds, skip_certification=args.skip_certification, overwrite_splits=args.overwrite_splits, continue_on_error=not args.stop_on_error, resume=args.resume)

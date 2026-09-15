@@ -1,0 +1,24 @@
+{
+  "case_count": 71,
+  "cases_path": "cases/smallest-rectangle-enclosing-black-pixels.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minArea",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an m x n binary matrix image where 0 represents a white pixel and 1 represents a black pixel.\nThe black pixels are connected (i.e., there is only one black region). Pixels are connected horizontally and vertically.\nGiven two integers x and y that represents the location of one of the black pixels, return the area of the smallest (axis-aligned) rectangle that encloses all black pixels.\nYou must write an algorithm with less than O(mn) runtime complexity\n\u00a0\nExample 1:\n\n\nInput: image = [[\"0\",\"0\",\"1\",\"0\"],[\"0\",\"1\",\"1\",\"0\"],[\"0\",\"1\",\"0\",\"0\"]], x = 0, y = 2\nOutput: 6\n\nExample 2:\n\nInput: image = [[\"1\"]], x = 0, y = 0\nOutput: 1\n\n\u00a0\nConstraints:\n\nm == image.length\nn == image[i].length\n1 <= m, n <= 100\nimage[i][j] is either '0' or '1'.\n0 <= x < m\n0 <= y < n\nimage[x][y] == '1'.\nThe black pixels in the image only form one component.\n\n",
+  "question_id": 302,
+  "reference_solution_path": "reference_solutions/smallest-rectangle-enclosing-black-pixels.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minArea(self, image: List[List[str]], x: int, y: int) -> int:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Array",
+    "Binary Search",
+    "Matrix"
+  ],
+  "task_id": "smallest-rectangle-enclosing-black-pixels"
+}

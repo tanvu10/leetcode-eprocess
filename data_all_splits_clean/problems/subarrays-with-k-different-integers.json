@@ -1,0 +1,23 @@
+{
+  "case_count": 119,
+  "cases_path": "cases/subarrays-with-k-different-integers.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().subarraysWithKDistinct",
+  "estimated_date": "2019-02-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums and an integer k, return the number of good subarrays of nums.\nA good array is an array where the number of different integers in that array is exactly k.\n\nFor example, [1,2,3,1,2] has 3 different integers: 1, 2, and 3.\n\nA subarray is a contiguous part of an array.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,1,2,3], k = 2\nOutput: 7\nExplanation: Subarrays formed with exactly 2 different integers: [1,2], [2,1], [1,2], [2,3], [1,2,1], [2,1,2], [1,2,1,2]\n\nExample 2:\n\nInput: nums = [1,2,1,3,4], k = 3\nOutput: 3\nExplanation: Subarrays formed with exactly 3 different integers: [1,2,1,3], [2,1,3], [1,3,4].\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 2 * 104\n1 <= nums[i], k <= nums.length\n\n",
+  "question_id": 992,
+  "reference_solution_path": "reference_solutions/subarrays-with-k-different-integers.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def subarraysWithKDistinct(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Counting",
+    "Sliding Window"
+  ],
+  "task_id": "subarrays-with-k-different-integers"
+}

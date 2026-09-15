@@ -1,0 +1,24 @@
+{
+  "case_count": 250,
+  "cases_path": "cases/minimum-operations-to-make-subarray-elements-equal.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minOperations",
+  "estimated_date": "2025-01-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums and an integer k. You can perform the following operation any number of times:\n\nIncrease or decrease any element of nums by 1.\n\nReturn the minimum number of operations required to ensure that at least one subarray of size k in nums has all elements equal.\n\u00a0\nExample 1:\n\nInput: nums = [4,-3,2,1,-4,6], k = 3\nOutput: 5\nExplanation:\n\nUse 4 operations to add 4 to nums[1]. The resulting array is [4, 1, 2, 1, -4, 6].\nUse 1 operation to subtract 1 from nums[2]. The resulting array is [4, 1, 1, 1, -4, 6].\nThe array now contains a subarray [1, 1, 1] of size k = 3 with all elements equal. Hence, the answer is 5.\n\n\nExample 2:\n\nInput: nums = [-2,-2,3,1,4], k = 2\nOutput: 0\nExplanation:\n\n\nThe subarray [-2, -2] of size k = 2 already contains all equal elements, so no operations are needed. Hence, the answer is 0.\n\n\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 105\n-106 <= nums[i] <= 106\n2 <= k <= nums.length\n\n",
+  "question_id": 3422,
+  "reference_solution_path": "reference_solutions/minimum-operations-to-make-subarray-elements-equal.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def minOperations(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Sliding Window",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "minimum-operations-to-make-subarray-elements-equal"
+}

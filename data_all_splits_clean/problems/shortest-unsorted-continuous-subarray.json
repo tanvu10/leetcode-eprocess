@@ -1,0 +1,25 @@
+{
+  "case_count": 158,
+  "cases_path": "cases/shortest-unsorted-continuous-subarray.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findUnsortedSubarray",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums, you need to find one continuous subarray such that if you only sort this subarray in non-decreasing order, then the whole array will be sorted in non-decreasing order.\nReturn the shortest such subarray and output its length.\n\u00a0\nExample 1:\n\nInput: nums = [2,6,4,8,10,9,15]\nOutput: 5\nExplanation: You need to sort [6, 4, 8, 10, 9] in ascending order to make the whole array sorted in ascending order.\n\nExample 2:\n\nInput: nums = [1,2,3,4]\nOutput: 0\n\nExample 3:\n\nInput: nums = [1]\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 104\n-105 <= nums[i] <= 105\n\n\u00a0\nFollow up: Can you solve it in O(n) time complexity?",
+  "question_id": 581,
+  "reference_solution_path": "reference_solutions/shortest-unsorted-continuous-subarray.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findUnsortedSubarray(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "Array",
+    "Two Pointers",
+    "Sorting",
+    "Monotonic Stack"
+  ],
+  "task_id": "shortest-unsorted-continuous-subarray"
+}

@@ -1,0 +1,26 @@
+{
+  "case_count": 88,
+  "cases_path": "cases/partition-array-into-two-arrays-to-minimize-sum-difference.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minimumDifference",
+  "estimated_date": "2021-10-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums of 2 * n integers. You need to partition nums into two arrays of length n to minimize the absolute difference of the sums of the arrays. To partition nums, put each element of nums into one of the two arrays.\nReturn the minimum possible absolute difference.\n\u00a0\nExample 1:\n\n\nInput: nums = [3,9,7,3]\nOutput: 2\nExplanation: One optimal partition is: [3,9] and [7,3].\nThe absolute difference between the sums of the arrays is abs((3 + 9) - (7 + 3)) = 2.\n\nExample 2:\n\nInput: nums = [-36,36]\nOutput: 72\nExplanation: One optimal partition is: [-36] and [36].\nThe absolute difference between the sums of the arrays is abs((-36) - (36)) = 72.\n\nExample 3:\n\n\nInput: nums = [2,-1,0,4,-2,-9]\nOutput: 0\nExplanation: One optimal partition is: [2,4,-9] and [-1,0,-2].\nThe absolute difference between the sums of the arrays is abs((2 + 4 + -9) - (-1 + 0 + -2)) = 0.\n\n\u00a0\nConstraints:\n\n1 <= n <= 15\nnums.length == 2 * n\n-107 <= nums[i] <= 107\n\n",
+  "question_id": 2035,
+  "reference_solution_path": "reference_solutions/partition-array-into-two-arrays-to-minimize-sum-difference.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumDifference(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Two Pointers",
+    "Binary Search",
+    "Dynamic Programming",
+    "Bitmask",
+    "Ordered Set"
+  ],
+  "task_id": "partition-array-into-two-arrays-to-minimize-sum-difference"
+}

@@ -1,0 +1,21 @@
+{
+  "case_count": 125,
+  "cases_path": "cases/find-the-maximum-length-of-valid-subsequence-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumLength",
+  "estimated_date": "2024-06-30 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums and a positive integer k.\nA subsequence sub of nums with length x is called valid if it satisfies:\n\n(sub[0] + sub[1]) % k == (sub[1] + sub[2]) % k == ... == (sub[x - 2] + sub[x - 1]) % k.\n\nReturn the length of the longest valid subsequence of nums.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,4,5], k = 2\nOutput: 5\nExplanation:\nThe longest valid subsequence is [1, 2, 3, 4, 5].\n\nExample 2:\n\nInput: nums = [1,4,2,3,1,4], k = 3\nOutput: 4\nExplanation:\nThe longest valid subsequence is [1, 4, 1, 4].\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 103\n1 <= nums[i] <= 107\n1 <= k <= 103\n\n",
+  "question_id": 3202,
+  "reference_solution_path": "reference_solutions/find-the-maximum-length-of-valid-subsequence-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumLength(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "find-the-maximum-length-of-valid-subsequence-ii"
+}

@@ -1,0 +1,23 @@
+{
+  "case_count": 78,
+  "cases_path": "cases/reveal-cards-in-increasing-order.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().deckRevealedIncreasing",
+  "estimated_date": "2018-12-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array deck. There is a deck of cards where every card has a unique integer. The integer on the ith card is deck[i].\nYou can order the deck in any order you want. Initially, all the cards start face down (unrevealed) in one deck.\nYou will do the following steps repeatedly until all cards are revealed:\n\nTake the top card of the deck, reveal it, and take it out of the deck.\nIf there are still cards in the deck then put the next top card of the deck at the bottom of the deck.\nIf there are still unrevealed cards, go back to step 1. Otherwise, stop.\n\nReturn an ordering of the deck that would reveal the cards in increasing order.\nNote that the first entry in the answer is considered to be the top of the deck.\n\u00a0\nExample 1:\n\nInput: deck = [17,13,11,2,3,5,7]\nOutput: [2,13,3,11,5,17,7]\nExplanation: \nWe get the deck in the order [17,13,11,2,3,5,7] (this order does not matter), and reorder it.\nAfter reordering, the deck starts as [2,13,3,11,5,17,7], where 2 is the top of the deck.\nWe reveal 2, and move 13 to the bottom.  The deck is now [3,11,5,17,7,13].\nWe reveal 3, and move 11 to the bottom.  The deck is now [5,17,7,13,11].\nWe reveal 5, and move 17 to the bottom.  The deck is now [7,13,11,17].\nWe reveal 7, and move 13 to the bottom.  The deck is now [11,17,13].\nWe reveal 11, and move 17 to the bottom.  The deck is now [13,17].\nWe reveal 13, and move 17 to the bottom.  The deck is now [17].\nWe reveal 17.\nSince all the cards revealed are in increasing order, the answer is correct.\n\nExample 2:\n\nInput: deck = [1,1000]\nOutput: [1,1000]\n\n\u00a0\nConstraints:\n\n1 <= deck.length <= 1000\n1 <= deck[i] <= 106\nAll the values of deck are unique.\n\n",
+  "question_id": 950,
+  "reference_solution_path": "reference_solutions/reveal-cards-in-increasing-order.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def deckRevealedIncreasing(self, deck: List[int]) -> List[int]:\n        ",
+  "tags": [
+    "Queue",
+    "Array",
+    "Sorting",
+    "Simulation"
+  ],
+  "task_id": "reveal-cards-in-increasing-order"
+}

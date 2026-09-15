@@ -1,0 +1,21 @@
+{
+  "case_count": 197,
+  "cases_path": "cases/minimum-number-of-frogs-croaking.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minNumberOfFrogs",
+  "estimated_date": "2020-04-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given the string croakOfFrogs, which represents a combination of the string \"croak\" from different frogs, that is, multiple frogs can croak at the same time, so multiple \"croak\" are mixed.\nReturn the minimum number of different frogs to finish all the croaks in the given string.\nA valid \"croak\" means a frog is printing five letters 'c', 'r', 'o', 'a', and 'k' sequentially. The frogs have to print all five letters to finish a croak. If the given string is not a combination of a valid \"croak\" return -1.\n\u00a0\nExample 1:\n\nInput: croakOfFrogs = \"croakcroak\"\nOutput: 1 \nExplanation: One frog yelling \"croak\" twice.\n\nExample 2:\n\nInput: croakOfFrogs = \"crcoakroak\"\nOutput: 2 \nExplanation: The minimum number of frogs is two. \nThe first frog could yell \"crcoakroak\".\nThe second frog could yell later \"crcoakroak\".\n\nExample 3:\n\nInput: croakOfFrogs = \"croakcrook\"\nOutput: -1\nExplanation: The given string is an invalid combination of \"croak\" from different frogs.\n\n\u00a0\nConstraints:\n\n1 <= croakOfFrogs.length <= 105\ncroakOfFrogs is either 'c', 'r', 'o', 'a', or 'k'.\n\n",
+  "question_id": 1419,
+  "reference_solution_path": "reference_solutions/minimum-number-of-frogs-croaking.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minNumberOfFrogs(self, croakOfFrogs: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Counting"
+  ],
+  "task_id": "minimum-number-of-frogs-croaking"
+}

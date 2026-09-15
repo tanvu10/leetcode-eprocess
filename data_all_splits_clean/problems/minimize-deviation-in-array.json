@@ -1,0 +1,23 @@
+{
+  "case_count": 105,
+  "cases_path": "cases/minimize-deviation-in-array.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minimumDeviation",
+  "estimated_date": "2020-11-29 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an array nums of n positive integers.\nYou can perform two types of operations on any element of the array any number of times:\n\nIf the element is even, divide it by 2.\n\n\t\nFor example, if the array is [1,2,3,4], then you can do this operation on the last element, and the array will be [1,2,3,2].\n\n\nIf the element is odd, multiply it by 2.\n\t\nFor example, if the array is [1,2,3,4], then you can do this operation on the first element, and the array will be [2,2,3,4].\n\n\n\nThe deviation of the array is the maximum difference between any two elements in the array.\nReturn the minimum deviation the array can have after performing some number of operations.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,4]\nOutput: 1\nExplanation: You can transform the array to [1,2,3,2], then to [2,2,3,2], then the deviation will be 3 - 2 = 1.\n\nExample 2:\n\nInput: nums = [4,1,5,20,3]\nOutput: 3\nExplanation: You can transform the array after two operations to [4,2,5,5,3], then the deviation will be 5 - 2 = 3.\n\nExample 3:\n\nInput: nums = [2,10,8]\nOutput: 3\n\n\u00a0\nConstraints:\n\nn == nums.length\n2 <= n <= 5 * 104\n1 <= nums[i] <= 109\n\n",
+  "question_id": 1675,
+  "reference_solution_path": "reference_solutions/minimize-deviation-in-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumDeviation(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Ordered Set",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "minimize-deviation-in-array"
+}

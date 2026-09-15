@@ -2,7 +2,7 @@
 
 Python benchmark pipeline for testing the same search/certification e-process idea from `statllm-r-eprocess` on LeetCode-style coding problems.
 
-The local dataset is built from [`newfacade/LeetCodeDataset`](https://huggingface.co/datasets/newfacade/LeetCodeDataset), an Apache-2.0 Hugging Face dataset with LeetCode problem metadata, accepted completions, entry points, and generated assertion tests. The default builder selects 80 Medium and 80 Hard single-function tasks and excludes linked-list/tree/design helper cases for the first clean experiment.
+The local dataset is built from [`newfacade/LeetCodeDataset`](https://huggingface.co/datasets/newfacade/LeetCodeDataset), an Apache-2.0 Hugging Face dataset with LeetCode problem metadata, accepted completions, entry points, and generated assertion tests. The default builder keeps the original 80 Medium / 80 Hard sampled benchmark. For expanded benchmarks, use `--all-eligible`: source-test-only for a cleaner split, or `--all-source-splits` to use both Hugging Face train and test tasks.
 
 ## Run Order
 
@@ -10,6 +10,21 @@ The local dataset is built from [`newfacade/LeetCodeDataset`](https://huggingfac
 cd /Users/vuh/Documents/leetcode-eprocess
 python scripts/build_dataset.py --data-root data --count-medium 80 --count-hard 80
 PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano.yaml --limit 3
+```
+
+Expanded source-test benchmark:
+
+```bash
+python scripts/build_dataset.py --data-root data_expanded --all-eligible
+PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano.yaml --limit 10
+```
+
+Larger train+test benchmark:
+
+```bash
+python scripts/build_dataset.py --data-root data_all_splits --all-eligible --all-source-splits
+python scripts/clean_dataset_by_reference.py --source-data-root data_all_splits --dest-data-root data_all_splits_clean --overwrite
+PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano_all_splits_clean.yaml --limit 10
 ```
 
 Optional full reference check:

@@ -1,0 +1,22 @@
+{
+  "case_count": 127,
+  "cases_path": "cases/time-needed-to-rearrange-a-binary-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().secondsToRemoveOccurrences",
+  "estimated_date": "2022-08-14 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary string s. In one second, all occurrences of \"01\" are simultaneously replaced with \"10\". This process repeats until no occurrences of \"01\" exist.\nReturn the number of seconds needed to complete this process.\n\u00a0\nExample 1:\n\nInput: s = \"0110101\"\nOutput: 4\nExplanation: \nAfter one second, s becomes \"1011010\".\nAfter another second, s becomes \"1101100\".\nAfter the third second, s becomes \"1110100\".\nAfter the fourth second, s becomes \"1111000\".\nNo occurrence of \"01\" exists any longer, and the process needed 4 seconds to complete,\nso we return 4.\n\nExample 2:\n\nInput: s = \"11100\"\nOutput: 0\nExplanation:\nNo occurrence of \"01\" exists in s, and the processes needed 0 seconds to complete,\nso we return 0.\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 1000\ns[i] is either '0' or '1'.\n\n\u00a0\nFollow up:\nCan you solve this problem in O(n) time complexity?\n",
+  "question_id": 2380,
+  "reference_solution_path": "reference_solutions/time-needed-to-rearrange-a-binary-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def secondsToRemoveOccurrences(self, s: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Simulation"
+  ],
+  "task_id": "time-needed-to-rearrange-a-binary-string"
+}

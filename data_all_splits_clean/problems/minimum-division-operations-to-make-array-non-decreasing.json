@@ -1,0 +1,23 @@
+{
+  "case_count": 116,
+  "cases_path": "cases/minimum-division-operations-to-make-array-non-decreasing.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minOperations",
+  "estimated_date": "2024-10-20 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array nums.\nAny positive divisor of a natural number x that is strictly less than x is called a proper divisor of x. For example, 2 is a proper divisor of 4, while 6 is not a proper divisor of 6.\nYou are allowed to perform an operation any number of times on nums, where in each operation you select any one element from nums and divide it by its greatest proper divisor.\nReturn the minimum number of operations required to make the array non-decreasing.\nIf it is not possible to make the array non-decreasing using any number of operations, return -1.\n\u00a0\nExample 1:\n\nInput: nums = [25,7]\nOutput: 1\nExplanation:\nUsing a single operation, 25 gets divided by 5 and nums becomes [5, 7].\n\nExample 2:\n\nInput: nums = [7,7,6]\nOutput: -1\n\nExample 3:\n\nInput: nums = [1,1,1,1]\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 106\n\n",
+  "question_id": 3326,
+  "reference_solution_path": "reference_solutions/minimum-division-operations-to-make-array-non-decreasing.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Math",
+    "Number Theory"
+  ],
+  "task_id": "minimum-division-operations-to-make-array-non-decreasing"
+}

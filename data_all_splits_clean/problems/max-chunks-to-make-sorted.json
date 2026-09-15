@@ -1,0 +1,24 @@
+{
+  "case_count": 127,
+  "cases_path": "cases/max-chunks-to-make-sorted.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxChunksToSorted",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array arr of length n that represents a permutation of the integers in the range [0, n - 1].\nWe split arr into some number of chunks (i.e., partitions), and individually sort each chunk. After concatenating them, the result should equal the sorted array.\nReturn the largest number of chunks we can make to sort the array.\n\u00a0\nExample 1:\n\nInput: arr = [4,3,2,1,0]\nOutput: 1\nExplanation:\nSplitting into two or more chunks will not return the required result.\nFor example, splitting into [4, 3], [2, 1, 0] will result in [3, 4, 0, 1, 2], which isn't sorted.\n\nExample 2:\n\nInput: arr = [1,0,2,3,4]\nOutput: 4\nExplanation:\nWe can split into two chunks, such as [1, 0], [2, 3, 4].\nHowever, splitting into [1, 0], [2], [3], [4] is the highest number of chunks possible.\n\n\u00a0\nConstraints:\n\nn == arr.length\n1 <= n <= 10\n0 <= arr[i] < n\nAll the elements of arr are unique.\n\n",
+  "question_id": 769,
+  "reference_solution_path": "reference_solutions/max-chunks-to-make-sorted.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxChunksToSorted(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "Array",
+    "Sorting",
+    "Monotonic Stack"
+  ],
+  "task_id": "max-chunks-to-make-sorted"
+}

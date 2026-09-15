@@ -1,0 +1,22 @@
+{
+  "case_count": 128,
+  "cases_path": "cases/palindrome-partitioning.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().partition",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, partition s such that every substring of the partition is a palindrome. Return all possible palindrome partitioning of s.\n\u00a0\nExample 1:\nInput: s = \"aab\"\nOutput: [[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]\nExample 2:\nInput: s = \"a\"\nOutput: [[\"a\"]]\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 16\ns contains only lowercase English letters.\n\n",
+  "question_id": 131,
+  "reference_solution_path": "reference_solutions/palindrome-partitioning.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Backtracking"
+  ],
+  "task_id": "palindrome-partitioning"
+}

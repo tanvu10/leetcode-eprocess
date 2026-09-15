@@ -1,0 +1,22 @@
+{
+  "case_count": 138,
+  "cases_path": "cases/line-reflection.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().isReflected",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given n points on a 2D plane, find if there is such a line parallel to the y-axis that reflects the given points symmetrically.\nIn other words, answer whether or not if there exists a line that after reflecting all points over the given line, the original points' set is the same as the reflected ones.\nNote that there can be repeated points.\n\u00a0\nExample 1:\n\n\nInput: points = [[1,1],[-1,1]]\nOutput: true\nExplanation: We can choose the line x = 0.\n\nExample 2:\n\n\nInput: points = [[1,1],[-1,-1]]\nOutput: false\nExplanation: We can't choose a line.\n\n\u00a0\nConstraints:\n\nn == points.length\n1 <= n <= 104\n-108 <= points[i][j] <= 108\n\n\u00a0\nFollow up: Could you do better than O(n2)?\n",
+  "question_id": 356,
+  "reference_solution_path": "reference_solutions/line-reflection.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def isReflected(self, points: List[List[int]]) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math"
+  ],
+  "task_id": "line-reflection"
+}

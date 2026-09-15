@@ -1,0 +1,22 @@
+{
+  "case_count": 154,
+  "cases_path": "cases/maximum-score-from-removing-substrings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumGain",
+  "estimated_date": "2021-01-03 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string s and two integers x and y. You can perform two types of operations any number of times.\n\nRemove substring \"ab\" and gain x points.\n\n\t\nFor example, when removing \"ab\" from \"cabxbae\" it becomes \"cxbae\".\n\n\nRemove substring \"ba\" and gain y points.\n\t\nFor example, when removing \"ba\" from \"cabxbae\" it becomes \"cabxe\".\n\n\n\nReturn the maximum points you can gain after applying the above operations on s.\n\u00a0\nExample 1:\n\nInput: s = \"cdbcbbaaabab\", x = 4, y = 5\nOutput: 19\nExplanation:\n- Remove the \"ba\" underlined in \"cdbcbbaaabab\". Now, s = \"cdbcbbaaab\" and 5 points are added to the score.\n- Remove the \"ab\" underlined in \"cdbcbbaaab\". Now, s = \"cdbcbbaa\" and 4 points are added to the score.\n- Remove the \"ba\" underlined in \"cdbcbbaa\". Now, s = \"cdbcba\" and 5 points are added to the score.\n- Remove the \"ba\" underlined in \"cdbcba\". Now, s = \"cdbc\" and 5 points are added to the score.\nTotal score = 5 + 4 + 5 + 5 = 19.\nExample 2:\n\nInput: s = \"aabbaaxybbaabb\", x = 5, y = 4\nOutput: 20\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\n1 <= x, y <= 104\ns consists of lowercase English letters.\n\n",
+  "question_id": 1717,
+  "reference_solution_path": "reference_solutions/maximum-score-from-removing-substrings.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumGain(self, s: str, x: int, y: int) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String"
+  ],
+  "task_id": "maximum-score-from-removing-substrings"
+}

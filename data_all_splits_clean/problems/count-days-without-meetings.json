@@ -1,0 +1,21 @@
+{
+  "case_count": 90,
+  "cases_path": "cases/count-days-without-meetings.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countDays",
+  "estimated_date": "2024-06-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a positive integer days representing the total number of days an employee is available for work (starting from day 1). You are also given a 2D array meetings of size n where, meetings[i] = [start_i, end_i] represents the starting and ending days of meeting i (inclusive).\nReturn the count of days when the employee is available for work but no meetings are scheduled.\nNote: The meetings may overlap.\n\u00a0\nExample 1:\n\nInput: days = 10, meetings = [[5,7],[1,3],[9,10]]\nOutput: 2\nExplanation:\nThere is no meeting scheduled on the 4th and 8th days.\n\nExample 2:\n\nInput: days = 5, meetings = [[2,4],[1,3]]\nOutput: 1\nExplanation:\nThere is no meeting scheduled on the 5th day.\n\nExample 3:\n\nInput: days = 6, meetings = [[1,6]]\nOutput: 0\nExplanation:\nMeetings are scheduled for all working days.\n\n\u00a0\nConstraints:\n\n1 <= days <= 109\n1 <= meetings.length <= 105\nmeetings[i].length == 2\n1 <= meetings[i][0] <= meetings[i][1] <= days\n\n",
+  "question_id": 3169,
+  "reference_solution_path": "reference_solutions/count-days-without-meetings.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countDays(self, days: int, meetings: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "count-days-without-meetings"
+}

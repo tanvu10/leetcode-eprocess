@@ -1,0 +1,21 @@
+{
+  "case_count": 95,
+  "cases_path": "cases/minimum-costs-using-the-train-line.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minimumCosts",
+  "estimated_date": "2022-07-31 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A train line going through a city has two routes, the regular route and the express route. Both routes go through the same n + 1 stops labeled from 0 to n. Initially, you start on the regular route at stop 0.\nYou are given two 1-indexed integer arrays regular and express, both of length n. regular[i] describes the cost it takes to go from stop i - 1 to stop i using the regular route, and express[i] describes the cost it takes to go from stop i - 1 to stop i using the express route.\nYou are also given an integer expressCost which represents the cost to transfer from the regular route to the express route.\nNote that:\n\nThere is no cost to transfer from the express route back to the regular route.\nYou pay expressCost every time you transfer from the regular route to the express route.\nThere is no extra cost to stay on the express route.\n\nReturn a 1-indexed array costs of length n, where costs[i] is the minimum cost to reach stop i from stop 0.\nNote that a stop can be counted as reached from either route.\n\u00a0\nExample 1:\n\n\nInput: regular = [1,6,9,5], express = [5,2,3,10], expressCost = 8\nOutput: [1,7,14,19]\nExplanation: The diagram above shows how to reach stop 4 from stop 0 with minimum cost.\n- Take the regular route from stop 0 to stop 1, costing 1.\n- Take the express route from stop 1 to stop 2, costing 8 + 2 = 10.\n- Take the express route from stop 2 to stop 3, costing 3.\n- Take the regular route from stop 3 to stop 4, costing 5.\nThe total cost is 1 + 10 + 3 + 5 = 19.\nNote that a different route could be taken to reach the other stops with minimum cost.\n\nExample 2:\n\n\nInput: regular = [11,5,13], express = [7,10,6], expressCost = 3\nOutput: [10,15,24]\nExplanation: The diagram above shows how to reach stop 3 from stop 0 with minimum cost.\n- Take the express route from stop 0 to stop 1, costing 3 + 7 = 10.\n- Take the regular route from stop 1 to stop 2, costing 5.\n- Take the express route from stop 2 to stop 3, costing 3 + 6 = 9.\nThe total cost is 10 + 5 + 9 = 24.\nNote that the expressCost is paid again to transfer back to the express route.\n\n\u00a0\nConstraints:\n\nn == regular.length == express.length\n1 <= n <= 105\n1 <= regular[i], express[i], expressCost <= 105\n\n",
+  "question_id": 2361,
+  "reference_solution_path": "reference_solutions/minimum-costs-using-the-train-line.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumCosts(self, regular: List[int], express: List[int], expressCost: int) -> List[int]:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "minimum-costs-using-the-train-line"
+}

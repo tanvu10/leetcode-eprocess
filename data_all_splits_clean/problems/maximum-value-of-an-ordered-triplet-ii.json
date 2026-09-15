@@ -1,0 +1,20 @@
+{
+  "case_count": 119,
+  "cases_path": "cases/maximum-value-of-an-ordered-triplet-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maximumTripletValue",
+  "estimated_date": "2023-10-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a 0-indexed integer array nums.\nReturn the maximum value over all triplets of indices (i, j, k) such that i < j < k. If all such triplets have a negative value, return 0.\nThe value of a triplet of indices (i, j, k) is equal to (nums[i] - nums[j]) * nums[k].\n\u00a0\nExample 1:\n\nInput: nums = [12,6,1,2,7]\nOutput: 77\nExplanation: The value of the triplet (0, 2, 4) is (nums[0] - nums[2]) * nums[4] = 77.\nIt can be shown that there are no ordered triplets of indices with a value greater than 77. \n\nExample 2:\n\nInput: nums = [1,10,3,4,19]\nOutput: 133\nExplanation: The value of the triplet (1, 2, 4) is (nums[1] - nums[2]) * nums[4] = 133.\nIt can be shown that there are no ordered triplets of indices with a value greater than 133.\n\nExample 3:\n\nInput: nums = [1,2,3]\nOutput: 0\nExplanation: The only ordered triplet of indices (0, 1, 2) has a negative value of (nums[0] - nums[1]) * nums[2] = -3. Hence, the answer would be 0.\n\n\u00a0\nConstraints:\n\n3 <= nums.length <= 105\n1 <= nums[i] <= 106\n\n",
+  "question_id": 2874,
+  "reference_solution_path": "reference_solutions/maximum-value-of-an-ordered-triplet-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumTripletValue(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array"
+  ],
+  "task_id": "maximum-value-of-an-ordered-triplet-ii"
+}

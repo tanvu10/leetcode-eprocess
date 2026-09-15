@@ -1,0 +1,23 @@
+{
+  "case_count": 114,
+  "cases_path": "cases/strings-differ-by-one-character.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().differByOne",
+  "estimated_date": "2020-08-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a list of strings dict where all the strings are of the same length.\nReturn true if there are 2 strings that only differ by 1 character in the same index, otherwise return false.\n\u00a0\nExample 1:\n\nInput: dict = [\"abcd\",\"acbd\", \"aacd\"]\nOutput: true\nExplanation: Strings \"abcd\" and \"aacd\" differ only by one character in the index 1.\n\nExample 2:\n\nInput: dict = [\"ab\",\"cd\",\"yz\"]\nOutput: false\n\nExample 3:\n\nInput: dict = [\"abcd\",\"cccc\",\"abyd\",\"abab\"]\nOutput: true\n\n\u00a0\nConstraints:\n\nThe number of characters in dict <= 105\ndict[i].length == dict[j].length\ndict[i] should be unique.\ndict[i] contains only lowercase English letters.\n\n\u00a0\nFollow up: Could you solve this problem in O(n * m) where n is the length of dict and m is the length of each string.\n",
+  "question_id": 1554,
+  "reference_solution_path": "reference_solutions/strings-differ-by-one-character.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def differByOne(self, dict: List[str]) -> bool:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Hash Function",
+    "Rolling Hash"
+  ],
+  "task_id": "strings-differ-by-one-character"
+}

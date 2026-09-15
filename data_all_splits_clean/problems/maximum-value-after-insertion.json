@@ -1,0 +1,21 @@
+{
+  "case_count": 133,
+  "cases_path": "cases/maximum-value-after-insertion.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().maxValue",
+  "estimated_date": "2021-05-30 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a very large integer n, represented as a string,\u200b\u200b\u200b\u200b\u200b\u200b and an integer digit x. The digits in n and the digit x are in the inclusive range [1, 9], and n may represent a negative number.\nYou want to maximize n's numerical value by inserting x anywhere in the decimal representation of n\u200b\u200b\u200b\u200b\u200b\u200b. You cannot insert x to the left of the negative sign.\n\nFor example, if n = 73 and x = 6, it would be best to insert it between 7 and 3, making n = 763.\nIf n = -55 and x = 2, it would be best to insert it before the first 5, making n = -255.\n\nReturn a string representing the maximum value of n\u200b\u200b\u200b\u200b\u200b\u200b after the insertion.\n\u00a0\nExample 1:\n\nInput: n = \"99\", x = 9\nOutput: \"999\"\nExplanation: The result is the same regardless of where you insert 9.\n\nExample 2:\n\nInput: n = \"-13\", x = 2\nOutput: \"-123\"\nExplanation: You can make n one of {-213, -123, -132}, and the largest of those three is -123.\n\n\u00a0\nConstraints:\n\n1 <= n.length <= 105\n1 <= x <= 9\nThe digits in n\u200b\u200b\u200b are in the range [1, 9].\nn is a valid representation of an integer.\nIn the case of a negative n,\u200b\u200b\u200b\u200b\u200b\u200b it will begin with '-'.\n\n",
+  "question_id": 1881,
+  "reference_solution_path": "reference_solutions/maximum-value-after-insertion.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maxValue(self, n: str, x: int) -> str:\n        ",
+  "tags": [
+    "Greedy",
+    "String"
+  ],
+  "task_id": "maximum-value-after-insertion"
+}

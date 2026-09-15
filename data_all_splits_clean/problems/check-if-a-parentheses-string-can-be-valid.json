@@ -1,0 +1,22 @@
+{
+  "case_count": 81,
+  "cases_path": "cases/check-if-a-parentheses-string-can-be-valid.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().canBeValid",
+  "estimated_date": "2021-12-19 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A parentheses string is a non-empty string consisting only of '(' and ')'. It is valid if any of the following conditions is true:\n\nIt is ().\nIt can be written as AB (A concatenated with B), where A and B are valid parentheses strings.\nIt can be written as (A), where A is a valid parentheses string.\n\nYou are given a parentheses string s and a string locked, both of length n. locked is a binary string consisting only of '0's and '1's. For each index i of locked,\n\nIf locked[i] is '1', you cannot change s[i].\nBut if locked[i] is '0', you can change s[i] to either '(' or ')'.\n\nReturn true if you can make s a valid parentheses string. Otherwise, return false.\n\u00a0\nExample 1:\n\n\nInput: s = \"))()))\", locked = \"010100\"\nOutput: true\nExplanation: locked[1] == '1' and locked[3] == '1', so we cannot change s[1] or s[3].\nWe change s[0] and s[4] to '(' while leaving s[2] and s[5] unchanged to make s valid.\nExample 2:\n\nInput: s = \"()()\", locked = \"0000\"\nOutput: true\nExplanation: We do not need to make any changes because s is already valid.\n\nExample 3:\n\nInput: s = \")\", locked = \"0\"\nOutput: false\nExplanation: locked permits us to change s[0]. \nChanging s[0] to either '(' or ')' will not make s valid.\n\nExample 4:\n\nInput: s = \"(((())(((())\", locked = \"111111010111\"\nOutput: true\nExplanation: locked permits us to change s[6] and s[8]. \nWe change s[6] and s[8] to ')' to make s valid.\n\n\u00a0\nConstraints:\n\nn == s.length == locked.length\n1 <= n <= 105\ns[i] is either '(' or ')'.\nlocked[i] is either '0' or '1'.\n\n",
+  "question_id": 2116,
+  "reference_solution_path": "reference_solutions/check-if-a-parentheses-string-can-be-valid.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canBeValid(self, s: str, locked: str) -> bool:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String"
+  ],
+  "task_id": "check-if-a-parentheses-string-can-be-valid"
+}

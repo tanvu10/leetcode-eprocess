@@ -1,0 +1,21 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/monotone-increasing-digits.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().monotoneIncreasingDigits",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "An integer has monotone increasing digits if and only if each pair of adjacent digits x and y satisfy x <= y.\nGiven an integer n, return the largest number that is less than or equal to n with monotone increasing digits.\n\u00a0\nExample 1:\n\nInput: n = 10\nOutput: 9\n\nExample 2:\n\nInput: n = 1234\nOutput: 1234\n\nExample 3:\n\nInput: n = 332\nOutput: 299\n\n\u00a0\nConstraints:\n\n0 <= n <= 109\n\n",
+  "question_id": 738,
+  "reference_solution_path": "reference_solutions/monotone-increasing-digits.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def monotoneIncreasingDigits(self, n: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Math"
+  ],
+  "task_id": "monotone-increasing-digits"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 79,
+  "cases_path": "cases/sort-matrix-by-diagonals.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().sortMatrix",
+  "estimated_date": "2025-02-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an n x n square matrix of integers grid. Return the matrix such that:\n\nThe diagonals in the bottom-left triangle (including the middle diagonal) are sorted in non-increasing order.\nThe diagonals in the top-right triangle are sorted in non-decreasing order.\n\n\u00a0\nExample 1:\n\nInput: grid = [[1,7,3],[9,8,2],[4,5,6]]\nOutput: [[8,2,3],[9,6,7],[4,5,1]]\nExplanation:\n\nThe diagonals with a black arrow (bottom-left triangle) should be sorted in non-increasing order:\n\n[1, 8, 6] becomes [8, 6, 1].\n[9, 5] and [4] remain unchanged.\n\nThe diagonals with a blue arrow (top-right triangle) should be sorted in non-decreasing order:\n\n[7, 2] becomes [2, 7].\n[3] remains unchanged.\n\n\nExample 2:\n\nInput: grid = [[0,1],[1,2]]\nOutput: [[2,1],[1,0]]\nExplanation:\n\nThe diagonals with a black arrow must be non-increasing, so [0, 2] is changed to [2, 0]. The other diagonals are already in the correct order.\n\nExample 3:\n\nInput: grid = [[1]]\nOutput: [[1]]\nExplanation:\nDiagonals with exactly one element are already in order, so no changes are needed.\n\n\u00a0\nConstraints:\n\ngrid.length == grid[i].length == n\n1 <= n <= 10\n-105 <= grid[i][j] <= 105\n\n",
+  "question_id": 3446,
+  "reference_solution_path": "reference_solutions/sort-matrix-by-diagonals.py",
+  "source_split": "test",
+  "starter_code": "class Solution:\n    def sortMatrix(self, grid: List[List[int]]) -> List[List[int]]:\n        ",
+  "tags": [
+    "Array",
+    "Matrix",
+    "Sorting"
+  ],
+  "task_id": "sort-matrix-by-diagonals"
+}

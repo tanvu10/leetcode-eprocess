@@ -84,6 +84,7 @@ class AttemptResult:
     runtime_sec_total: float | None = None
     runtime_sec_mean: float | None = None
     runtime_sec_max: float | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
     @property
     def success_rate(self) -> float:
         return self.success_cases / self.total_cases if self.total_cases else 0.0
@@ -98,6 +99,9 @@ class EValueStep:
     e_t: float
     M_prev: float
     M_t: float
+    log_e_t: float
+    log_M_prev: float
+    log_M_t: float
 
 @dataclass(slots=True)
 class HistoryEntry:
@@ -112,6 +116,7 @@ class LoopState:
     task_id: str
     alpha: float
     current_M: float
+    current_log_M: float
     history: list[HistoryEntry] = field(default_factory=list)
     stopped: bool = False
     stop_reason: str | None = None
@@ -130,19 +135,25 @@ class LoopState:
             "m": e.evalue.m,
             "e_t": e.evalue.e_t,
             "M_t": e.evalue.M_t,
+            "log_M_t": e.evalue.log_M_t,
             "feedback_summary": dataclass_to_dict(e.grading.feedback_summary),
             "code_path": str(e.attempt.code_path),
         } for e in self.history]
     def final_summary(self) -> dict[str, Any]:
+        sampled_case_ids = [case_id for entry in self.history for case_id in entry.grading.sampled_case_ids]
         return {
             "task_id": self.task_id,
             "attempt_count": self.attempt_count,
             "stopped": self.stopped,
             "stop_reason": self.stop_reason,
             "final_M": self.current_M,
+            "final_log_M": self.current_log_M,
             "best_attempt_id": self.best_attempt_id,
             "best_code_path": self.best_code_path,
             "best_z_fail": self.best_z_fail,
+            "total_draws": sum(entry.grading.total_cases for entry in self.history),
+            "unique_case_count": len(set(sampled_case_ids)),
+            "total_failures": sum(entry.grading.failure_cases for entry in self.history),
         }
 
 def dataclass_to_dict(value: Any) -> Any:
@@ -159,4 +170,3 @@ def dataclass_to_dict(value: Any) -> Any:
     if isinstance(value, tuple):
         return [dataclass_to_dict(v) for v in value]
     return value
-

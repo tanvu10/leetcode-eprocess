@@ -1,0 +1,21 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numOfSubarrays",
+  "estimated_date": "2020-02-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of integers arr and two integers k and threshold, return the number of sub-arrays of size k and average greater than or equal to threshold.\n\u00a0\nExample 1:\n\nInput: arr = [2,2,2,2,5,5,5,8], k = 3, threshold = 4\nOutput: 3\nExplanation: Sub-arrays [2,5,5],[5,5,5] and [5,5,8] have averages 4, 5 and 6 respectively. All other sub-arrays of size 3 have averages less than 4 (the threshold).\n\nExample 2:\n\nInput: arr = [11,13,17,23,29,31,7,5,2,3], k = 3, threshold = 5\nOutput: 6\nExplanation: The first 6 sub-arrays of size 3 have averages greater than 5. Note that averages are not integers.\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 105\n1 <= arr[i] <= 104\n1 <= k <= arr.length\n0 <= threshold <= 104\n\n",
+  "question_id": 1343,
+  "reference_solution_path": "reference_solutions/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numOfSubarrays(self, arr: List[int], k: int, threshold: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Sliding Window"
+  ],
+  "task_id": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold"
+}

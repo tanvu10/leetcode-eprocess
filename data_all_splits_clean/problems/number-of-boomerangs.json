@@ -1,0 +1,22 @@
+{
+  "case_count": 105,
+  "cases_path": "cases/number-of-boomerangs.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfBoomerangs",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given n points in the plane that are all distinct, where points[i] = [xi, yi]. A boomerang is a tuple of points (i, j, k) such that the distance between i and j equals the distance between i and k (the order of the tuple matters).\nReturn the number of boomerangs.\n\u00a0\nExample 1:\n\nInput: points = [[0,0],[1,0],[2,0]]\nOutput: 2\nExplanation: The two boomerangs are [[1,0],[0,0],[2,0]] and [[1,0],[2,0],[0,0]].\n\nExample 2:\n\nInput: points = [[1,1],[2,2],[3,3]]\nOutput: 2\n\nExample 3:\n\nInput: points = [[1,1]]\nOutput: 0\n\n\u00a0\nConstraints:\n\nn == points.length\n1 <= n <= 500\npoints[i].length == 2\n-104 <= xi, yi <= 104\nAll the points are unique.\n\n",
+  "question_id": 447,
+  "reference_solution_path": "reference_solutions/number-of-boomerangs.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfBoomerangs(self, points: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math"
+  ],
+  "task_id": "number-of-boomerangs"
+}

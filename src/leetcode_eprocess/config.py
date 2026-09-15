@@ -8,11 +8,11 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "project_name": "leetcode-eprocess",
     "paths": {"data_root": "data", "outputs_root": "outputs", "runs_root": "outputs/runs", "temp_root": "outputs/tmp"},
     "attempt_provider": {"provider_type": "openai", "max_attempts": 3, "temperature": 0.2},
-    "sampling": {"split_seed": 20260712, "search_fraction": 0.5, "search_case_sample_size": 8, "certification_case_sample_size": 16, "sample_with_replacement": False},
+    "sampling": {"split_seed": 20260712, "search_fraction": 0.4, "certification_fraction": 0.3, "search_case_sample_size": 8, "certification_case_sample_size": 16, "sample_with_replacement": False},
     "execution": {"timeout_sec": 8, "cleanup_workdir": True},
     "evalues": {"alpha": 0.1, "q0": 0.30, "q1": 0.10, "initial_capital": 1.0},
-    "search_control": {"zero_fail_confirmation_batches": 2, "stagnation_patience": 2, "small_failure_threshold": 1, "moderate_failure_threshold": 3},
-    "llm": {"model": "gpt-5-nano", "api_base": "https://api.openai.com/v1", "api_key_env_var": "OPENAI_API_KEY", "max_output_tokens": 8000, "timeout_sec": 120, "max_history_items": 4, "store": False, "reasoning_effort": "minimal"},
+    "search_control": {"small_failure_threshold": 1, "moderate_failure_threshold": 3},
+    "llm": {"model": "gpt-5-nano", "api_base": "https://api.openai.com/v1", "api_key_env_var": "OPENAI_API_KEY", "max_output_tokens": 8000, "timeout_sec": 120, "max_history_items": 4, "store": False, "reasoning_effort": "minimal", "max_retries": 2, "retry_initial_delay_sec": 1.0, "retry_backoff": 2.0},
     "logging": {"save_jsonl": True, "save_config_snapshot": True},
 }
 
@@ -32,6 +32,10 @@ def validate_config(cfg: dict[str, Any]) -> None:
         raise ValueError("attempt_provider.max_attempts must be >= 1")
     if not 0 < cfg["sampling"]["search_fraction"] < 1:
         raise ValueError("sampling.search_fraction must be in (0, 1)")
+    if not 0 < cfg["sampling"]["certification_fraction"] < 1:
+        raise ValueError("sampling.certification_fraction must be in (0, 1)")
+    if cfg["sampling"]["search_fraction"] + cfg["sampling"]["certification_fraction"] >= 1:
+        raise ValueError("sampling.search_fraction + sampling.certification_fraction must be < 1")
     if cfg["sampling"]["search_case_sample_size"] < 1 or cfg["sampling"]["certification_case_sample_size"] < 1:
         raise ValueError("case sample sizes must be >= 1")
     alpha, q0, q1 = cfg["evalues"]["alpha"], cfg["evalues"]["q0"], cfg["evalues"]["q1"]
@@ -39,6 +43,8 @@ def validate_config(cfg: dict[str, Any]) -> None:
         raise ValueError("evalues.alpha must be in (0, 1)")
     if not 0 <= q1 < q0 <= 1:
         raise ValueError("Need 0 <= q1 < q0 <= 1")
+    if cfg["evalues"]["initial_capital"] <= 0:
+        raise ValueError("evalues.initial_capital must be > 0")
 
 def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
     for key, value in override.items():
@@ -47,4 +53,3 @@ def _deep_merge(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any
         else:
             base[key] = value
     return base
-

@@ -1,0 +1,21 @@
+{
+  "case_count": 101,
+  "cases_path": "cases/minimum-cost-to-separate-sentence-into-rows.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minimumCost",
+  "estimated_date": "2021-10-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a string sentence containing words separated by spaces, and an integer k. Your task is to separate sentence into rows where the number of characters in each row is at most k. You may assume that sentence does not begin or end with a space, and the words in sentence are separated by a single space.\nYou can split sentence into rows by inserting line breaks between words in sentence. A word cannot be split between two rows. Each word must be used exactly once, and the word order cannot be rearranged. Adjacent words in a row should be separated by a single space, and rows should not begin or end with spaces.\nThe cost of a row with length n is (k - n)2, and the total cost is the sum of the costs for all rows except the last one.\n\nFor example if sentence = \"i love leetcode\" and k = 12:\n\n\t\nSeparating sentence into \"i\", \"love\", and \"leetcode\" has a cost of (12 - 1)2 + (12 - 4)2 = 185.\nSeparating sentence into \"i love\", and \"leetcode\" has a cost of (12 - 6)2 = 36.\nSeparating sentence into \"i\", and \"love leetcode\" is not possible because the length of \"love leetcode\" is greater than k.\n\n\n\nReturn the minimum possible total cost of separating sentence into rows.\n\u00a0\nExample 1:\n\nInput: sentence = \"i love leetcode\", k = 12\nOutput: 36\nExplanation:\nSeparating sentence into \"i\", \"love\", and \"leetcode\" has a cost of (12 - 1)2 + (12 - 4)2 = 185.\nSeparating sentence into \"i love\", and \"leetcode\" has a cost of (12 - 6)2 = 36.\nSeparating sentence into \"i\", \"love leetcode\" is not possible because \"love leetcode\" has length 13.\n36 is the minimum possible total cost so return it.\n\nExample 2:\n\nInput: sentence = \"apples and bananas taste great\", k = 7\nOutput: 21\nExplanation\nSeparating sentence into \"apples\", \"and\", \"bananas\", \"taste\", and \"great\" has a cost of (7 - 6)2 + (7 - 3)2 + (7 - 7)2 + (7 - 5)2 = 21.\n21 is the minimum possible total cost so return it.\n\nExample 3:\n\nInput: sentence = \"a\", k = 5\nOutput: 0\nExplanation:\nThe cost of the last row is not included in the total cost, and since there is only one row, return 0.\n\n\u00a0\nConstraints:\n\n1 <= sentence.length <= 5000\n1 <= k <= 5000\nThe length of each word in sentence is at most k.\nsentence consists of only lowercase English letters and spaces.\nsentence does not begin or end with a space.\nWords in sentence are separated by a single space.\n\n",
+  "question_id": 2052,
+  "reference_solution_path": "reference_solutions/minimum-cost-to-separate-sentence-into-rows.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minimumCost(self, sentence: str, k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "minimum-cost-to-separate-sentence-into-rows"
+}

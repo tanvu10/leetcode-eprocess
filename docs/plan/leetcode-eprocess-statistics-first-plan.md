@@ -59,6 +59,8 @@ Create a short method document stating:
 - what a certificate does and does not mean;
 - that search results are diagnostic rather than inferential.
 
+Phase 1 deliverable: [`docs/method_certification_claim.md`](../method_certification_claim.md).
+
 Do not proceed to model experiments until this statement is fixed.
 
 ---
@@ -241,6 +243,11 @@ Do not add more arms until these three work correctly.
 
 ## Phase 7: Define the results before running the experiment
 
+Status: implemented for the experiment harness. The three-arm runner now writes one normalized result row per `task × experimental arm × random seed` to:
+
+- `task_arm_seed_results.jsonl`
+- `task_arm_seed_results.csv`
+
 Create one table row for each combination of:
 
 ```text
@@ -277,6 +284,10 @@ Report results separately for Medium and Hard tasks, followed by an overall weig
 
 Use paired bootstrap confidence intervals across tasks for differences between arms. This is simpler to explain than a complicated regression model and respects the matched-task design.
 
+### Current implementation note
+
+The results table currently includes the planned columns for tokens, cost, latency, and execution time, but these are recorded as empty values until the OpenAI provider stores usage and timing metadata per attempt. This is acceptable for the no-API/reference smoke runs, but should be filled before the paid model experiment.
+
 ---
 
 ## Phase 8: Handle many tasks without making a false global claim
@@ -295,6 +306,47 @@ The multiple-testing step should be performed only after the individual e-values
 ---
 
 ## Phase 9: Expand the LeetCode dataset after the core logic works
+
+Status: implemented in the dataset builder. The original sampled mode remains available. The source-test-only expanded benchmark is:
+
+```bash
+python scripts/build_dataset.py --data-root data_expanded --all-eligible
+```
+
+The larger train+test benchmark is:
+
+```bash
+python scripts/build_dataset.py --data-root data_all_splits --all-eligible --all-source-splits
+```
+
+This produced 1,812 usable tasks on the cached Hugging Face snapshot:
+
+```text
+Medium: 1,227
+Hard:     585
+train:  1,660
+test:     152
+```
+
+The reference-cleaned version is now recommended for large runs:
+
+```bash
+python scripts/clean_dataset_by_reference.py \
+  --source-data-root data_all_splits \
+  --dest-data-root data_all_splits_clean \
+  --overwrite
+```
+
+This removed 35 tasks whose saved reference solution failed or timed out on the generated local cases, leaving 1,777 clean tasks:
+
+```text
+Medium: 1,210
+Hard:     567
+train:  1,626
+test:     151
+```
+
+Use `configs/gpt5_nano_all_splits_clean.yaml` for runs against this cleaned expanded pool.
 
 Continue using `newfacade/LeetCodeDataset`, but do not expand the dataset until the three-way split, certification sampler, audit evaluation, simulation suite, and three-arm pilot harness are working on the existing dataset.
 

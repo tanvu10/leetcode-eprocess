@@ -1,0 +1,22 @@
+{
+  "case_count": 109,
+  "cases_path": "cases/maximize-value-of-function-in-a-ball-passing-game.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().getMaxFunctionValue",
+  "estimated_date": "2023-08-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array receiver of length n and an integer k. n players are playing a ball-passing game.\nYou choose the starting player, i. The game proceeds as follows: player i passes the ball to player receiver[i], who then passes it to receiver[receiver[i]], and so on, for k passes in total. The game's score is the sum of the indices of the players who touched the ball, including repetitions, i.e. i + receiver[i] + receiver[receiver[i]] + ... + receiver(k)[i].\nReturn\u00a0the maximum\u00a0possible score.\nNotes:\n\nreceiver may contain duplicates.\nreceiver[i] may be equal to i.\n\n\u00a0\nExample 1:\n\nInput: receiver = [2,0,1], k = 4\nOutput: 6\nExplanation:\nStarting with player i = 2 the initial score is 2:\n\n\n\nPass\nSender Index\nReceiver Index\nScore\n\n\n1\n2\n1\n3\n\n\n2\n1\n0\n3\n\n\n3\n0\n2\n5\n\n\n4\n2\n1\n6\n\n\n\n\nExample 2:\n\nInput: receiver = [1,1,1,2,3], k = 3\nOutput: 10\nExplanation:\nStarting with player i = 4 the initial score is 4:\n\n\n\nPass\nSender Index\nReceiver Index\nScore\n\n\n1\n4\n3\n7\n\n\n2\n3\n2\n9\n\n\n3\n2\n1\n10\n\n\n\n\n\u00a0\nConstraints:\n\n1 <= receiver.length == n <= 105\n0 <= receiver[i] <= n - 1\n1 <= k <= 1010\n\n",
+  "question_id": 2836,
+  "reference_solution_path": "reference_solutions/maximize-value-of-function-in-a-ball-passing-game.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def getMaxFunctionValue(self, receiver: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Dynamic Programming"
+  ],
+  "task_id": "maximize-value-of-function-in-a-ball-passing-game"
+}

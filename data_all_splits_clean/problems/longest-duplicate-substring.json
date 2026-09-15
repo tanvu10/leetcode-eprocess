@@ -1,0 +1,25 @@
+{
+  "case_count": 117,
+  "cases_path": "cases/longest-duplicate-substring.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().longestDupSubstring",
+  "estimated_date": "2019-05-12 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, consider all duplicated substrings: (contiguous) substrings of s that occur 2 or more times.\u00a0The occurrences\u00a0may overlap.\nReturn any duplicated\u00a0substring that has the longest possible length.\u00a0If s does not have a duplicated substring, the answer is \"\".\n\u00a0\nExample 1:\nInput: s = \"banana\"\nOutput: \"ana\"\nExample 2:\nInput: s = \"abcd\"\nOutput: \"\"\n\n\u00a0\nConstraints:\n\n2 <= s.length <= 3 * 104\ns consists of lowercase English letters.\n\n",
+  "question_id": 1044,
+  "reference_solution_path": "reference_solutions/longest-duplicate-substring.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestDupSubstring(self, s: str) -> str:\n        ",
+  "tags": [
+    "String",
+    "Binary Search",
+    "Suffix Array",
+    "Sliding Window",
+    "Hash Function",
+    "Rolling Hash"
+  ],
+  "task_id": "longest-duplicate-substring"
+}

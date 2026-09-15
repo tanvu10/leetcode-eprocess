@@ -1,0 +1,21 @@
+{
+  "case_count": 123,
+  "cases_path": "cases/minimum-insertion-steps-to-make-a-string-palindrome.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().minInsertions",
+  "estimated_date": "2020-01-05 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s. In one step you can insert any character at any index of the string.\nReturn the minimum number of steps to make s\u00a0palindrome.\nA\u00a0Palindrome String\u00a0is one that reads the same backward as well as forward.\n\u00a0\nExample 1:\n\nInput: s = \"zzazz\"\nOutput: 0\nExplanation: The string \"zzazz\" is already palindrome we do not need any insertions.\n\nExample 2:\n\nInput: s = \"mbadm\"\nOutput: 2\nExplanation: String can be \"mbdadbm\" or \"mdbabdm\".\n\nExample 3:\n\nInput: s = \"leetcode\"\nOutput: 5\nExplanation: Inserting 5 characters the string becomes \"leetcodocteel\".\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 500\ns consists of lowercase English letters.\n\n",
+  "question_id": 1312,
+  "reference_solution_path": "reference_solutions/minimum-insertion-steps-to-make-a-string-palindrome.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minInsertions(self, s: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "minimum-insertion-steps-to-make-a-string-palindrome"
+}

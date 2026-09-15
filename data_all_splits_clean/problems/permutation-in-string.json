@@ -1,0 +1,23 @@
+{
+  "case_count": 95,
+  "cases_path": "cases/permutation-in-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().checkInclusion",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two strings s1 and s2, return true if s2 contains a permutation of s1, or false otherwise.\nIn other words, return true if one of s1's permutations is the substring of s2.\n\u00a0\nExample 1:\n\nInput: s1 = \"ab\", s2 = \"eidbaooo\"\nOutput: true\nExplanation: s2 contains one permutation of s1 (\"ba\").\n\nExample 2:\n\nInput: s1 = \"ab\", s2 = \"eidboaoo\"\nOutput: false\n\n\u00a0\nConstraints:\n\n1 <= s1.length, s2.length <= 104\ns1 and s2 consist of lowercase English letters.\n\n",
+  "question_id": 567,
+  "reference_solution_path": "reference_solutions/permutation-in-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        ",
+  "tags": [
+    "Hash Table",
+    "Two Pointers",
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "permutation-in-string"
+}

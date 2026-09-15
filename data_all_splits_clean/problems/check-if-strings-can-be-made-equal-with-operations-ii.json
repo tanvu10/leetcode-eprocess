@@ -1,0 +1,22 @@
+{
+  "case_count": 127,
+  "cases_path": "cases/check-if-strings-can-be-made-equal-with-operations-ii.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().checkStrings",
+  "estimated_date": "2023-08-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given two strings s1 and s2, both of length n, consisting of lowercase English letters.\nYou can apply the following operation on any of the two strings any number of times:\n\nChoose any two indices i and j such that i < j and the difference j - i is even, then swap the two characters at those indices in the string.\n\nReturn true if you can make the strings s1 and s2 equal, and\u00a0false otherwise.\n\u00a0\nExample 1:\n\nInput: s1 = \"abcdba\", s2 = \"cabdab\"\nOutput: true\nExplanation: We can apply the following operations on s1:\n- Choose the indices i = 0, j = 2. The resulting string is s1 = \"cbadba\".\n- Choose the indices i = 2, j = 4. The resulting string is s1 = \"cbbdaa\".\n- Choose the indices i = 1, j = 5. The resulting string is s1 = \"cabdab\" = s2.\n\nExample 2:\n\nInput: s1 = \"abe\", s2 = \"bea\"\nOutput: false\nExplanation: It is not possible to make the two strings equal.\n\n\u00a0\nConstraints:\n\nn == s1.length == s2.length\n1 <= n <= 105\ns1 and s2 consist only of lowercase English letters.\n\n",
+  "question_id": 2840,
+  "reference_solution_path": "reference_solutions/check-if-strings-can-be-made-equal-with-operations-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkStrings(self, s1: str, s2: str) -> bool:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "task_id": "check-if-strings-can-be-made-equal-with-operations-ii"
+}

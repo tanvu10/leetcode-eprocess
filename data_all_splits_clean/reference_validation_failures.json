@@ -1,0 +1,1063 @@
+[
+  {
+    "case_count": 104,
+    "difficulty": "Medium",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 6,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04357481002807617,
+      "failed_cases": 2,
+      "failure_examples": [
+        {
+          "case_id": "case_0026",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0028",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 104
+    },
+    "source_split": "train",
+    "tags": [
+      "String"
+    ],
+    "task_id": "zigzag-conversion"
+  },
+  {
+    "case_count": 137,
+    "difficulty": "Medium",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 294,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.013326168060303,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 137
+    },
+    "source_split": "train",
+    "tags": [
+      "Memoization",
+      "Math",
+      "Dynamic Programming",
+      "Backtracking",
+      "Game Theory"
+    ],
+    "task_id": "flip-game-ii"
+  },
+  {
+    "case_count": 102,
+    "difficulty": "Medium",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 722,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04731488227844238,
+      "failed_cases": 5,
+      "failure_examples": [
+        {
+          "case_id": "case_0040",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0063",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0075",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0081",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0093",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 102
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "String"
+    ],
+    "task_id": "remove-comments"
+  },
+  {
+    "case_count": 91,
+    "difficulty": "Medium",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 794,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04179978370666504,
+      "failed_cases": 47,
+      "failure_examples": [
+        {
+          "case_id": "case_0002",
+          "error": "IndexError('string index out of range')",
+          "error_type": "IndexError"
+        },
+        {
+          "case_id": "case_0004",
+          "error": "IndexError('string index out of range')",
+          "error_type": "IndexError"
+        },
+        {
+          "case_id": "case_0005",
+          "error": "IndexError('string index out of range')",
+          "error_type": "IndexError"
+        },
+        {
+          "case_id": "case_0008",
+          "error": "IndexError('string index out of range')",
+          "error_type": "IndexError"
+        },
+        {
+          "case_id": "case_0009",
+          "error": "IndexError('string index out of range')",
+          "error_type": "IndexError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 91
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "Matrix"
+    ],
+    "task_id": "valid-tic-tac-toe-state"
+  },
+  {
+    "case_count": 89,
+    "difficulty": "Medium",
+    "estimated_date": "2018-12-16 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 959,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04280495643615723,
+      "failed_cases": 14,
+      "failure_examples": [
+        {
+          "case_id": "case_0010",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0011",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0014",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0031",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0032",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 89
+    },
+    "source_split": "train",
+    "tags": [
+      "Depth-First Search",
+      "Breadth-First Search",
+      "Union Find",
+      "Array",
+      "Hash Table",
+      "Matrix"
+    ],
+    "task_id": "regions-cut-by-slashes"
+  },
+  {
+    "case_count": 74,
+    "difficulty": "Medium",
+    "estimated_date": "2019-06-09 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1079,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00297784805298,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 74
+    },
+    "source_split": "train",
+    "tags": [
+      "Hash Table",
+      "String",
+      "Backtracking",
+      "Counting"
+    ],
+    "task_id": "letter-tile-possibilities"
+  },
+  {
+    "case_count": 121,
+    "difficulty": "Medium",
+    "estimated_date": "2019-09-15 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1197,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.007025957107544,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 121
+    },
+    "source_split": "train",
+    "tags": [
+      "Breadth-First Search"
+    ],
+    "task_id": "minimum-knight-moves"
+  },
+  {
+    "case_count": 99,
+    "difficulty": "Medium",
+    "estimated_date": "2019-10-06 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1219,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.002840042114258,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 99
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "Backtracking",
+      "Matrix"
+    ],
+    "task_id": "path-with-maximum-gold"
+  },
+  {
+    "case_count": 87,
+    "difficulty": "Medium",
+    "estimated_date": "2019-10-27 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1239,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.02489423751831,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 87
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "String",
+      "Backtracking"
+    ],
+    "task_id": "maximum-length-of-a-concatenated-string-with-unique-characters"
+  },
+  {
+    "case_count": 140,
+    "difficulty": "Medium",
+    "estimated_date": "2020-01-19 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1324,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04462409019470215,
+      "failed_cases": 53,
+      "failure_examples": [
+        {
+          "case_id": "case_0008",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0014",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0017",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0018",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0020",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 140
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "task_id": "print-words-vertically"
+  },
+  {
+    "case_count": 102,
+    "difficulty": "Medium",
+    "estimated_date": "2020-09-20 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1593,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.005449056625366,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 102
+    },
+    "source_split": "train",
+    "tags": [
+      "Hash Table",
+      "String",
+      "Backtracking"
+    ],
+    "task_id": "split-a-string-into-the-max-number-of-unique-substrings"
+  },
+  {
+    "case_count": 101,
+    "difficulty": "Medium",
+    "estimated_date": "2021-03-14 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1792,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.8018879890441895,
+      "failed_cases": 20,
+      "failure_examples": [
+        {
+          "case_id": "case_0002",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0010",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0011",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0012",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0023",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 101
+    },
+    "source_split": "train",
+    "tags": [
+      "Greedy",
+      "Array",
+      "Heap (Priority Queue)"
+    ],
+    "task_id": "maximum-average-pass-ratio"
+  },
+  {
+    "case_count": 123,
+    "difficulty": "Medium",
+    "estimated_date": "2021-08-29 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1986,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.009536027908325,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 123
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bitmask"
+    ],
+    "task_id": "minimum-number-of-work-sessions-to-finish-the-tasks"
+  },
+  {
+    "case_count": 112,
+    "difficulty": "Medium",
+    "estimated_date": "2021-11-14 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2075,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.1080329418182373,
+      "failed_cases": 67,
+      "failure_examples": [
+        {
+          "case_id": "case_0003",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0006",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0007",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0008",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0011",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 112
+    },
+    "source_split": "train",
+    "tags": [
+      "String",
+      "Simulation"
+    ],
+    "task_id": "decode-the-slanted-ciphertext"
+  },
+  {
+    "case_count": 127,
+    "difficulty": "Medium",
+    "estimated_date": "2021-12-19 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2109,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.18991518020629883,
+      "failed_cases": 1,
+      "failure_examples": [
+        {
+          "case_id": "case_0027",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 127
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "Two Pointers",
+      "String",
+      "Simulation"
+    ],
+    "task_id": "adding-spaces-to-a-string"
+  },
+  {
+    "case_count": 99,
+    "difficulty": "Medium",
+    "estimated_date": "2023-06-18 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2741,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.014081954956055,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 99
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "special-permutations"
+  },
+  {
+    "case_count": 91,
+    "difficulty": "Medium",
+    "estimated_date": "2023-09-10 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2857,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.008769035339355,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 91
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Hash Table"
+    ],
+    "task_id": "count-pairs-of-points-with-distance-k"
+  },
+  {
+    "case_count": 108,
+    "difficulty": "Hard",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 68,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.1083989143371582,
+      "failed_cases": 98,
+      "failure_examples": [
+        {
+          "case_id": "case_0001",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0002",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0003",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0004",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0005",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 108
+    },
+    "source_split": "train",
+    "tags": [
+      "Array",
+      "String",
+      "Simulation"
+    ],
+    "task_id": "text-justification"
+  },
+  {
+    "case_count": 231,
+    "difficulty": "Hard",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 591,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.134490966796875,
+      "failed_cases": 1,
+      "failure_examples": [
+        {
+          "case_id": "case_0018",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 231
+    },
+    "source_split": "train",
+    "tags": [
+      "Stack",
+      "String"
+    ],
+    "task_id": "tag-validator"
+  },
+  {
+    "case_count": 146,
+    "difficulty": "Hard",
+    "estimated_date": "2015-08-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 691,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.324475049972534,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 146
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Memoization",
+      "Array",
+      "Hash Table",
+      "String",
+      "Dynamic Programming",
+      "Backtracking",
+      "Bitmask"
+    ],
+    "task_id": "stickers-to-spell-word"
+  },
+  {
+    "case_count": 85,
+    "difficulty": "Hard",
+    "estimated_date": "2019-01-20 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 980,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.004748821258545,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 85
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Backtracking",
+      "Matrix"
+    ],
+    "task_id": "unique-paths-iii"
+  },
+  {
+    "case_count": 60,
+    "difficulty": "Hard",
+    "estimated_date": "2019-06-09 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1088,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.004194736480713,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 60
+    },
+    "source_split": "train",
+    "tags": [
+      "Math",
+      "Backtracking"
+    ],
+    "task_id": "confusing-number-ii"
+  },
+  {
+    "case_count": 68,
+    "difficulty": "Hard",
+    "estimated_date": "2019-09-01 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1178,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.004768133163452,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 68
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Trie",
+      "Array",
+      "Hash Table",
+      "String"
+    ],
+    "task_id": "number-of-valid-words-for-each-puzzle"
+  },
+  {
+    "case_count": 66,
+    "difficulty": "Hard",
+    "estimated_date": "2019-10-27 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1240,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.010627031326294,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 66
+    },
+    "source_split": "train",
+    "tags": [
+      "Backtracking"
+    ],
+    "task_id": "tiling-a-rectangle-with-the-fewest-squares"
+  },
+  {
+    "case_count": 83,
+    "difficulty": "Hard",
+    "estimated_date": "2020-04-26 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1434,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.018851041793823,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 83
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "number-of-ways-to-wear-different-hats-to-each-other"
+  },
+  {
+    "case_count": 91,
+    "difficulty": "Hard",
+    "estimated_date": "2020-12-06 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1681,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.004912853240967,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 91
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "minimum-incompatibility"
+  },
+  {
+    "case_count": 98,
+    "difficulty": "Hard",
+    "estimated_date": "2021-02-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1755,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00443696975708,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 98
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Two Pointers",
+      "Dynamic Programming",
+      "Bitmask",
+      "Sorting"
+    ],
+    "task_id": "closest-subsequence-sum"
+  },
+  {
+    "case_count": 93,
+    "difficulty": "Hard",
+    "estimated_date": "2021-05-23 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 1879,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00580883026123,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 93
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "minimum-xor-sum-of-two-arrays"
+  },
+  {
+    "case_count": 195,
+    "difficulty": "Hard",
+    "estimated_date": "2021-10-31 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2060,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00382375717163,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 195
+    },
+    "source_split": "train",
+    "tags": [
+      "String",
+      "Dynamic Programming"
+    ],
+    "task_id": "check-if-an-original-string-exists-given-two-encoded-strings"
+  },
+  {
+    "case_count": 89,
+    "difficulty": "Hard",
+    "estimated_date": "2021-11-07 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2065,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.002692937850952,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 89
+    },
+    "source_split": "train",
+    "tags": [
+      "Graph",
+      "Array",
+      "Backtracking"
+    ],
+    "task_id": "maximum-path-quality-of-a-graph"
+  },
+  {
+    "case_count": 89,
+    "difficulty": "Hard",
+    "estimated_date": "2022-02-13 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2172,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.003545999526978,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 89
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "maximum-and-sum-of-array"
+  },
+  {
+    "case_count": 88,
+    "difficulty": "Hard",
+    "estimated_date": "2022-06-19 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2312,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00600290298462,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 88
+    },
+    "source_split": "train",
+    "tags": [
+      "Memoization",
+      "Array",
+      "Dynamic Programming"
+    ],
+    "task_id": "selling-pieces-of-wood"
+  },
+  {
+    "case_count": 92,
+    "difficulty": "Hard",
+    "estimated_date": "2022-09-04 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2403,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.00913691520691,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 92
+    },
+    "source_split": "train",
+    "tags": [
+      "Bit Manipulation",
+      "Array",
+      "Dynamic Programming",
+      "Bitmask"
+    ],
+    "task_id": "minimum-time-to-kill-all-monsters"
+  },
+  {
+    "case_count": 81,
+    "difficulty": "Hard",
+    "estimated_date": "2022-11-06 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 2468,
+    "reason": "reference_validation_failed",
+    "reference_validation": {
+      "duration_sec": 0.04114723205566406,
+      "failed_cases": 2,
+      "failure_examples": [
+        {
+          "case_id": "case_0031",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        },
+        {
+          "case_id": "case_0070",
+          "error": "AssertionError()",
+          "error_type": "AssertionError"
+        }
+      ],
+      "passed": false,
+      "reason": "reference_validation_failed",
+      "total_cases": 81
+    },
+    "source_split": "train",
+    "tags": [
+      "String",
+      "Binary Search",
+      "Enumeration"
+    ],
+    "task_id": "split-message-based-on-limit"
+  },
+  {
+    "case_count": 106,
+    "difficulty": "Hard",
+    "estimated_date": "2024-10-27 00:00:00",
+    "inclusion_reason": "eligible",
+    "question_id": 3336,
+    "reason": "reference_timeout",
+    "reference_validation": {
+      "duration_sec": 20.005592107772827,
+      "failed_cases": null,
+      "passed": false,
+      "reason": "reference_timeout",
+      "stderr": "",
+      "stdout": "",
+      "total_cases": 106
+    },
+    "source_split": "test",
+    "tags": [
+      "Array",
+      "Math",
+      "Dynamic Programming",
+      "Number Theory"
+    ],
+    "task_id": "find-the-number-of-subsequences-with-equal-gcd"
+  }
+]

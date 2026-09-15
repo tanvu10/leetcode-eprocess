@@ -1,0 +1,24 @@
+{
+  "case_count": 83,
+  "cases_path": "cases/split-array-largest-sum.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().splitArray",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums and an integer k, split nums into k non-empty subarrays such that the largest sum of any subarray is minimized.\nReturn the minimized largest sum of the split.\nA subarray is a contiguous part of the array.\n\u00a0\nExample 1:\n\nInput: nums = [7,2,5,10,8], k = 2\nOutput: 18\nExplanation: There are four ways to split nums into two subarrays.\nThe best way is to split it into [7,2,5] and [10,8], where the largest sum among the two subarrays is only 18.\n\nExample 2:\n\nInput: nums = [1,2,3,4,5], k = 2\nOutput: 9\nExplanation: There are four ways to split nums into two subarrays.\nThe best way is to split it into [1,2,3] and [4,5], where the largest sum among the two subarrays is only 9.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 1000\n0 <= nums[i] <= 106\n1 <= k <= min(50, nums.length)\n\n",
+  "question_id": 410,
+  "reference_solution_path": "reference_solutions/split-array-largest-sum.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def splitArray(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Binary Search",
+    "Dynamic Programming",
+    "Prefix Sum"
+  ],
+  "task_id": "split-array-largest-sum"
+}

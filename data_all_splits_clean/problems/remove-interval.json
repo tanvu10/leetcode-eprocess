@@ -1,0 +1,20 @@
+{
+  "case_count": 138,
+  "cases_path": "cases/remove-interval.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().removeInterval",
+  "estimated_date": "2019-11-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A set of real numbers can be represented as the union of several disjoint intervals, where each interval is in the form [a, b). A real number x is in the set if one of its intervals [a, b) contains x (i.e. a <= x < b).\nYou are given a sorted list of disjoint intervals intervals representing a set of real numbers as described above, where intervals[i] = [ai, bi] represents the interval [ai, bi). You are also given another interval toBeRemoved.\nReturn the set of real numbers with the interval toBeRemoved removed from intervals. In other words, return the set of real numbers such that every x in the set is in intervals but not in toBeRemoved. Your answer should be a sorted list of disjoint intervals as described above.\n\u00a0\nExample 1:\n\n\nInput: intervals = [[0,2],[3,4],[5,7]], toBeRemoved = [1,6]\nOutput: [[0,1],[6,7]]\n\nExample 2:\n\n\nInput: intervals = [[0,5]], toBeRemoved = [2,3]\nOutput: [[0,2],[3,5]]\n\nExample 3:\n\nInput: intervals = [[-5,-4],[-3,-2],[1,2],[3,5],[8,9]], toBeRemoved = [-1,4]\nOutput: [[-5,-4],[-3,-2],[4,5],[8,9]]\n\n\u00a0\nConstraints:\n\n1 <= intervals.length <= 104\n-109 <= ai < bi <= 109\n\n",
+  "question_id": 1272,
+  "reference_solution_path": "reference_solutions/remove-interval.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def removeInterval(self, intervals: List[List[int]], toBeRemoved: List[int]) -> List[List[int]]:\n        ",
+  "tags": [
+    "Array"
+  ],
+  "task_id": "remove-interval"
+}

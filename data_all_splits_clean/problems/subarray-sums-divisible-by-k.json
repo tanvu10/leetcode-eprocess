@@ -1,0 +1,22 @@
+{
+  "case_count": 108,
+  "cases_path": "cases/subarray-sums-divisible-by-k.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().subarraysDivByK",
+  "estimated_date": "2019-01-13 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums and an integer k, return the number of non-empty subarrays that have a sum divisible by k.\nA subarray is a contiguous part of an array.\n\u00a0\nExample 1:\n\nInput: nums = [4,5,0,-2,-3,1], k = 5\nOutput: 7\nExplanation: There are 7 subarrays with a sum divisible by k = 5:\n[4, 5, 0, -2, -3, 1], [5], [5, 0], [5, 0, -2, -3], [0], [0, -2, -3], [-2, -3]\n\nExample 2:\n\nInput: nums = [5], k = 9\nOutput: 0\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 3 * 104\n-104 <= nums[i] <= 104\n2 <= k <= 104\n\n",
+  "question_id": 974,
+  "reference_solution_path": "reference_solutions/subarray-sums-divisible-by-k.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def subarraysDivByK(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Prefix Sum"
+  ],
+  "task_id": "subarray-sums-divisible-by-k"
+}

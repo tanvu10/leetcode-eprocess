@@ -1,0 +1,22 @@
+{
+  "case_count": 67,
+  "cases_path": "cases/expression-add-operators.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().addOperators",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string num that contains only digits and an integer target, return all possibilities to insert the binary operators '+', '-', and/or '*' between the digits of num so that the resultant expression evaluates to the target value.\nNote that operands in the returned expressions should not contain leading zeros.\n\u00a0\nExample 1:\n\nInput: num = \"123\", target = 6\nOutput: [\"1*2*3\",\"1+2+3\"]\nExplanation: Both \"1*2*3\" and \"1+2+3\" evaluate to 6.\n\nExample 2:\n\nInput: num = \"232\", target = 8\nOutput: [\"2*3+2\",\"2+3*2\"]\nExplanation: Both \"2*3+2\" and \"2+3*2\" evaluate to 8.\n\nExample 3:\n\nInput: num = \"3456237490\", target = 9191\nOutput: []\nExplanation: There are no expressions that can be created from \"3456237490\" to evaluate to 9191.\n\n\u00a0\nConstraints:\n\n1 <= num.length <= 10\nnum consists of only digits.\n-231 <= target <= 231 - 1\n\n",
+  "question_id": 282,
+  "reference_solution_path": "reference_solutions/expression-add-operators.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def addOperators(self, num: str, target: int) -> List[str]:\n        ",
+  "tags": [
+    "Math",
+    "String",
+    "Backtracking"
+  ],
+  "task_id": "expression-add-operators"
+}

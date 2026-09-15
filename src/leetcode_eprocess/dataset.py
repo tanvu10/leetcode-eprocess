@@ -15,9 +15,7 @@ def extract_assertions(test_source: str) -> list[str]:
     assertions = []
     for stmt in funcs[0].body:
         if isinstance(stmt, ast.Assert):
-            segment = ast.get_source_segment(test_source, stmt)
-            if segment:
-                assertions.append(" ".join(segment.strip().split()))
+            assertions.append(" ".join(ast.unparse(stmt).strip().split()))
     if not assertions:
         raise ValueError("test source did not contain top-level assert statements")
     return assertions
@@ -84,23 +82,106 @@ def list_task_ids(data_root: str | Path, *, difficulty: str | None = None) -> li
         tasks = [t for t in tasks if t["difficulty"].lower() == difficulty.lower()]
     return [t["task_id"] for t in tasks]
 
-def ensure_case_split(data_root: str | Path, task_id: str, *, seed: int, search_fraction: float, overwrite: bool = False) -> Path:
+def ensure_case_split(
+    data_root: str | Path,
+    task_id: str,
+    *,
+    seed: int,
+    search_fraction: float,
+    certification_fraction: float,
+    overwrite: bool = False,
+) -> Path:
     data_root = Path(data_root)
     split_path = data_root / "case_splits" / f"{task_id}.json"
     if split_path.exists() and not overwrite:
-        return split_path
+        existing = read_json(split_path)
+        if _case_split_matches(existing, seed=seed, search_fraction=search_fraction, certification_fraction=certification_fraction):
+            return split_path
     cases = load_cases(data_root, task_id)
     indices = list(range(len(cases)))
     rng = random.Random(f"{seed}:{task_id}")
     rng.shuffle(indices)
-    n_search = max(1, min(len(cases) - 1, round(len(cases) * search_fraction)))
-    payload = {"task_id": task_id, "seed": seed, "search_fraction": search_fraction, "total_cases": len(cases), "search_indices": sorted(indices[:n_search]), "certification_indices": sorted(indices[n_search:])}
+    n_search, n_certification, n_audit = _split_counts(len(cases), search_fraction, certification_fraction)
+    search_end = n_search
+    certification_end = n_search + n_certification
+    payload = {
+        "task_id": task_id,
+        "split_version": 2,
+        "seed": seed,
+        "search_fraction": search_fraction,
+        "certification_fraction": certification_fraction,
+        "audit_fraction": 1.0 - search_fraction - certification_fraction,
+        "total_cases": len(cases),
+        "search_indices": sorted(indices[:search_end]),
+        "certification_indices": sorted(indices[search_end:certification_end]),
+        "audit_indices": sorted(indices[certification_end:certification_end + n_audit]),
+    }
     write_json(split_path, payload)
     return split_path
 
 def load_case_split(data_root: str | Path, task_id: str) -> dict[str, Any]:
-    return read_json(Path(data_root) / "case_splits" / f"{task_id}.json")
+    split = read_json(Path(data_root) / "case_splits" / f"{task_id}.json")
+    validate_case_split(split)
+    return split
+
+def validate_case_split(split: dict[str, Any]) -> None:
+    required = ["search_indices", "certification_indices", "audit_indices"]
+    missing = [key for key in required if key not in split]
+    if missing:
+        raise ValueError(f"case split missing required fields: {', '.join(missing)}")
+    pools = {key: list(split[key]) for key in required}
+    all_indices = [index for values in pools.values() for index in values]
+    if len(all_indices) != len(set(all_indices)):
+        raise ValueError("case split pools overlap")
+    total_cases = int(split["total_cases"])
+    expected = set(range(total_cases))
+    if set(all_indices) != expected:
+        raise ValueError("case split pools must cover every case exactly once")
+    if any(not values for values in pools.values()):
+        raise ValueError("case split pools must all be non-empty")
 
 def subset_cases(cases: list[TestCase], indices: Iterable[int]) -> list[TestCase]:
     return [cases[i] for i in indices]
 
+def _case_split_matches(
+    split: dict[str, Any],
+    *,
+    seed: int,
+    search_fraction: float,
+    certification_fraction: float,
+) -> bool:
+    try:
+        validate_case_split(split)
+        split_seed = int(split.get("seed"))
+        split_search_fraction = float(split.get("search_fraction"))
+        split_certification_fraction = float(split.get("certification_fraction"))
+    except Exception:
+        return False
+    return (
+        split_seed == seed
+        and split_search_fraction == float(search_fraction)
+        and split_certification_fraction == float(certification_fraction)
+    )
+
+def _split_counts(total_cases: int, search_fraction: float, certification_fraction: float) -> tuple[int, int, int]:
+    if total_cases < 3:
+        raise ValueError("Need at least 3 cases for search/certification/audit split")
+    if not 0 < search_fraction < 1:
+        raise ValueError("search_fraction must be in (0, 1)")
+    if not 0 < certification_fraction < 1:
+        raise ValueError("certification_fraction must be in (0, 1)")
+    if search_fraction + certification_fraction >= 1:
+        raise ValueError("search_fraction + certification_fraction must be less than 1")
+    n_search = max(1, round(total_cases * search_fraction))
+    n_certification = max(1, round(total_cases * certification_fraction))
+    while n_search + n_certification > total_cases - 1:
+        if n_search >= n_certification and n_search > 1:
+            n_search -= 1
+        elif n_certification > 1:
+            n_certification -= 1
+        else:
+            break
+    n_audit = total_cases - n_search - n_certification
+    if n_audit < 1:
+        raise ValueError("split fractions did not leave any audit cases")
+    return n_search, n_certification, n_audit

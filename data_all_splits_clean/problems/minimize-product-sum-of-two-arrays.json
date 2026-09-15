@@ -1,0 +1,22 @@
+{
+  "case_count": 98,
+  "cases_path": "cases/minimize-product-sum-of-two-arrays.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minProductSum",
+  "estimated_date": "2021-05-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "The product sum of two equal-length arrays a and b is equal to the sum of a[i] * b[i] for all 0 <= i < a.length (0-indexed).\\r\n\\r\n\\r\n\tFor example, if a = [1,2,3,4] and b = [5,2,3,1], the product sum would be 1*5 + 2*2 + 3*3 + 4*1 = 22.\\r\n\\r\n\\r\nGiven two arrays nums1 and nums2 of length n, return the minimum product sum if you are allowed to rearrange the order of the elements in nums1.\u00a0\\r\n\\r\n\u00a0\\r\nExample 1:\\r\n\\r\n\\r\nInput: nums1 = [5,3,4,2], nums2 = [4,2,2,5]\\r\nOutput: 40\\r\nExplanation:\u00a0We can rearrange nums1 to become [3,5,4,2]. The product sum of [3,5,4,2] and [4,2,2,5] is 3*4 + 5*2 + 4*2 + 2*5 = 40.\\r\n\\r\n\\r\nExample 2:\\r\n\\r\n\\r\nInput: nums1 = [2,1,4,5,7], nums2 = [3,2,4,8,6]\\r\nOutput: 65\\r\nExplanation: We can rearrange nums1 to become [5,7,4,1,2]. The product sum of [5,7,4,1,2] and [3,2,4,8,6] is 5*3 + 7*2 + 4*4 + 1*8 + 2*6 = 65.\\r\n\\r\n\\r\n\u00a0\\r\nConstraints:\\r\n\\r\n\\r\n\tn == nums1.length == nums2.length\\r\n\t1 <= n <= 105\\r\n\t1 <= nums1[i], nums2[i] <= 100\\r\n",
+  "question_id": 1874,
+  "reference_solution_path": "reference_solutions/minimize-product-sum-of-two-arrays.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minProductSum(self, nums1: List[int], nums2: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "minimize-product-sum-of-two-arrays"
+}

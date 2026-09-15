@@ -1,0 +1,23 @@
+{
+  "case_count": 160,
+  "cases_path": "cases/longest-mountain-in-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestMountain",
+  "estimated_date": "2018-06-03 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You may recall that an array arr is a mountain array if and only if:\n\narr.length >= 3\nThere exists some index i (0-indexed) with 0 < i < arr.length - 1 such that:\n\t\narr[0] < arr[1] < ... < arr[i - 1] < arr[i]\narr[i] > arr[i + 1] > ... > arr[arr.length - 1]\n\n\n\nGiven an integer array arr, return the length of the longest subarray, which is a mountain. Return 0 if there is no mountain subarray.\n\u00a0\nExample 1:\n\nInput: arr = [2,1,4,7,3,2,5]\nOutput: 5\nExplanation: The largest mountain is [1,4,7,3,2] which has length 5.\n\nExample 2:\n\nInput: arr = [2,2,2]\nOutput: 0\nExplanation: There is no mountain.\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 104\n0 <= arr[i] <= 104\n\n\u00a0\nFollow up:\n\nCan you solve it using only one pass?\nCan you solve it in O(1) space?\n\n",
+  "question_id": 845,
+  "reference_solution_path": "reference_solutions/longest-mountain-in-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestMountain(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Two Pointers",
+    "Dynamic Programming",
+    "Enumeration"
+  ],
+  "task_id": "longest-mountain-in-array"
+}

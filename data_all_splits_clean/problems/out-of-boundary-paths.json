@@ -1,0 +1,20 @@
+{
+  "case_count": 117,
+  "cases_path": "cases/out-of-boundary-paths.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findPaths",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is an m x n grid with a ball. The ball is initially at the position [startRow, startColumn]. You are allowed to move the ball to one of the four adjacent cells in the grid (possibly out of the grid crossing the grid boundary). You can apply at most maxMove moves to the ball.\nGiven the five integers m, n, maxMove, startRow, startColumn, return the number of paths to move the ball out of the grid boundary. Since the answer can be very large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\n\nInput: m = 2, n = 2, maxMove = 2, startRow = 0, startColumn = 0\nOutput: 6\n\nExample 2:\n\n\nInput: m = 1, n = 3, maxMove = 3, startRow = 0, startColumn = 1\nOutput: 12\n\n\u00a0\nConstraints:\n\n1 <= m, n <= 50\n0 <= maxMove <= 50\n0 <= startRow < m\n0 <= startColumn < n\n\n",
+  "question_id": 576,
+  "reference_solution_path": "reference_solutions/out-of-boundary-paths.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findPaths(self, m: int, n: int, maxMove: int, startRow: int, startColumn: int) -> int:\n        ",
+  "tags": [
+    "Dynamic Programming"
+  ],
+  "task_id": "out-of-boundary-paths"
+}

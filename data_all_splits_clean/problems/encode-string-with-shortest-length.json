@@ -1,0 +1,21 @@
+{
+  "case_count": 90,
+  "cases_path": "cases/encode-string-with-shortest-length.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().encode",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, encode the string such that its encoded length is the shortest.\nThe encoding rule is: k[encoded_string], where the encoded_string inside the square brackets is being repeated exactly k times. k should be a positive integer.\nIf an encoding process does not make the string shorter, then do not encode it. If there are several solutions, return any of them.\n\u00a0\nExample 1:\n\nInput: s = \"aaa\"\nOutput: \"aaa\"\nExplanation: There is no way to encode it such that it is shorter than the input string, so we do not encode it.\n\nExample 2:\n\nInput: s = \"aaaaa\"\nOutput: \"5[a]\"\nExplanation: \"5[a]\" is shorter than \"aaaaa\" by 1 character.\n\nExample 3:\n\nInput: s = \"aaaaaaaaaa\"\nOutput: \"10[a]\"\nExplanation: \"a9[a]\" or \"9[a]a\" are also valid solutions, both of them have the same length = 5, which is the same as \"10[a]\".\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 150\ns consists of only lowercase English letters.\n\n",
+  "question_id": 471,
+  "reference_solution_path": "reference_solutions/encode-string-with-shortest-length.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def encode(self, s: str) -> str:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "encode-string-with-shortest-length"
+}

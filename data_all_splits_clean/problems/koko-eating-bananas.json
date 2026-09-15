@@ -1,0 +1,21 @@
+{
+  "case_count": 124,
+  "cases_path": "cases/koko-eating-bananas.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minEatingSpeed",
+  "estimated_date": "2018-07-22 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.\nKoko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.\nKoko likes to eat slowly but still wants to finish eating all the bananas before the guards return.\nReturn the minimum integer k such that she can eat all the bananas within h hours.\n\u00a0\nExample 1:\n\nInput: piles = [3,6,7,11], h = 8\nOutput: 4\n\nExample 2:\n\nInput: piles = [30,11,23,4,20], h = 5\nOutput: 30\n\nExample 3:\n\nInput: piles = [30,11,23,4,20], h = 6\nOutput: 23\n\n\u00a0\nConstraints:\n\n1 <= piles.length <= 104\npiles.length <= h <= 109\n1 <= piles[i] <= 109\n\n",
+  "question_id": 875,
+  "reference_solution_path": "reference_solutions/koko-eating-bananas.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search"
+  ],
+  "task_id": "koko-eating-bananas"
+}

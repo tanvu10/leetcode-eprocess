@@ -1,0 +1,21 @@
+{
+  "case_count": 91,
+  "cases_path": "cases/sum-of-matrix-after-queries.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().matrixSumQueries",
+  "estimated_date": "2023-06-04 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer n and a 0-indexed\u00a02D array queries where queries[i] = [typei, indexi, vali].\nInitially, there is a 0-indexed n x n matrix filled with 0's. For each query, you must apply one of the following changes:\n\nif typei == 0, set the values in the row with indexi to vali, overwriting any previous values.\nif typei == 1, set the values in the column with indexi to vali, overwriting any previous values.\n\nReturn the sum of integers in the matrix after all queries are applied.\n\u00a0\nExample 1:\n\n\nInput: n = 3, queries = [[0,0,1],[1,2,2],[0,2,3],[1,0,4]]\nOutput: 23\nExplanation: The image above describes the matrix after each query. The sum of the matrix after all queries are applied is 23. \n\nExample 2:\n\n\nInput: n = 3, queries = [[0,0,4],[0,1,2],[1,0,1],[0,2,3],[1,2,1]]\nOutput: 17\nExplanation: The image above describes the matrix after each query. The sum of the matrix after all queries are applied is 17.\n\n\u00a0\nConstraints:\n\n1 <= n <= 104\n1 <= queries.length <= 5 * 104\nqueries[i].length == 3\n0 <= typei <= 1\n0 <= indexi\u00a0< n\n0 <= vali <= 105\n\n",
+  "question_id": 2718,
+  "reference_solution_path": "reference_solutions/sum-of-matrix-after-queries.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def matrixSumQueries(self, n: int, queries: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table"
+  ],
+  "task_id": "sum-of-matrix-after-queries"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 185,
+  "cases_path": "cases/reconstruct-original-digits-from-english.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().originalDigits",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s containing an out-of-order English representation of digits 0-9, return the digits in ascending order.\n\u00a0\nExample 1:\nInput: s = \"owoztneoer\"\nOutput: \"012\"\nExample 2:\nInput: s = \"fviefuro\"\nOutput: \"45\"\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 105\ns[i] is one of the characters [\"e\",\"g\",\"f\",\"i\",\"h\",\"o\",\"n\",\"s\",\"r\",\"u\",\"t\",\"w\",\"v\",\"x\",\"z\"].\ns is guaranteed to be valid.\n\n",
+  "question_id": 423,
+  "reference_solution_path": "reference_solutions/reconstruct-original-digits-from-english.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def originalDigits(self, s: str) -> str:\n        ",
+  "tags": [
+    "Hash Table",
+    "Math",
+    "String"
+  ],
+  "task_id": "reconstruct-original-digits-from-english"
+}

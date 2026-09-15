@@ -1,0 +1,21 @@
+{
+  "case_count": 143,
+  "cases_path": "cases/restore-ip-addresses.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().restoreIpAddresses",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A valid IP address consists of exactly four integers separated by single dots. Each integer is between 0 and 255 (inclusive) and cannot have leading zeros.\n\nFor example, \"0.1.2.201\" and \"192.168.1.1\" are valid IP addresses, but \"0.011.255.245\", \"192.168.1.312\" and \"192.168@1.1\" are invalid IP addresses.\n\nGiven a string s containing only digits, return all possible valid IP addresses that can be formed by inserting dots into s. You are not allowed to reorder or remove any digits in s. You may return the valid IP addresses in any order.\n\u00a0\nExample 1:\n\nInput: s = \"25525511135\"\nOutput: [\"255.255.11.135\",\"255.255.111.35\"]\n\nExample 2:\n\nInput: s = \"0000\"\nOutput: [\"0.0.0.0\"]\n\nExample 3:\n\nInput: s = \"101023\"\nOutput: [\"1.0.10.23\",\"1.0.102.3\",\"10.1.0.23\",\"10.10.2.3\",\"101.0.2.3\"]\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 20\ns consists of digits only.\n\n",
+  "question_id": 93,
+  "reference_solution_path": "reference_solutions/restore-ip-addresses.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def restoreIpAddresses(self, s: str) -> List[str]:\n        ",
+  "tags": [
+    "String",
+    "Backtracking"
+  ],
+  "task_id": "restore-ip-addresses"
+}

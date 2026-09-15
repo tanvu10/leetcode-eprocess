@@ -1,0 +1,24 @@
+{
+  "case_count": 93,
+  "cases_path": "cases/count-triplets-that-can-form-two-arrays-of-equal-xor.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countTriplets",
+  "estimated_date": "2020-05-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of integers arr.\nWe want to select three indices i, j and k where (0 <= i < j <= k < arr.length).\nLet's define a and b as follows:\n\na = arr[i] ^ arr[i + 1] ^ ... ^ arr[j - 1]\nb = arr[j] ^ arr[j + 1] ^ ... ^ arr[k]\n\nNote that ^ denotes the bitwise-xor operation.\nReturn the number of triplets (i, j and k) Where a == b.\n\u00a0\nExample 1:\n\nInput: arr = [2,3,1,6,7]\nOutput: 4\nExplanation: The triplets are (0,1,2), (0,2,2), (2,3,4) and (2,4,4)\n\nExample 2:\n\nInput: arr = [1,1,1,1,1]\nOutput: 10\n\n\u00a0\nConstraints:\n\n1 <= arr.length <= 300\n1 <= arr[i] <= 108\n\n",
+  "question_id": 1442,
+  "reference_solution_path": "reference_solutions/count-triplets-that-can-form-two-arrays-of-equal-xor.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countTriplets(self, arr: List[int]) -> int:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array",
+    "Hash Table",
+    "Math",
+    "Prefix Sum"
+  ],
+  "task_id": "count-triplets-that-can-form-two-arrays-of-equal-xor"
+}

@@ -1,0 +1,25 @@
+{
+  "case_count": 121,
+  "cases_path": "cases/minimum-array-length-after-pair-removals.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minLengthAfterRemovals",
+  "estimated_date": "2023-09-10 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array num sorted in non-decreasing order.\nYou can perform the following operation any number of times:\n\nChoose two indices, i and j, where nums[i] < nums[j].\nThen, remove the elements at indices i and j from nums. The remaining elements retain their original order, and the array is re-indexed.\n\nReturn the minimum length of nums after applying the operation zero or more times.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,3,4]\nOutput: 0\nExplanation:\n\n\nExample 2:\n\nInput: nums = [1,1,2,2,3,3]\nOutput: 0\nExplanation:\n\n\nExample 3:\n\nInput: nums = [1000000000,1000000000]\nOutput: 2\nExplanation:\nSince both numbers are equal, they cannot be removed.\n\nExample 4:\n\nInput: nums = [2,3,4,4,4]\nOutput: 1\nExplanation:\n\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 105\n1 <= nums[i] <= 109\nnums is sorted in non-decreasing order.\n\n",
+  "question_id": 2856,
+  "reference_solution_path": "reference_solutions/minimum-array-length-after-pair-removals.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minLengthAfterRemovals(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Hash Table",
+    "Two Pointers",
+    "Binary Search",
+    "Counting"
+  ],
+  "task_id": "minimum-array-length-after-pair-removals"
+}

@@ -1,0 +1,25 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/alien-dictionary.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().alienOrder",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is a new alien language that uses the English alphabet. However, the order of the letters is unknown to you.\nYou are given a list of strings words from the alien language's dictionary. Now it is claimed that the strings in words are sorted lexicographically by the rules of this new language.\nIf this claim is incorrect, and the given arrangement of string in\u00a0words\u00a0cannot correspond to any order of letters,\u00a0return\u00a0\"\".\nOtherwise, return a string of the unique letters in the new alien language sorted in lexicographically increasing order by the new language's rules. If there are multiple solutions, return any of them.\n\u00a0\nExample 1:\n\nInput: words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]\nOutput: \"wertf\"\n\nExample 2:\n\nInput: words = [\"z\",\"x\"]\nOutput: \"zx\"\n\nExample 3:\n\nInput: words = [\"z\",\"x\",\"z\"]\nOutput: \"\"\nExplanation: The order is invalid, so return \"\".\n\n\u00a0\nConstraints:\n\n1 <= words.length <= 100\n1 <= words[i].length <= 100\nwords[i] consists of only lowercase English letters.\n\n",
+  "question_id": 269,
+  "reference_solution_path": "reference_solutions/alien-dictionary.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        ",
+  "tags": [
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Graph",
+    "Topological Sort",
+    "Array",
+    "String"
+  ],
+  "task_id": "alien-dictionary"
+}

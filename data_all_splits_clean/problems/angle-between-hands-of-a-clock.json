@@ -1,0 +1,20 @@
+{
+  "case_count": 72,
+  "cases_path": "cases/angle-between-hands-of-a-clock.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().angleClock",
+  "estimated_date": "2020-02-02 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two numbers, hour and minutes, return the smaller angle (in degrees) formed between the hour and the minute hand.\nAnswers within 10-5 of the actual value will be accepted as correct.\n\u00a0\nExample 1:\n\n\nInput: hour = 12, minutes = 30\nOutput: 165\n\nExample 2:\n\n\nInput: hour = 3, minutes = 30\nOutput: 75\n\nExample 3:\n\n\nInput: hour = 3, minutes = 15\nOutput: 7.5\n\n\u00a0\nConstraints:\n\n1 <= hour <= 12\n0 <= minutes <= 59\n\n",
+  "question_id": 1344,
+  "reference_solution_path": "reference_solutions/angle-between-hands-of-a-clock.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def angleClock(self, hour: int, minutes: int) -> float:\n        ",
+  "tags": [
+    "Math"
+  ],
+  "task_id": "angle-between-hands-of-a-clock"
+}

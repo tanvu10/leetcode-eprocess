@@ -1,0 +1,21 @@
+{
+  "case_count": 89,
+  "cases_path": "cases/number-of-ways-to-build-house-of-cards.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().houseOfCards",
+  "estimated_date": "2022-02-27 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer n representing the number of playing cards you have. A house of cards meets the following conditions:\n\nA house of cards consists of one or more rows of triangles and horizontal cards.\nTriangles are created by leaning two cards against each other.\nOne card must be placed horizontally between all adjacent triangles in a row.\nAny triangle on a row higher than the first must be placed on a horizontal card from the previous row.\nEach triangle is placed in the leftmost available spot in the row.\n\nReturn the number of distinct house of cards you can build using all n cards. Two houses of cards are considered distinct if there exists a row where the two houses contain a different number of cards.\n\u00a0\nExample 1:\n\n\nInput: n = 16\nOutput: 2\nExplanation: The two valid houses of cards are shown.\nThe third house of cards in the diagram is not valid because the rightmost triangle on the top row is not placed on top of a horizontal card.\n\nExample 2:\n\n\nInput: n = 2\nOutput: 1\nExplanation: The one valid house of cards is shown.\n\nExample 3:\n\n\nInput: n = 4\nOutput: 0\nExplanation: The three houses of cards in the diagram are not valid.\nThe first house of cards needs a horizontal card placed between the two triangles.\nThe second house of cards uses 5 cards.\nThe third house of cards uses 2 cards.\n\n\u00a0\nConstraints:\n\n1 <= n <= 500\n\n",
+  "question_id": 2189,
+  "reference_solution_path": "reference_solutions/number-of-ways-to-build-house-of-cards.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def houseOfCards(self, n: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "Dynamic Programming"
+  ],
+  "task_id": "number-of-ways-to-build-house-of-cards"
+}

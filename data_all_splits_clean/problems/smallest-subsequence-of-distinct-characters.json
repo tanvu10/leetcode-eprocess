@@ -1,0 +1,23 @@
+{
+  "case_count": 124,
+  "cases_path": "cases/smallest-subsequence-of-distinct-characters.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().smallestSubsequence",
+  "estimated_date": "2019-06-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, return the lexicographically smallest subsequence of s that contains all the distinct characters of s exactly once.\n\u00a0\nExample 1:\n\nInput: s = \"bcabc\"\nOutput: \"abc\"\n\nExample 2:\n\nInput: s = \"cbacdcbc\"\nOutput: \"acdb\"\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 1000\ns consists of lowercase English letters.\n\n\u00a0\nNote: This question is the same as 316: https://leetcode.com/problems/remove-duplicate-letters/",
+  "question_id": 1081,
+  "reference_solution_path": "reference_solutions/smallest-subsequence-of-distinct-characters.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def smallestSubsequence(self, s: str) -> str:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String",
+    "Monotonic Stack"
+  ],
+  "task_id": "smallest-subsequence-of-distinct-characters"
+}

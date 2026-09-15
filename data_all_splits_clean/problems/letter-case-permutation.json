@@ -1,0 +1,22 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/letter-case-permutation.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().letterCasePermutation",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, you\u00a0can transform every letter individually to be lowercase or uppercase to create another string.\nReturn a list of all possible strings we could create. Return the output in any order.\n\u00a0\nExample 1:\n\nInput: s = \"a1b2\"\nOutput: [\"a1b2\",\"a1B2\",\"A1b2\",\"A1B2\"]\n\nExample 2:\n\nInput: s = \"3z4\"\nOutput: [\"3z4\",\"3Z4\"]\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 12\ns consists of lowercase English letters, uppercase English letters, and digits.\n\n",
+  "question_id": 784,
+  "reference_solution_path": "reference_solutions/letter-case-permutation.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def letterCasePermutation(self, s: str) -> List[str]:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "String",
+    "Backtracking"
+  ],
+  "task_id": "letter-case-permutation"
+}

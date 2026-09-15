@@ -1,0 +1,22 @@
+{
+  "case_count": 124,
+  "cases_path": "cases/longest-palindromic-substring.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestPalindrome",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, return the longest palindromic substring in s.\n\u00a0\nExample 1:\n\nInput: s = \"babad\"\nOutput: \"bab\"\nExplanation: \"aba\" is also a valid answer.\n\nExample 2:\n\nInput: s = \"cbbd\"\nOutput: \"bb\"\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 1000\ns consist of only digits and English letters.\n\n",
+  "question_id": 5,
+  "reference_solution_path": "reference_solutions/longest-palindromic-substring.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        ",
+  "tags": [
+    "Two Pointers",
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "longest-palindromic-substring"
+}

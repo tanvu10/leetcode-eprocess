@@ -1,0 +1,25 @@
+{
+  "case_count": 153,
+  "cases_path": "cases/the-wording-game.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().canAliceWin",
+  "estimated_date": "2023-09-24 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Alice and Bob each have a lexicographically sorted array of strings named a and b respectively.\nThey are playing a wording game with the following rules:\n\nOn each turn, the current player should play a word from their list such that the new word is closely greater than the last played word; then it's the other player's turn.\nIf a player can't play a word on their turn, they lose.\n\nAlice starts the game by playing her lexicographically smallest word.\nGiven a and b, return true if Alice can win knowing that both players play their best, and false otherwise.\nA word w is closely greater than a word z if the following conditions are met:\n\nw is lexicographically greater than z.\nIf w1 is the first letter of w and z1 is the first letter of z, w1 should either be equal to z1 or be the letter after z1 in the alphabet.\nFor example, the word \"care\" is closely greater than \"book\" and \"car\", but is not closely greater than \"ant\" or \"cook\".\n\nA string s is lexicographically greater than a string t if in the first position where s and t differ, string s has a letter that appears later in the alphabet than the corresponding letter in t. If the first min(s.length, t.length) characters do not differ, then the longer string is the lexicographically greater one.\n\u00a0\nExample 1:\n\nInput: a = [\"avokado\",\"dabar\"], b = [\"brazil\"]\nOutput: false\nExplanation: Alice must start the game by playing the word \"avokado\" since it's her smallest word, then Bob plays his only word, \"brazil\", which he can play because its first letter, 'b', is the letter after Alice's word's first letter, 'a'.\nAlice can't play a word since the first letter of the only word left is not equal to 'b' or the letter after 'b', 'c'.\nSo, Alice loses, and the game ends.\nExample 2:\n\nInput: a = [\"ananas\",\"atlas\",\"banana\"], b = [\"albatros\",\"cikla\",\"nogomet\"]\nOutput: true\nExplanation: Alice must start the game by playing the word \"ananas\".\nBob can't play a word since the only word he has that starts with the letter 'a' or 'b' is \"albatros\", which is smaller than Alice's word.\nSo Alice wins, and the game ends.\nExample 3:\n\nInput: a = [\"hrvatska\",\"zastava\"], b = [\"bijeli\",\"galeb\"]\nOutput: true\nExplanation: Alice must start the game by playing the word \"hrvatska\".\nBob can't play a word since the first letter of both of his words are smaller than the first letter of Alice's word, 'h'.\nSo Alice wins, and the game ends.\n\n\u00a0\nConstraints:\n\n1 <= a.length, b.length <= 105\na[i] and b[i] consist only of lowercase English letters.\na and b are lexicographically sorted.\nAll the words in a and b combined are distinct.\nThe sum of the lengths of all the words in a and b combined does not exceed 106.\n\n",
+  "question_id": 2868,
+  "reference_solution_path": "reference_solutions/the-wording-game.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canAliceWin(self, a: List[str], b: List[str]) -> bool:\n        ",
+  "tags": [
+    "Greedy",
+    "Array",
+    "Math",
+    "Two Pointers",
+    "String",
+    "Game Theory"
+  ],
+  "task_id": "the-wording-game"
+}

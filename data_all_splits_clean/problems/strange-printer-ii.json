@@ -1,0 +1,23 @@
+{
+  "case_count": 65,
+  "cases_path": "cases/strange-printer-ii.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().isPrintable",
+  "estimated_date": "2020-09-13 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "There is a strange printer with the following two special requirements:\n\nOn each turn, the printer will print a solid rectangular pattern of a single color on the grid. This will cover up the existing colors in the rectangle.\nOnce the printer has used a color for the above operation, the same color cannot be used again.\n\nYou are given a m x n matrix targetGrid, where targetGrid[row][col] is the color in the position (row, col) of the grid.\nReturn true if it is possible to print the matrix targetGrid, otherwise, return false.\n\u00a0\nExample 1:\n\n\nInput: targetGrid = [[1,1,1,1],[1,2,2,1],[1,2,2,1],[1,1,1,1]]\nOutput: true\n\nExample 2:\n\n\nInput: targetGrid = [[1,1,1,1],[1,1,3,3],[1,1,3,4],[5,5,1,4]]\nOutput: true\n\nExample 3:\n\nInput: targetGrid = [[1,2,1],[2,1,2],[1,2,1]]\nOutput: false\nExplanation: It is impossible to form targetGrid because it is not allowed to print the same color in different turns.\n\n\u00a0\nConstraints:\n\nm == targetGrid.length\nn == targetGrid[i].length\n1 <= m, n <= 60\n1 <= targetGrid[row][col] <= 60\n\n",
+  "question_id": 1591,
+  "reference_solution_path": "reference_solutions/strange-printer-ii.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def isPrintable(self, targetGrid: List[List[int]]) -> bool:\n        ",
+  "tags": [
+    "Graph",
+    "Topological Sort",
+    "Array",
+    "Matrix"
+  ],
+  "task_id": "strange-printer-ii"
+}

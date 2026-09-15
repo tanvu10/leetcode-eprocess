@@ -1,0 +1,24 @@
+{
+  "case_count": 78,
+  "cases_path": "cases/kth-largest-element-in-an-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findKthLargest",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums and an integer k, return the kth largest element in the array.\nNote that it is the kth largest element in the sorted order, not the kth distinct element.\nCan you solve it without sorting?\n\u00a0\nExample 1:\nInput: nums = [3,2,1,5,6,4], k = 2\nOutput: 5\nExample 2:\nInput: nums = [3,2,3,1,2,4,5,5,6], k = 4\nOutput: 4\n\n\u00a0\nConstraints:\n\n1 <= k <= nums.length <= 105\n-104 <= nums[i] <= 104\n\n",
+  "question_id": 215,
+  "reference_solution_path": "reference_solutions/kth-largest-element-in-an-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Divide and Conquer",
+    "Quickselect",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "kth-largest-element-in-an-array"
+}

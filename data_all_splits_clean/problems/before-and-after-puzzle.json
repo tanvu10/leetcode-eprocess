@@ -1,0 +1,23 @@
+{
+  "case_count": 66,
+  "cases_path": "cases/before-and-after-puzzle.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().beforeAndAfterPuzzles",
+  "estimated_date": "2019-09-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a list of phrases, generate a list of\u00a0Before and After puzzles.\nA phrase is a string that consists of lowercase English letters and spaces only. No space appears in the start or the end of a phrase. There are\u00a0no consecutive spaces\u00a0in a phrase.\nBefore and After\u00a0puzzles are phrases that are formed by merging\u00a0two phrases where the last\u00a0word of the first\u00a0phrase is the same as the first word of the second phrase.\nReturn the\u00a0Before and After\u00a0puzzles that can be formed by every two phrases\u00a0phrases[i]\u00a0and\u00a0phrases[j]\u00a0where\u00a0i != j. Note that the order of matching two phrases matters, we want to consider both orders.\nYou should return a list of\u00a0distinct\u00a0strings sorted\u00a0lexicographically.\n\u00a0\nExample 1:\n\nInput: phrases = [\"writing code\",\"code rocks\"]\nOutput: [\"writing code rocks\"]\n\nExample 2:\n\nInput: phrases = [\"mission statement\",\n                  \"a quick bite to eat\",\n\u00a0                 \"a chip off the old block\",\n\u00a0                 \"chocolate bar\",\n\u00a0                 \"mission impossible\",\n\u00a0                 \"a man on a mission\",\n\u00a0                 \"block party\",\n\u00a0                 \"eat my words\",\n\u00a0                 \"bar of soap\"]\nOutput: [\"a chip off the old block party\",\n\u00a0        \"a man on a mission impossible\",\n\u00a0        \"a man on a mission statement\",\n\u00a0        \"a quick bite to eat my words\",\n         \"chocolate bar of soap\"]\n\nExample 3:\n\nInput: phrases = [\"a\",\"b\",\"a\"]\nOutput: [\"a\"]\n\n\u00a0\nConstraints:\n\n1 <= phrases.length <= 100\n1 <= phrases[i].length <= 100\n\n",
+  "question_id": 1181,
+  "reference_solution_path": "reference_solutions/before-and-after-puzzle.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def beforeAndAfterPuzzles(self, phrases: List[str]) -> List[str]:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Sorting"
+  ],
+  "task_id": "before-and-after-puzzle"
+}

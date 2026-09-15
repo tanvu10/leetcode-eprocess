@@ -1,0 +1,22 @@
+{
+  "case_count": 105,
+  "cases_path": "cases/number-of-ways-to-separate-numbers.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().numberOfCombinations",
+  "estimated_date": "2021-08-15 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You wrote down many positive integers in a string called num. However, you realized that you forgot to add commas to seperate the different numbers. You remember that the list of integers was non-decreasing and that no integer had leading zeros.\nReturn the number of possible lists of integers that you could have written down to get the string num. Since the answer may be large, return it modulo 109 + 7.\n\u00a0\nExample 1:\n\nInput: num = \"327\"\nOutput: 2\nExplanation: You could have written down the numbers:\n3, 27\n327\n\nExample 2:\n\nInput: num = \"094\"\nOutput: 0\nExplanation: No numbers can have leading zeros and all numbers must be positive.\n\nExample 3:\n\nInput: num = \"0\"\nOutput: 0\nExplanation: No numbers can have leading zeros and all numbers must be positive.\n\n\u00a0\nConstraints:\n\n1 <= num.length <= 3500\nnum consists of digits '0' through '9'.\n\n",
+  "question_id": 1977,
+  "reference_solution_path": "reference_solutions/number-of-ways-to-separate-numbers.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfCombinations(self, num: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Suffix Array"
+  ],
+  "task_id": "number-of-ways-to-separate-numbers"
+}

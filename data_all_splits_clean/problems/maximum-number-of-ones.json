@@ -1,0 +1,23 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/maximum-number-of-ones.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().maximumNumberOfOnes",
+  "estimated_date": "2019-09-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Consider a matrix M with dimensions width * height, such that every cell has value 0\u00a0or 1, and any square\u00a0sub-matrix of M of size sideLength * sideLength\u00a0has at most maxOnes\u00a0ones.\nReturn the maximum possible number of ones that the matrix M can have.\n\u00a0\nExample 1:\n\nInput: width = 3, height = 3, sideLength = 2, maxOnes = 1\nOutput: 4\nExplanation:\nIn a 3*3 matrix, no 2*2 sub-matrix can have more than 1 one.\nThe best solution that has 4 ones is:\n[1,0,1]\n[0,0,0]\n[1,0,1]\n\nExample 2:\n\nInput: width = 3, height = 3, sideLength = 2, maxOnes = 2\nOutput: 6\nExplanation:\n[1,0,1]\n[1,0,1]\n[1,0,1]\n\n\u00a0\nConstraints:\n\n1 <= width, height <= 100\n1 <= sideLength <= width, height\n0 <= maxOnes <= sideLength * sideLength\n\n",
+  "question_id": 1183,
+  "reference_solution_path": "reference_solutions/maximum-number-of-ones.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def maximumNumberOfOnes(self, width: int, height: int, sideLength: int, maxOnes: int) -> int:\n        ",
+  "tags": [
+    "Greedy",
+    "Math",
+    "Sorting",
+    "Heap (Priority Queue)"
+  ],
+  "task_id": "maximum-number-of-ones"
+}

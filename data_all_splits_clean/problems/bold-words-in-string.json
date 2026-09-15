@@ -1,0 +1,24 @@
+{
+  "case_count": 138,
+  "cases_path": "cases/bold-words-in-string.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().boldWords",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of keywords words and a string s, make all appearances of all keywords words[i] in s bold. Any letters between  and  tags become bold.\nReturn s after adding the bold tags. The returned string should use the least number of tags possible, and the tags should form a valid combination.\n\u00a0\nExample 1:\n\nInput: words = [\"ab\",\"bc\"], s = \"aabcd\"\nOutput: \"aabcd\"\nExplanation: Note that returning \"aabcd\" would use more tags, so it is incorrect.\n\nExample 2:\n\nInput: words = [\"ab\",\"cb\"], s = \"aabcd\"\nOutput: \"aabcd\"\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 500\n0 <= words.length <= 50\n1 <= words[i].length <= 10\ns and words[i] consist of lowercase English letters.\n\n\u00a0\nNote: This question is the same as 616. Add Bold Tag in String.\n",
+  "question_id": 758,
+  "reference_solution_path": "reference_solutions/bold-words-in-string.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def boldWords(self, words: List[str], s: str) -> str:\n        ",
+  "tags": [
+    "Trie",
+    "Array",
+    "Hash Table",
+    "String",
+    "String Matching"
+  ],
+  "task_id": "bold-words-in-string"
+}

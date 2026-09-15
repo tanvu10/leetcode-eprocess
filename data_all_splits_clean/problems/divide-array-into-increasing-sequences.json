@@ -1,0 +1,21 @@
+{
+  "case_count": 103,
+  "cases_path": "cases/divide-array-into-increasing-sequences.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().canDivideIntoSubsequences",
+  "estimated_date": "2019-07-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums sorted in non-decreasing order and an integer k, return true if this array can be divided into one or more disjoint increasing subsequences of length at least k, or false otherwise.\n\u00a0\nExample 1:\n\nInput: nums = [1,2,2,3,3,4,4], k = 3\nOutput: true\nExplanation: The array can be divided into two subsequences [1,2,3,4] and [2,3,4] with lengths at least 3 each.\n\nExample 2:\n\nInput: nums = [5,6,6,7,8], k = 3\nOutput: false\nExplanation: There is no way to divide the array using the conditions required.\n\n\u00a0\nConstraints:\n\n1 <= k <= nums.length <= 105\n1 <= nums[i] <= 105\nnums is sorted in non-decreasing order.\n\n",
+  "question_id": 1121,
+  "reference_solution_path": "reference_solutions/divide-array-into-increasing-sequences.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def canDivideIntoSubsequences(self, nums: List[int], k: int) -> bool:\n        ",
+  "tags": [
+    "Array",
+    "Counting"
+  ],
+  "task_id": "divide-array-into-increasing-sequences"
+}

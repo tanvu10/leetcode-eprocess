@@ -1,0 +1,21 @@
+{
+  "case_count": 110,
+  "cases_path": "cases/missing-element-in-sorted-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().missingElement",
+  "estimated_date": "2019-05-26 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an integer array nums which is sorted in ascending order and all of its elements are unique and given also an integer k, return the kth missing number starting from the leftmost number of the array.\n\u00a0\nExample 1:\n\nInput: nums = [4,7,9,10], k = 1\nOutput: 5\nExplanation: The first missing number is 5.\n\nExample 2:\n\nInput: nums = [4,7,9,10], k = 3\nOutput: 8\nExplanation: The missing numbers are [5,6,8,...], hence the third missing number is 8.\n\nExample 3:\n\nInput: nums = [1,2,4], k = 3\nOutput: 6\nExplanation: The missing numbers are [3,5,6,7,...], hence the third missing number is 6.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 5 * 104\n1 <= nums[i] <= 107\nnums is sorted in ascending order, and all the elements are unique.\n1 <= k <= 108\n\n\u00a0\nFollow up: Can you find a logarithmic time complexity (i.e., O(log(n))) solution?",
+  "question_id": 1060,
+  "reference_solution_path": "reference_solutions/missing-element-in-sorted-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def missingElement(self, nums: List[int], k: int) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Binary Search"
+  ],
+  "task_id": "missing-element-in-sorted-array"
+}

@@ -1,0 +1,22 @@
+{
+  "case_count": 115,
+  "cases_path": "cases/minimum-add-to-make-parentheses-valid.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().minAddToMakeValid",
+  "estimated_date": "2018-10-14 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "A parentheses string is valid if and only if:\n\nIt is the empty string,\nIt can be written as AB (A concatenated with B), where A and B are valid strings, or\nIt can be written as (A), where A is a valid string.\n\nYou are given a parentheses string s. In one move, you can insert a parenthesis at any position of the string.\n\nFor example, if s = \"()))\", you can insert an opening parenthesis to be \"(()))\" or a closing parenthesis to be \"())))\".\n\nReturn the minimum number of moves required to make s valid.\n\u00a0\nExample 1:\n\nInput: s = \"())\"\nOutput: 1\n\nExample 2:\n\nInput: s = \"(((\"\nOutput: 3\n\n\u00a0\nConstraints:\n\n1 <= s.length <= 1000\ns[i] is either '(' or ')'.\n\n",
+  "question_id": 921,
+  "reference_solution_path": "reference_solutions/minimum-add-to-make-parentheses-valid.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def minAddToMakeValid(self, s: str) -> int:\n        ",
+  "tags": [
+    "Stack",
+    "Greedy",
+    "String"
+  ],
+  "task_id": "minimum-add-to-make-parentheses-valid"
+}

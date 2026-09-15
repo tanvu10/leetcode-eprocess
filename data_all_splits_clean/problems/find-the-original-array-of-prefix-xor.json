@@ -1,0 +1,21 @@
+{
+  "case_count": 98,
+  "cases_path": "cases/find-the-original-array-of-prefix-xor.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().findArray",
+  "estimated_date": "2022-10-09 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer array pref of size n. Find and return the array arr of size n that satisfies:\n\npref[i] = arr[0] ^ arr[1] ^ ... ^ arr[i].\n\nNote that ^ denotes the bitwise-xor operation.\nIt can be proven that the answer is unique.\n\u00a0\nExample 1:\n\nInput: pref = [5,2,0,3,1]\nOutput: [5,7,2,3,2]\nExplanation: From the array [5,7,2,3,2] we have the following:\n- pref[0] = 5.\n- pref[1] = 5 ^ 7 = 2.\n- pref[2] = 5 ^ 7 ^ 2 = 0.\n- pref[3] = 5 ^ 7 ^ 2 ^ 3 = 3.\n- pref[4] = 5 ^ 7 ^ 2 ^ 3 ^ 2 = 1.\n\nExample 2:\n\nInput: pref = [13]\nOutput: [13]\nExplanation: We have pref[0] = arr[0] = 13.\n\n\u00a0\nConstraints:\n\n1 <= pref.length <= 105\n0 <= pref[i] <= 106\n\n",
+  "question_id": 2433,
+  "reference_solution_path": "reference_solutions/find-the-original-array-of-prefix-xor.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def findArray(self, pref: List[int]) -> List[int]:\n        ",
+  "tags": [
+    "Bit Manipulation",
+    "Array"
+  ],
+  "task_id": "find-the-original-array-of-prefix-xor"
+}

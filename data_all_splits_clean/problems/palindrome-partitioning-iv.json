@@ -1,0 +1,21 @@
+{
+  "case_count": 165,
+  "cases_path": "cases/palindrome-partitioning-iv.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().checkPartitioning",
+  "estimated_date": "2021-01-31 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s, return true if it is possible to split the string s into three non-empty palindromic substrings. Otherwise, return false.\u200b\u200b\u200b\u200b\u200b\nA string is said to be palindrome if it the same string when reversed.\n\u00a0\nExample 1:\n\nInput: s = \"abcbdd\"\nOutput: true\nExplanation: \"abcbdd\" = \"a\" + \"bcb\" + \"dd\", and all three substrings are palindromes.\n\nExample 2:\n\nInput: s = \"bcbddxy\"\nOutput: false\nExplanation: s cannot be split into 3 palindromes.\n\n\u00a0\nConstraints:\n\n3 <= s.length <= 2000\ns\u200b\u200b\u200b\u200b\u200b\u200b consists only of lowercase English letters.\n\n",
+  "question_id": 1745,
+  "reference_solution_path": "reference_solutions/palindrome-partitioning-iv.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def checkPartitioning(self, s: str) -> bool:\n        ",
+  "tags": [
+    "String",
+    "Dynamic Programming"
+  ],
+  "task_id": "palindrome-partitioning-iv"
+}

@@ -1,0 +1,23 @@
+{
+  "case_count": 159,
+  "cases_path": "cases/longest-arithmetic-subsequence.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().longestArithSeqLength",
+  "estimated_date": "2019-04-14 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array nums of integers, return the length of the longest arithmetic subsequence in nums.\nNote that:\n\nA subsequence is an array that can be derived from another array by deleting some or no elements without changing the order of the remaining elements.\nA sequence seq is arithmetic if seq[i + 1] - seq[i] are all the same value (for 0 <= i < seq.length - 1).\n\n\u00a0\nExample 1:\n\nInput: nums = [3,6,9,12]\nOutput: 4\nExplanation:  The whole array is an arithmetic sequence with steps of length = 3.\n\nExample 2:\n\nInput: nums = [9,4,7,2,10]\nOutput: 3\nExplanation:  The longest arithmetic subsequence is [4,7,10].\n\nExample 3:\n\nInput: nums = [20,1,15,3,10,5,8]\nOutput: 4\nExplanation:  The longest arithmetic subsequence is [20,15,10,5].\n\n\u00a0\nConstraints:\n\n2 <= nums.length <= 1000\n0 <= nums[i] <= 500\n\n",
+  "question_id": 1027,
+  "reference_solution_path": "reference_solutions/longest-arithmetic-subsequence.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def longestArithSeqLength(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Binary Search",
+    "Dynamic Programming"
+  ],
+  "task_id": "longest-arithmetic-subsequence"
+}

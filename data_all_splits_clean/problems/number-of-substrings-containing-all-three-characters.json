@@ -1,0 +1,22 @@
+{
+  "case_count": 130,
+  "cases_path": "cases/number-of-substrings-containing-all-three-characters.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().numberOfSubstrings",
+  "estimated_date": "2020-02-16 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a string s\u00a0consisting only of characters a, b and c.\nReturn the number of substrings containing at least\u00a0one occurrence of all these characters a, b and c.\n\u00a0\nExample 1:\n\nInput: s = \"abcabc\"\nOutput: 10\nExplanation: The substrings containing\u00a0at least\u00a0one occurrence of the characters\u00a0a,\u00a0b\u00a0and\u00a0c are \"abc\", \"abca\", \"abcab\", \"abcabc\", \"bca\", \"bcab\", \"bcabc\", \"cab\", \"cabc\" and \"abc\" (again). \n\nExample 2:\n\nInput: s = \"aaacb\"\nOutput: 3\nExplanation: The substrings containing\u00a0at least\u00a0one occurrence of the characters\u00a0a,\u00a0b\u00a0and\u00a0c are \"aaacb\", \"aacb\" and \"acb\". \n\nExample 3:\n\nInput: s = \"abc\"\nOutput: 1\n\n\u00a0\nConstraints:\n\n3 <= s.length <= 5 x 10^4\ns\u00a0only consists of\u00a0a, b or c\u00a0characters.\n\n",
+  "question_id": 1358,
+  "reference_solution_path": "reference_solutions/number-of-substrings-containing-all-three-characters.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def numberOfSubstrings(self, s: str) -> int:\n        ",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Sliding Window"
+  ],
+  "task_id": "number-of-substrings-containing-all-three-characters"
+}

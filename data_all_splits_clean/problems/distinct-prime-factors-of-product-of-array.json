@@ -1,0 +1,23 @@
+{
+  "case_count": 115,
+  "cases_path": "cases/distinct-prime-factors-of-product-of-array.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().distinctPrimeFactors",
+  "estimated_date": "2023-01-01 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array of positive integers nums, return the number of distinct prime factors in the product of the elements of nums.\nNote that:\n\nA number greater than 1 is called prime if it is divisible by only 1 and itself.\nAn integer val1 is a factor of another integer val2 if val2 / val1 is an integer.\n\n\u00a0\nExample 1:\n\nInput: nums = [2,4,3,7,10,6]\nOutput: 4\nExplanation:\nThe product of all the elements in nums is: 2 * 4 * 3 * 7 * 10 * 6 = 10080 = 25 * 32 * 5 * 7.\nThere are 4 distinct prime factors so we return 4.\n\nExample 2:\n\nInput: nums = [2,4,8,16]\nOutput: 1\nExplanation:\nThe product of all the elements in nums is: 2 * 4 * 8 * 16 = 1024 = 210.\nThere is 1 distinct prime factor so we return 1.\n\n\u00a0\nConstraints:\n\n1 <= nums.length <= 104\n2 <= nums[i] <= 1000\n\n",
+  "question_id": 2521,
+  "reference_solution_path": "reference_solutions/distinct-prime-factors-of-product-of-array.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def distinctPrimeFactors(self, nums: List[int]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Math",
+    "Number Theory"
+  ],
+  "task_id": "distinct-prime-factors-of-product-of-array"
+}

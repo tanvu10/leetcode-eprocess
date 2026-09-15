@@ -1,0 +1,21 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/number-of-distinct-binary-strings-after-applying-operations.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().countDistinctStrings",
+  "estimated_date": "2022-10-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given a binary string s and a positive integer k.\nYou can apply the following operation on the string any number of times:\n\nChoose any substring of size k from s and flip all its characters, that is, turn all 1's into 0's, and all 0's into 1's.\n\nReturn the number of distinct strings you can obtain. Since the answer may be too large, return it modulo 109 + 7.\nNote that:\n\nA binary string is a string that consists only of the characters 0 and 1.\nA substring is a contiguous part of a string.\n\n\u00a0\nExample 1:\n\nInput: s = \"1001\", k = 3\nOutput: 4\nExplanation: We can obtain the following strings:\n- Applying no operation on the string gives s = \"1001\".\n- Applying one operation on the substring starting at index 0 gives s = \"0111\".\n- Applying one operation on the substring starting at index 1 gives s = \"1110\".\n- Applying one operation on both the substrings starting at indices 0 and 1 gives s = \"0000\".\nIt can be shown that we cannot obtain any other string, so the answer is 4.\nExample 2:\n\nInput: s = \"10110\", k = 5\nOutput: 2\nExplanation: We can obtain the following strings:\n- Applying no operation on the string gives s = \"10110\".\n- Applying one operation on the whole string gives s = \"01001\".\nIt can be shown that we cannot obtain any other string, so the answer is 2.\n\n\u00a0\nConstraints:\n\n1 <= k <= s.length <= 105\ns[i] is either 0 or 1.\n\n",
+  "question_id": 2450,
+  "reference_solution_path": "reference_solutions/number-of-distinct-binary-strings-after-applying-operations.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def countDistinctStrings(self, s: str, k: int) -> int:\n        ",
+  "tags": [
+    "Math",
+    "String"
+  ],
+  "task_id": "number-of-distinct-binary-strings-after-applying-operations"
+}

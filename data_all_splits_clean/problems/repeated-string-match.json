@@ -1,0 +1,21 @@
+{
+  "case_count": 144,
+  "cases_path": "cases/repeated-string-match.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().repeatedStringMatch",
+  "estimated_date": "2015-08-07 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given two strings a and b, return the minimum number of times you should repeat string a so that string b is a substring of it. If it is impossible for b\u200b\u200b\u200b\u200b\u200b\u200b to be a substring of a after repeating it, return -1.\nNotice: string \"abc\" repeated 0 times is \"\", repeated 1 time is \"abc\" and repeated 2 times is \"abcabc\".\n\u00a0\nExample 1:\n\nInput: a = \"abcd\", b = \"cdabcdab\"\nOutput: 3\nExplanation: We return 3 because by repeating a three times \"abcdabcdabcd\", b is a substring of it.\n\nExample 2:\n\nInput: a = \"a\", b = \"aa\"\nOutput: 2\n\n\u00a0\nConstraints:\n\n1 <= a.length, b.length <= 104\na and b consist of lowercase English letters.\n\n",
+  "question_id": 686,
+  "reference_solution_path": "reference_solutions/repeated-string-match.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def repeatedStringMatch(self, a: str, b: str) -> int:\n        ",
+  "tags": [
+    "String",
+    "String Matching"
+  ],
+  "task_id": "repeated-string-match"
+}

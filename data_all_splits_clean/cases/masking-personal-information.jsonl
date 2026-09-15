@@ -1,0 +1,187 @@
+{"assertion": "assert candidate(s='12345678901') == '+*-***-***-8901'", "case_id": "case_0001", "metadata": {"source_index": 0}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+11234567890') == '+*-***-***-7890'", "case_id": "case_0002", "metadata": {"source_index": 1}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123 456 7890') == '***-***-7890'", "case_id": "case_0003", "metadata": {"source_index": 2}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1-800-555-0199') == '+*-***-***-0199'", "case_id": "case_0004", "metadata": {"source_index": 3}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='9876543210') == '***-***-3210'", "case_id": "case_0005", "metadata": {"source_index": 4}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123456789012') == '+**-***-***-9012'", "case_id": "case_0006", "metadata": {"source_index": 5}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123.456.7890') == '***-***-7890'", "case_id": "case_0007", "metadata": {"source_index": 6}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='jane.doe@domain.co') == 'j*****e@domain.co'", "case_id": "case_0008", "metadata": {"source_index": 7}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='1234567890') == '***-***-7890'", "case_id": "case_0009", "metadata": {"source_index": 8}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='John.Doe@example.com') == 'j*****e@example.com'", "case_id": "case_0010", "metadata": {"source_index": 9}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='alice@leetcode.com') == 'a*****e@leetcode.com'", "case_id": "case_0011", "metadata": {"source_index": 10}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='LeetCode@LeetCode.com') == 'l*****e@leetcode.com'", "case_id": "case_0012", "metadata": {"source_index": 11}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='AB@qq.com') == 'a*****b@qq.com'", "case_id": "case_0013", "metadata": {"source_index": 12}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='0-213-321-2345') == '+*-***-***-2345'", "case_id": "case_0014", "metadata": {"source_index": 13}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91(123) 456-7890') == '+**-***-***-7890'", "case_id": "case_0015", "metadata": {"source_index": 14}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+123(123) 456-7890') == '+***-***-***-7890'", "case_id": "case_0016", "metadata": {"source_index": 15}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890') == '***-***-7890'", "case_id": "case_0017", "metadata": {"source_index": 16}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdef@gmail.com') == 'a*****f@gmail.com'", "case_id": "case_0018", "metadata": {"source_index": 17}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+111234567890') == '+**-***-***-7890'", "case_id": "case_0019", "metadata": {"source_index": 18}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1-234-567-890') == '***-***-7890'", "case_id": "case_0020", "metadata": {"source_index": 19}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1234567890') == '***-***-7890'", "case_id": "case_0021", "metadata": {"source_index": 20}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='a@leetcode.com') == 'a*****a@leetcode.com'", "case_id": "case_0022", "metadata": {"source_index": 21}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1111234567890') == '+***-***-***-7890'", "case_id": "case_0023", "metadata": {"source_index": 22}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='john.doe@example.co.uk') == 'j*****e@example.co.uk'", "case_id": "case_0024", "metadata": {"source_index": 23}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1-123-456-7890') == '+*-***-***-7890'", "case_id": "case_0025", "metadata": {"source_index": 24}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+12(123) 456-7890') == '+**-***-***-7890'", "case_id": "case_0026", "metadata": {"source_index": 25}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='1234567890123') == '+***-***-***-0123'", "case_id": "case_0027", "metadata": {"source_index": 26}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+(123)-456-7890') == '***-***-7890'", "case_id": "case_0028", "metadata": {"source_index": 27}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='bob.cathy@leetcode.com') == 'b*****y@leetcode.com'", "case_id": "case_0029", "metadata": {"source_index": 28}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='a.b@c.com') == 'a*****b@c.com'", "case_id": "case_0030", "metadata": {"source_index": 29}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdefghijk@leetcode.com') == 'a*****k@leetcode.com'", "case_id": "case_0031", "metadata": {"source_index": 30}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='aBcD@eFgHiJ.com') == 'a*****d@efghij.com'", "case_id": "case_0032", "metadata": {"source_index": 31}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='1(234)567-890') == '***-***-7890'", "case_id": "case_0033", "metadata": {"source_index": 32}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+49 176 2345 6789') == '+***-***-***-6789'", "case_id": "case_0034", "metadata": {"source_index": 33}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+49(123) 456-7890') == '+**-***-***-7890'", "case_id": "case_0035", "metadata": {"source_index": 34}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='ABCDE@FGHI.JKL') == 'a*****e@fghi.jkl'", "case_id": "case_0036", "metadata": {"source_index": 35}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+442079460958') == '+**-***-***-0958'", "case_id": "case_0037", "metadata": {"source_index": 36}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdefghijklmnopqrstuvwxyz@abc.def.ghijklmnopqrstuvwxyz') == 'a*****z@abc.def.ghijklmnopqrstuvwxyz'", "case_id": "case_0038", "metadata": {"source_index": 37}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Annie.Marie@service.org') == 'a*****e@service.org'", "case_id": "case_0039", "metadata": {"source_index": 38}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91-8765432109') == '+**-***-***-2109'", "case_id": "case_0040", "metadata": {"source_index": 39}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1-800-MY-BANK') == '+-***-***-1800'", "case_id": "case_0041", "metadata": {"source_index": 40}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+911234567890') == '+**-***-***-7890'", "case_id": "case_0042", "metadata": {"source_index": 41}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890 ext. 1234') == '+****-***-***-1234'", "case_id": "case_0043", "metadata": {"source_index": 42}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@website.co') == 'u*****r@website.co'", "case_id": "case_0044", "metadata": {"source_index": 43}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='john.doe@EXAMPLE.COM') == 'j*****e@example.com'", "case_id": "case_0045", "metadata": {"source_index": 44}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91 (123) 456 7890') == '+**-***-***-7890'", "case_id": "case_0046", "metadata": {"source_index": 45}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91 (123) 456-7890') == '+**-***-***-7890'", "case_id": "case_0047", "metadata": {"source_index": 46}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+123) 456-7890123') == '+***-***-***-0123'", "case_id": "case_0048", "metadata": {"source_index": 47}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='001234567890') == '+**-***-***-7890'", "case_id": "case_0049", "metadata": {"source_index": 48}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+44 20 7946 0958') == '+**-***-***-0958'", "case_id": "case_0050", "metadata": {"source_index": 49}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(012) 345 6789') == '***-***-6789'", "case_id": "case_0051", "metadata": {"source_index": 50}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@domain.c') == 'u*****r@domain.c'", "case_id": "case_0052", "metadata": {"source_index": 51}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='ABC.DEF@GMAIL.COM') == 'a*****f@gmail.com'", "case_id": "case_0053", "metadata": {"source_index": 52}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='A.B.C.D.E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S.T.U.V.W.X.Y.Z@domain.com') == 'a*****z@domain.com'", "case_id": "case_0054", "metadata": {"source_index": 53}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob.Charlie@example.co.uk') == 'a*****e@example.co.uk'", "case_id": "case_0055", "metadata": {"source_index": 54}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+31(0)123456789') == '+**-***-***-6789'", "case_id": "case_0056", "metadata": {"source_index": 55}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 800 555 0199') == '+*-***-***-0199'", "case_id": "case_0057", "metadata": {"source_index": 56}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+0 1234 5678901') == '+**-***-***-8901'", "case_id": "case_0058", "metadata": {"source_index": 57}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='An.Extremely.Long.Name@subdomain.example.com') == 'a*****e@subdomain.example.com'", "case_id": "case_0059", "metadata": {"source_index": 58}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='John_Doe@domain.com') == 'j*****e@domain.com'", "case_id": "case_0060", "metadata": {"source_index": 59}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='John-Doe@Example.com') == 'j*****e@example.com'", "case_id": "case_0061", "metadata": {"source_index": 60}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='foo-bar@baz-qux.org') == 'f*****r@baz-qux.org'", "case_id": "case_0062", "metadata": {"source_index": 61}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='FirstName.LastName@domain.co.uk') == 'f*****e@domain.co.uk'", "case_id": "case_0063", "metadata": {"source_index": 62}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+01-123-456-7890') == '+**-***-***-7890'", "case_id": "case_0064", "metadata": {"source_index": 63}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='PhoneNumber123@domain.com') == 'p*****3@domain.com'", "case_id": "case_0065", "metadata": {"source_index": 64}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1234-567-8901') == '+*-***-***-8901'", "case_id": "case_0066", "metadata": {"source_index": 65}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@domain') == 'u*****r@domain'", "case_id": "case_0067", "metadata": {"source_index": 66}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdefghij@klmno.pqr') == 'a*****j@klmno.pqr'", "case_id": "case_0068", "metadata": {"source_index": 67}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob-Charlie.D@example.co.uk') == 'a*****d@example.co.uk'", "case_id": "case_0069", "metadata": {"source_index": 68}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1-234-567-89012') == '+**-***-***-9012'", "case_id": "case_0070", "metadata": {"source_index": 69}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890; 123-456-7891; 123-456-7892') == '+********************-***-***-7892'", "case_id": "case_0071", "metadata": {"source_index": 70}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+44 (0) 1234 567890') == '+***-***-***-7890'", "case_id": "case_0072", "metadata": {"source_index": 71}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdefghijklmnopqrstuvwxyz@abc.def') == 'a*****z@abc.def'", "case_id": "case_0073", "metadata": {"source_index": 72}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='1-800-555-0199') == '+*-***-***-0199'", "case_id": "case_0074", "metadata": {"source_index": 73}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='0012345678901') == '+***-***-***-8901'", "case_id": "case_0075", "metadata": {"source_index": 74}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1234567890123') == '+***-***-***-0123'", "case_id": "case_0076", "metadata": {"source_index": 75}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@domain.com') == 'u*****r@domain.com'", "case_id": "case_0077", "metadata": {"source_index": 76}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abcdefg@hijklmnopqrstuvwxyz.co') == 'a*****g@hijklmnopqrstuvwxyz.co'", "case_id": "case_0078", "metadata": {"source_index": 77}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 (234) 567-8901') == '+*-***-***-8901'", "case_id": "case_0079", "metadata": {"source_index": 78}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Nina.Nightly-Owl@Mailbox.ORG') == 'n*****l@mailbox.org'", "case_id": "case_0080", "metadata": {"source_index": 79}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Name@Domain.co') == 'n*****e@domain.co'", "case_id": "case_0081", "metadata": {"source_index": 80}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91 12345 67890') == '+**-***-***-7890'", "case_id": "case_0082", "metadata": {"source_index": 81}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+33123456789') == '+*-***-***-6789'", "case_id": "case_0083", "metadata": {"source_index": 82}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user.name@sub.domain.co.uk') == 'u*****e@sub.domain.co.uk'", "case_id": "case_0084", "metadata": {"source_index": 83}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='234-567-8901') == '***-***-8901'", "case_id": "case_0085", "metadata": {"source_index": 84}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+358 (0)10 123 4567') == '+***-***-***-4567'", "case_id": "case_0086", "metadata": {"source_index": 85}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 (123) 456-7890x1234') == '+*****-***-***-1234'", "case_id": "case_0087", "metadata": {"source_index": 86}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user.name@sub.domain.com') == 'u*****e@sub.domain.com'", "case_id": "case_0088", "metadata": {"source_index": 87}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123-4567-890') == '***-***-7890'", "case_id": "case_0089", "metadata": {"source_index": 88}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+33 (0)1 23 45 67 89') == '+**-***-***-6789'", "case_id": "case_0090", "metadata": {"source_index": 89}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+91-1234567890') == '+**-***-***-7890'", "case_id": "case_0091", "metadata": {"source_index": 90}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+12) 123 456-7890x1234') == '+******-***-***-1234'", "case_id": "case_0092", "metadata": {"source_index": 91}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+44 1234567890') == '+**-***-***-7890'", "case_id": "case_0093", "metadata": {"source_index": 92}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='A.B.C.D.E.F@domain.com') == 'a*****f@domain.com'", "case_id": "case_0094", "metadata": {"source_index": 93}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+1) 123 456 7890') == '+*-***-***-7890'", "case_id": "case_0095", "metadata": {"source_index": 94}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 800-555-0199 ext. 1234') == '+*****-***-***-1234'", "case_id": "case_0096", "metadata": {"source_index": 95}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+33 1 23 45 67 89') == '+*-***-***-6789'", "case_id": "case_0097", "metadata": {"source_index": 96}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++44-1234567890') == '+**-***-***-7890'", "case_id": "case_0098", "metadata": {"source_index": 97}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='EMail+Address@domain.com') == 'e*****s@domain.com'", "case_id": "case_0099", "metadata": {"source_index": 98}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='abc-def@ghi.jkl.mno') == 'a*****f@ghi.jkl.mno'", "case_id": "case_0100", "metadata": {"source_index": 99}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='@domain.com') == '+-***-***-'", "case_id": "case_0101", "metadata": {"source_index": 100}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='VeryLongFirstName.Last@website.org') == 'v*****t@website.org'", "case_id": "case_0102", "metadata": {"source_index": 101}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+31 (6) 1234 5678') == '+*-***-***-5678'", "case_id": "case_0103", "metadata": {"source_index": 102}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 4567 89012') == '+**-***-***-9012'", "case_id": "case_0104", "metadata": {"source_index": 103}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='12345678901234567890') == '+**********-***-***-7890'", "case_id": "case_0105", "metadata": {"source_index": 104}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+123 (456) 7890-1234') == '+****-***-***-1234'", "case_id": "case_0106", "metadata": {"source_index": 105}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++1-123-456-7890') == '+*-***-***-7890'", "case_id": "case_0107", "metadata": {"source_index": 106}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='John_Doe-123@website.net') == 'j*****3@website.net'", "case_id": "case_0108", "metadata": {"source_index": 107}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+44 1234 567890') == '+**-***-***-7890'", "case_id": "case_0109", "metadata": {"source_index": 108}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890x1234') == '+****-***-***-1234'", "case_id": "case_0110", "metadata": {"source_index": 109}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+12) 345-678-9012') == '+**-***-***-9012'", "case_id": "case_0111", "metadata": {"source_index": 110}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='McDonalds.Restaurant@domain.co.in') == 'm*****t@domain.co.in'", "case_id": "case_0112", "metadata": {"source_index": 111}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+55(11)1234-5678') == '+**-***-***-5678'", "case_id": "case_0113", "metadata": {"source_index": 112}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)4567890') == '***-***-7890'", "case_id": "case_0114", "metadata": {"source_index": 113}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123-456-7890') == '***-***-7890'", "case_id": "case_0115", "metadata": {"source_index": 114}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='a.b.c.d.e@f.com') == 'a*****e@f.com'", "case_id": "case_0116", "metadata": {"source_index": 115}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++33 6 12 34 56 78') == '+*-***-***-5678'", "case_id": "case_0117", "metadata": {"source_index": 116}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='FOO@BAR.COM') == 'f*****o@bar.com'", "case_id": "case_0118", "metadata": {"source_index": 117}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Elizabeth-II@royal.gov.uk') == 'e*****i@royal.gov.uk'", "case_id": "case_0119", "metadata": {"source_index": 118}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 (123) 456-7890 ext 1234') == '+*****-***-***-1234'", "case_id": "case_0120", "metadata": {"source_index": 119}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++++1234567890') == '***-***-7890'", "case_id": "case_0121", "metadata": {"source_index": 120}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456 7890') == '***-***-7890'", "case_id": "case_0122", "metadata": {"source_index": 121}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890, 123-456-7891, 123-456-7892') == '+********************-***-***-7892'", "case_id": "case_0123", "metadata": {"source_index": 122}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='alice+bob.cathy@leetcode.com') == 'a*****y@leetcode.com'", "case_id": "case_0124", "metadata": {"source_index": 123}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='001 415 796 2345') == '+***-***-***-2345'", "case_id": "case_0125", "metadata": {"source_index": 124}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='aBCdE@fGh.iJk') == 'a*****e@fgh.ijk'", "case_id": "case_0126", "metadata": {"source_index": 125}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user.name+tag+sorting@example.com') == 'u*****g@example.com'", "case_id": "case_0127", "metadata": {"source_index": 126}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+123-456-7890123') == '+***-***-***-0123'", "case_id": "case_0128", "metadata": {"source_index": 127}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890, 123-456-7891') == '+**********-***-***-7891'", "case_id": "case_0129", "metadata": {"source_index": 128}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='1234567890123456') == '+******-***-***-3456'", "case_id": "case_0130", "metadata": {"source_index": 129}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)456-789012') == '+**-***-***-9012'", "case_id": "case_0131", "metadata": {"source_index": 130}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++44 1234 567890') == '+**-***-***-7890'", "case_id": "case_0132", "metadata": {"source_index": 131}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='first.last@sub.domain.com') == 'f*****t@sub.domain.com'", "case_id": "case_0133", "metadata": {"source_index": 132}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='a.b.c@domain.com') == 'a*****c@domain.com'", "case_id": "case_0134", "metadata": {"source_index": 133}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(012)-34567890') == '+*-***-***-7890'", "case_id": "case_0135", "metadata": {"source_index": 134}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='firstname.lastname@sub.domain.co.uk') == 'f*****e@sub.domain.co.uk'", "case_id": "case_0136", "metadata": {"source_index": 135}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++44(0)1234 567890') == '+***-***-***-7890'", "case_id": "case_0137", "metadata": {"source_index": 136}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+49 1234 5678901') == '+***-***-***-8901'", "case_id": "case_0138", "metadata": {"source_index": 137}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+49-89-636-48018') == '+**-***-***-8018'", "case_id": "case_0139", "metadata": {"source_index": 138}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='john.doe@mywebsite.net') == 'j*****e@mywebsite.net'", "case_id": "case_0140", "metadata": {"source_index": 139}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='a@b.c') == 'a*****a@b.c'", "case_id": "case_0141", "metadata": {"source_index": 140}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)-456-78901') == '+*-***-***-8901'", "case_id": "case_0142", "metadata": {"source_index": 141}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='John.Doe123@example.co') == 'j*****3@example.co'", "case_id": "case_0143", "metadata": {"source_index": 142}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+44)1234567890') == '+**-***-***-7890'", "case_id": "case_0144", "metadata": {"source_index": 143}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+123 456 7890123') == '+***-***-***-0123'", "case_id": "case_0145", "metadata": {"source_index": 144}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='eMail@Company.com') == 'e*****l@company.com'", "case_id": "case_0146", "metadata": {"source_index": 145}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 (415) 796 2345') == '+*-***-***-2345'", "case_id": "case_0147", "metadata": {"source_index": 146}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Abc@xyz.co') == 'a*****c@xyz.co'", "case_id": "case_0148", "metadata": {"source_index": 147}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(+12) 123 456-7890 ext 1234') == '+******-***-***-1234'", "case_id": "case_0149", "metadata": {"source_index": 148}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890 (ext. 1234)') == '+****-***-***-1234'", "case_id": "case_0150", "metadata": {"source_index": 149}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Email@Subdomain.MyDomain.co.uk') == 'e*****l@subdomain.mydomain.co.uk'", "case_id": "case_0151", "metadata": {"source_index": 150}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='12345678901234') == '+****-***-***-1234'", "case_id": "case_0152", "metadata": {"source_index": 151}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@.com') == 'u*****r@.com'", "case_id": "case_0153", "metadata": {"source_index": 152}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='USER.NAME@DOMAIN.COM') == 'u*****e@domain.com'", "case_id": "case_0154", "metadata": {"source_index": 153}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123456789012345') == '+*****-***-***-2345'", "case_id": "case_0155", "metadata": {"source_index": 154}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='FirstName.LastName@sub.domain.com') == 'f*****e@sub.domain.com'", "case_id": "case_0156", "metadata": {"source_index": 155}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+86 123 4567 8901') == '+***-***-***-8901'", "case_id": "case_0157", "metadata": {"source_index": 156}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Foo@bar.com') == 'f*****o@bar.com'", "case_id": "case_0158", "metadata": {"source_index": 157}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob.Clarke@mydomain.org') == 'a*****e@mydomain.org'", "case_id": "case_0159", "metadata": {"source_index": 158}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob-Carol@domain.co.uk') == 'a*****l@domain.co.uk'", "case_id": "case_0160", "metadata": {"source_index": 159}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++++1-234-567-8901') == '+*-***-***-8901'", "case_id": "case_0161", "metadata": {"source_index": 160}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='FIRST.Last@domain.com') == 'f*****t@domain.com'", "case_id": "case_0162", "metadata": {"source_index": 161}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='user@sub.domain.com') == 'u*****r@sub.domain.com'", "case_id": "case_0163", "metadata": {"source_index": 162}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++44 1234567890') == '+**-***-***-7890'", "case_id": "case_0164", "metadata": {"source_index": 163}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob-Jones@company.org') == 'a*****s@company.org'", "case_id": "case_0165", "metadata": {"source_index": 164}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='001-123-456-7890') == '+***-***-***-7890'", "case_id": "case_0166", "metadata": {"source_index": 165}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+358101234567') == '+**-***-***-4567'", "case_id": "case_0167", "metadata": {"source_index": 166}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='987654321098765') == '+*****-***-***-8765'", "case_id": "case_0168", "metadata": {"source_index": 167}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)-456-7890') == '***-***-7890'", "case_id": "case_0169", "metadata": {"source_index": 168}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+49-123-456789-0') == '+**-***-***-7890'", "case_id": "case_0170", "metadata": {"source_index": 169}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='-123-456-7890') == '***-***-7890'", "case_id": "case_0171", "metadata": {"source_index": 170}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+44(0)1234-567890') == '+***-***-***-7890'", "case_id": "case_0172", "metadata": {"source_index": 171}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='9876543210123') == '+***-***-***-0123'", "case_id": "case_0173", "metadata": {"source_index": 172}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890 x1234') == '+****-***-***-1234'", "case_id": "case_0174", "metadata": {"source_index": 173}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='Alice.Bob-Carol@domain.co') == 'a*****l@domain.co'", "case_id": "case_0175", "metadata": {"source_index": 174}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='A.B.C.D.E.F.G.H@subdomain.example.com') == 'a*****h@subdomain.example.com'", "case_id": "case_0176", "metadata": {"source_index": 175}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890; 123-456-7891') == '+**********-***-***-7891'", "case_id": "case_0177", "metadata": {"source_index": 176}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='name@sub.sub.domain.com') == 'n*****e@sub.sub.domain.com'", "case_id": "case_0178", "metadata": {"source_index": 177}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)456-7890') == '***-***-7890'", "case_id": "case_0179", "metadata": {"source_index": 178}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890-1234') == '+****-***-***-1234'", "case_id": "case_0180", "metadata": {"source_index": 179}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123)456-7890-1234') == '+****-***-***-1234'", "case_id": "case_0181", "metadata": {"source_index": 180}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='valid.email@sub.domain.co.uk') == 'v*****l@sub.domain.co.uk'", "case_id": "case_0182", "metadata": {"source_index": 181}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='++1-234-567-8901') == '+*-***-***-8901'", "case_id": "case_0183", "metadata": {"source_index": 182}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='+1 (123) 456-7890') == '+*-***-***-7890'", "case_id": "case_0184", "metadata": {"source_index": 183}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='(123) 456-7890 ext 1234') == '+****-***-***-1234'", "case_id": "case_0185", "metadata": {"source_index": 184}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123456789012123') == '+*****-***-***-2123'", "case_id": "case_0186", "metadata": {"source_index": 185}, "task_id": "masking-personal-information"}
+{"assertion": "assert candidate(s='123-456-7890-1234') == '+****-***-***-1234'", "case_id": "case_0187", "metadata": {"source_index": 186}, "task_id": "masking-personal-information"}

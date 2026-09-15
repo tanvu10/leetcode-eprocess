@@ -1,0 +1,24 @@
+{
+  "case_count": 87,
+  "cases_path": "cases/reordered-power-of-2.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().reorderedPowerOf2",
+  "estimated_date": "2018-07-15 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "You are given an integer n. We reorder the digits in any order (including the original order) such that the leading digit is not zero.\nReturn true if and only if we can do this so that the resulting number is a power of two.\n\u00a0\nExample 1:\n\nInput: n = 1\nOutput: true\n\nExample 2:\n\nInput: n = 10\nOutput: false\n\n\u00a0\nConstraints:\n\n1 <= n <= 109\n\n",
+  "question_id": 869,
+  "reference_solution_path": "reference_solutions/reordered-power-of-2.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def reorderedPowerOf2(self, n: int) -> bool:\n        ",
+  "tags": [
+    "Hash Table",
+    "Math",
+    "Counting",
+    "Enumeration",
+    "Sorting"
+  ],
+  "task_id": "reordered-power-of-2"
+}

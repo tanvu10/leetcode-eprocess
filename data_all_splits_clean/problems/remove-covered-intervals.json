@@ -1,0 +1,21 @@
+{
+  "case_count": 111,
+  "cases_path": "cases/remove-covered-intervals.jsonl",
+  "difficulty": "Medium",
+  "entry_point": "Solution().removeCoveredIntervals",
+  "estimated_date": "2019-12-08 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given an array intervals where intervals[i] = [li, ri] represent the interval [li, ri), remove all intervals that are covered by another interval in the list.\nThe interval [a, b) is covered by the interval [c, d) if and only if c <= a and b <= d.\nReturn the number of remaining intervals.\n\u00a0\nExample 1:\n\nInput: intervals = [[1,4],[3,6],[2,8]]\nOutput: 2\nExplanation: Interval [3,6] is covered by [2,8], therefore it is removed.\n\nExample 2:\n\nInput: intervals = [[1,4],[2,3]]\nOutput: 1\n\n\u00a0\nConstraints:\n\n1 <= intervals.length <= 1000\nintervals[i].length == 2\n0 <= li < ri <= 105\nAll the given intervals are unique.\n\n",
+  "question_id": 1288,
+  "reference_solution_path": "reference_solutions/remove-covered-intervals.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def removeCoveredIntervals(self, intervals: List[List[int]]) -> int:\n        ",
+  "tags": [
+    "Array",
+    "Sorting"
+  ],
+  "task_id": "remove-covered-intervals"
+}

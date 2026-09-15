@@ -1,0 +1,22 @@
+{
+  "case_count": 161,
+  "cases_path": "cases/least-operators-to-express-number.jsonl",
+  "difficulty": "Hard",
+  "entry_point": "Solution().leastOpsExpressTarget",
+  "estimated_date": "2018-12-23 00:00:00",
+  "metadata": {
+    "hf_dataset": "newfacade/LeetCodeDataset",
+    "license": "apache-2.0"
+  },
+  "problem_description": "Given a single positive integer x, we will write an expression of the form x (op1) x (op2) x (op3) x ... where each operator op1, op2, etc. is either addition, subtraction, multiplication, or division (+, -, *, or /). For example, with x = 3, we might write 3 * 3 / 3 + 3 - 3 which is a value of 3.\nWhen writing such an expression, we adhere to the following conventions:\n\nThe division operator (/) returns rational numbers.\nThere are no parentheses placed anywhere.\nWe use the usual order of operations: multiplication and division happen before addition and subtraction.\nIt is not allowed to use the unary negation operator (-). For example, \"x - x\" is a valid expression as it only uses subtraction, but \"-x + x\" is not because it uses negation.\n\nWe would like to write an expression with the least number of operators such that the expression equals the given target. Return the least number of operators used.\n\u00a0\nExample 1:\n\nInput: x = 3, target = 19\nOutput: 5\nExplanation: 3 * 3 + 3 * 3 + 3 / 3.\nThe expression contains 5 operations.\n\nExample 2:\n\nInput: x = 5, target = 501\nOutput: 8\nExplanation: 5 * 5 * 5 * 5 - 5 * 5 * 5 + 5 / 5.\nThe expression contains 8 operations.\n\nExample 3:\n\nInput: x = 100, target = 100000000\nOutput: 3\nExplanation: 100 * 100 * 100 * 100.\nThe expression contains 3 operations.\n\n\u00a0\nConstraints:\n\n2 <= x <= 100\n1 <= target <= 2 * 108\n\n",
+  "question_id": 964,
+  "reference_solution_path": "reference_solutions/least-operators-to-express-number.py",
+  "source_split": "train",
+  "starter_code": "class Solution:\n    def leastOpsExpressTarget(self, x: int, target: int) -> int:\n        ",
+  "tags": [
+    "Memoization",
+    "Math",
+    "Dynamic Programming"
+  ],
+  "task_id": "least-operators-to-express-number"
+}
