@@ -1,0 +1,883 @@
+---
+title: "LeetCode E-Process Final Benchmark Analysis"
+author: "Vu Huynh"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+params:
+  project_root: "../.."
+  runs_root: "outputs/runs"
+  run_labels:
+    - "final_gpt5_nano_medium_all_clean"
+    - "final_gpt5_nano_hard_all_clean"
+  bootstrap_reps: 2000
+  bootstrap_seed: 20260913
+  theory_reps: 10000
+  include_partial_runs: false
+  expected_medium_tasks: 1210
+  expected_hard_tasks: 567
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 9,
+  fig.height = 5
+)
+```
+
+## Purpose
+
+This report compares the empirical behavior of the three benchmark arms:
+
+- `one_shot`: first model answer, audited directly.
+- `repair_fixed`: repair/search candidate, then fixed-sample certification.
+- `repair_eprocess`: same repair/search candidate, then anytime e-process certification.
+
+It also compares the empirical certification behavior against the theoretical design:
+
+- target good-candidate failure rate: `q1 = 0.10`;
+- bad-candidate null boundary: `q0 = 0.30`;
+- per-task certification level: `alpha = 0.10`;
+- e-BH across tasks for a final selected set.
+
+## Packages
+
+```{r packages}
+required_packages <- c("dplyr", "ggplot2", "readr", "stringr", "tidyr", "purrr", "scales", "knitr")
+
+missing_packages <- required_packages[!vapply(required_packages, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_packages) > 0) {
+  stop(
+    "Missing required R packages: ",
+    paste(missing_packages, collapse = ", "),
+    "\nInstall them first, for example: install.packages(c(",
+    paste(sprintf('\"%s\"', missing_packages), collapse = ", "),
+    "))"
+  )
+}
+
+library(dplyr)
+library(ggplot2)
+library(readr)
+library(stringr)
+library(tidyr)
+library(purrr)
+library(scales)
+library(knitr)
+
+`%||%` <- function(x, y) {
+  if (is.null(x) || length(x) == 0) y else x
+}
+```
+
+## Locate available runs
+
+The report is designed to work while the benchmark is still in progress. If the Hard run is not available yet, it will analyze Medium only. Re-knit the same file after Hard finishes.
+
+```{r locate-runs}
+candidate_roots <- unique(c(params$project_root, ".", "../.."))
+candidate_roots <- normalizePath(candidate_roots, mustWork = FALSE)
+is_repo_root <- file.exists(file.path(candidate_roots, "configs", "gpt5_nano_all_splits_clean.yaml")) |
+  dir.exists(file.path(candidate_roots, "outputs", "runs"))
+project_root <- candidate_roots[which(is_repo_root)[1]]
+if (is.na(project_root)) {
+  stop("Could not infer project root. Set params$project_root to /Users/vuh/Documents/leetcode-eprocess.")
+}
+runs_root_param <- params$runs_root
+runs_root <- if (str_detect(runs_root_param, "^(/|[A-Za-z]:)")) {
+  normalizePath(runs_root_param, mustWork = FALSE)
+} else {
+  normalizePath(file.path(project_root, runs_root_param), mustWork = FALSE)
+}
+requested_run_labels <- unlist(params$run_labels)
+
+run_dirs <- tibble(
+  run_label = requested_run_labels,
+  run_dir = file.path(runs_root, requested_run_labels)
+) %>%
+  mutate(
+    task_results_path = file.path(run_dir, "task_arm_seed_results.csv"),
+    ebh_results_path = file.path(run_dir, "eprocess_ebh_results.csv"),
+    has_task_results = file.exists(task_results_path),
+    has_ebh_results = file.exists(ebh_results_path)
+  )
+
+available_runs <- run_dirs %>%
+  filter(has_task_results)
+
+if (nrow(available_runs) == 0) {
+  stop("No requested run folders with task_arm_seed_results.csv were found.")
+}
+
+run_dirs %>%
+  select(run_label, has_task_results, has_ebh_results, run_dir) %>%
+  kable()
+```
+
+## Load task-level and e-BH results
+
+```{r load-results}
+parse_bool <- function(x) {
+  case_when(
+    is.logical(x) ~ x,
+    is.na(x) ~ NA,
+    str_to_lower(as.character(x)) == "true" ~ TRUE,
+    str_to_lower(as.character(x)) == "false" ~ FALSE,
+    TRUE ~ NA
+  )
+}
+
+read_task_results <- function(path, run_label) {
+  read_csv(path, show_col_types = FALSE) %>%
+    mutate(
+      run_label = run_label,
+      certificate_decision = parse_bool(certificate_decision),
+      status = as.character(status),
+      difficulty = case_when(
+        !is.na(difficulty) ~ as.character(difficulty),
+        str_detect(str_to_lower(run_label), "medium") ~ "Medium",
+        str_detect(str_to_lower(run_label), "hard") ~ "Hard",
+        TRUE ~ as.character(difficulty)
+      ),
+      arm = as.character(arm)
+    )
+}
+
+read_ebh_results <- function(path, run_label) {
+  if (!file.exists(path)) {
+    return(tibble())
+  }
+  read_csv(path, show_col_types = FALSE) %>%
+    mutate(
+      run_label = run_label,
+      certificate_decision = parse_bool(certificate_decision),
+      ebh_eligible = parse_bool(ebh_eligible),
+      ebh_selected = parse_bool(ebh_selected),
+      status = as.character(status),
+      difficulty = case_when(
+        !is.na(difficulty) ~ as.character(difficulty),
+        str_detect(str_to_lower(run_label), "medium") ~ "Medium",
+        str_detect(str_to_lower(run_label), "hard") ~ "Hard",
+        TRUE ~ as.character(difficulty)
+      ),
+      arm = as.character(arm)
+    )
+}
+
+task_results <- available_runs %>%
+  mutate(data = map2(task_results_path, run_label, read_task_results)) %>%
+  select(data) %>%
+  unnest(data)
+
+ebh_results <- available_runs %>%
+  filter(has_ebh_results) %>%
+  mutate(data = map2(ebh_results_path, run_label, read_ebh_results)) %>%
+  select(data) %>%
+  unnest(data)
+
+run_completeness <- task_results %>%
+  distinct(run_label, difficulty, task_id) %>%
+  count(run_label, difficulty, name = "observed_tasks") %>%
+  mutate(
+    expected_medium_tasks = as.numeric(params$expected_medium_tasks %||% 1210),
+    expected_hard_tasks = as.numeric(params$expected_hard_tasks %||% 567),
+    expected_tasks = case_when(
+      difficulty == "Medium" ~ expected_medium_tasks,
+      difficulty == "Hard" ~ expected_hard_tasks,
+      TRUE ~ NA_real_
+    ),
+    is_complete = is.na(expected_tasks) | observed_tasks >= expected_tasks
+  ) %>%
+  select(-expected_medium_tasks, -expected_hard_tasks) %>%
+  ungroup()
+
+if (!isTRUE(params$include_partial_runs %||% FALSE)) {
+  complete_keys <- run_completeness %>%
+    filter(is_complete) %>%
+    select(run_label, difficulty)
+  task_results <- task_results %>% semi_join(complete_keys, by = c("run_label", "difficulty"))
+  ebh_results <- ebh_results %>% semi_join(complete_keys, by = c("run_label", "difficulty"))
+}
+
+if (nrow(task_results) == 0) {
+  stop("No complete runs were found. Set params$include_partial_runs = true to analyze partial runs.")
+}
+
+run_completeness %>%
+  mutate(included = is_complete | isTRUE(params$include_partial_runs %||% FALSE)) %>%
+  kable()
+
+task_results %>%
+  count(run_label, difficulty, arm, status) %>%
+  arrange(run_label, arm, status) %>%
+  kable()
+```
+
+## Completion and error summary
+
+```{r completion-summary}
+task_status <- task_results %>%
+  group_by(run_label, difficulty, task_id) %>%
+  summarise(
+    task_status = if_else(any(status == "error"), "error", "ok"),
+    .groups = "drop"
+  )
+
+completion_summary <- task_status %>%
+  count(run_label, difficulty, task_status) %>%
+  group_by(run_label, difficulty) %>%
+  mutate(
+    total_tasks = sum(n),
+    share = n / total_tasks
+  ) %>%
+  ungroup()
+
+completion_summary %>%
+  mutate(share = percent(share, accuracy = 0.1)) %>%
+  kable()
+```
+
+```{r error-table}
+error_tasks <- task_results %>%
+  filter(status == "error") %>%
+  group_by(run_label, difficulty, task_id) %>%
+  summarise(
+    error_type = first(error_type),
+    error = first(error),
+    .groups = "drop"
+  ) %>%
+  arrange(run_label, difficulty, task_id)
+
+error_tasks %>%
+  mutate(error = str_trunc(error, 180)) %>%
+  kable()
+```
+
+## Main empirical metrics
+
+Definitions:
+
+- Pooled audit pass rate pools all audit test cases in the group:
+  \[
+  1 - \frac{\sum_i \text{audit failures}_i}{\sum_i \text{audit total}_i}.
+  \]
+- Macro audit pass rate averages task pass rates equally:
+  \[
+  \frac{1}{n}\sum_i (1 - \text{audit fail rate}_i).
+  \]
+- Certified audit pass rate uses only tasks whose certification decision was `TRUE`.
+
+```{r metric-functions}
+safe_divide <- function(x, y) {
+  if_else(y > 0, x / y, NA_real_)
+}
+
+summarise_arm_metrics <- function(data) {
+  data %>%
+    filter(status == "ok") %>%
+    group_by(run_label, difficulty, arm) %>%
+    summarise(
+      tasks = n(),
+      audit_failures = sum(audit_failures, na.rm = TRUE),
+      audit_total = sum(audit_total, na.rm = TRUE),
+      pooled_audit_fail_rate = safe_divide(audit_failures, audit_total),
+      pooled_audit_pass_rate = 1 - pooled_audit_fail_rate,
+      macro_audit_pass_rate = mean(1 - audit_fail_rate, na.rm = TRUE),
+      certified_tasks = sum(certificate_decision == TRUE, na.rm = TRUE),
+      certification_rate = certified_tasks / tasks,
+      certified_audit_failures = sum(audit_failures[certificate_decision == TRUE], na.rm = TRUE),
+      certified_audit_total = sum(audit_total[certificate_decision == TRUE], na.rm = TRUE),
+      certified_pooled_audit_fail_rate = safe_divide(certified_audit_failures, certified_audit_total),
+      certified_pooled_audit_pass_rate = 1 - certified_pooled_audit_fail_rate,
+      certified_macro_audit_pass_rate = mean(1 - audit_fail_rate[certificate_decision == TRUE], na.rm = TRUE),
+      avg_certification_draws = mean(certification_draws, na.rm = TRUE),
+      total_certification_draws = sum(certification_draws, na.rm = TRUE),
+      model_calls = sum(model_calls, na.rm = TRUE),
+      tokens = sum(tokens, na.rm = TRUE),
+      .groups = "drop"
+    )
+}
+
+arm_metrics_by_run <- summarise_arm_metrics(task_results)
+
+arm_metrics_combined <- task_results %>%
+  mutate(run_label = "combined_available_runs") %>%
+  summarise_arm_metrics()
+```
+
+```{r arm-metrics-table}
+arm_metrics_by_run %>%
+  bind_rows(arm_metrics_combined) %>%
+  mutate(
+    pooled_audit_pass_rate = percent(pooled_audit_pass_rate, accuracy = 0.1),
+    macro_audit_pass_rate = percent(macro_audit_pass_rate, accuracy = 0.1),
+    certification_rate = if_else(is.nan(certification_rate), NA_real_, certification_rate),
+    certification_rate = percent(certification_rate, accuracy = 0.1),
+    certified_pooled_audit_pass_rate = percent(certified_pooled_audit_pass_rate, accuracy = 0.1),
+    certified_macro_audit_pass_rate = percent(certified_macro_audit_pass_rate, accuracy = 0.1),
+    avg_certification_draws = round(avg_certification_draws, 2)
+  ) %>%
+  select(
+    run_label, difficulty, arm, tasks,
+    pooled_audit_pass_rate, macro_audit_pass_rate,
+    certified_tasks, certification_rate,
+    certified_pooled_audit_pass_rate, certified_macro_audit_pass_rate,
+    avg_certification_draws, total_certification_draws
+  ) %>%
+  kable()
+```
+
+## Plot: audit pass rate by arm
+
+```{r plot-audit-pass-by-arm}
+arm_metrics_by_run %>%
+  ggplot(aes(x = arm, y = pooled_audit_pass_rate, fill = arm)) +
+  geom_col(width = 0.7) +
+  geom_hline(yintercept = 0.90, linetype = "dashed", color = "gray35") +
+  facet_wrap(~ difficulty) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = "Pooled held-out audit pass rate by arm",
+    subtitle = "Dashed line marks the 90% design target corresponding to q1 = 0.10 failure.",
+    x = NULL,
+    y = "Audit pass rate"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+## Plot: repair gain versus one-shot
+
+```{r plot-repair-gain}
+repair_gain <- task_results %>%
+  filter(status == "ok", arm %in% c("one_shot", "repair_eprocess")) %>%
+  select(run_label, difficulty, task_id, arm, audit_fail_rate) %>%
+  pivot_wider(names_from = arm, values_from = audit_fail_rate) %>%
+  mutate(
+    gain_pass_rate_points = 100 * (one_shot - repair_eprocess)
+  )
+
+repair_gain %>%
+  ggplot(aes(x = gain_pass_rate_points)) +
+  geom_histogram(bins = 50, fill = "#4477AA", color = "white") +
+  geom_vline(xintercept = 0, linetype = "dashed") +
+  facet_wrap(~ difficulty, scales = "free_y") +
+  labs(
+    title = "Task-level repair gain over one-shot",
+    subtitle = "Positive values mean repair/search reduced audit failure rate.",
+    x = "Pass-rate gain, percentage points",
+    y = "Number of tasks"
+  ) +
+  theme_minimal()
+```
+
+## Certification and draw savings
+
+```{r draw-savings-table}
+draw_savings <- task_results %>%
+  filter(status == "ok", arm %in% c("repair_fixed", "repair_eprocess")) %>%
+  group_by(run_label, difficulty, arm) %>%
+  summarise(
+    tasks = n(),
+    avg_draws = mean(certification_draws, na.rm = TRUE),
+    total_draws = sum(certification_draws, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  group_by(run_label, difficulty) %>%
+  mutate(
+    fixed_draws_reference = total_draws[arm == "repair_fixed"],
+    draw_saving_vs_fixed = 1 - total_draws / fixed_draws_reference
+  ) %>%
+  ungroup()
+
+draw_savings %>%
+  mutate(
+    avg_draws = round(avg_draws, 2),
+    draw_saving_vs_fixed = percent(draw_saving_vs_fixed, accuracy = 0.1)
+  ) %>%
+  kable()
+```
+
+```{r plot-draw-distribution}
+task_results %>%
+  filter(status == "ok", arm == "repair_eprocess") %>%
+  mutate(certification_draws = factor(certification_draws)) %>%
+  ggplot(aes(x = certification_draws, fill = certification_stop_reason)) +
+  geom_bar() +
+  facet_wrap(~ difficulty, scales = "free_y") +
+  labs(
+    title = "E-process certification draw distribution",
+    x = "Certification draws used",
+    y = "Number of tasks",
+    fill = "Stop reason"
+  ) +
+  theme_minimal()
+```
+
+## e-BH selected set
+
+```{r ebh-summary}
+ebh_summary <- ebh_results %>%
+  filter(status == "ok") %>%
+  group_by(run_label, difficulty) %>%
+  summarise(
+    eligible = sum(ebh_eligible == TRUE, na.rm = TRUE),
+    raw_nominal_certificates = sum(certificate_decision == TRUE, na.rm = TRUE),
+    ebh_selected = sum(ebh_selected == TRUE, na.rm = TRUE),
+    ebh_audit_failures = sum(audit_failures[ebh_selected == TRUE], na.rm = TRUE),
+    ebh_audit_total = sum(audit_total[ebh_selected == TRUE], na.rm = TRUE),
+    ebh_pooled_audit_fail_rate = safe_divide(ebh_audit_failures, ebh_audit_total),
+    ebh_pooled_audit_pass_rate = 1 - ebh_pooled_audit_fail_rate,
+    high_audit_fail_ge_10 = sum((ebh_selected == TRUE) & audit_fail_rate >= 0.10, na.rm = TRUE),
+    high_audit_fail_ge_20 = sum((ebh_selected == TRUE) & audit_fail_rate >= 0.20, na.rm = TRUE),
+    high_audit_fail_ge_30 = sum((ebh_selected == TRUE) & audit_fail_rate >= 0.30, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+ebh_summary %>%
+  mutate(
+    ebh_pooled_audit_pass_rate = percent(ebh_pooled_audit_pass_rate, accuracy = 0.1),
+    ebh_pooled_audit_fail_rate = percent(ebh_pooled_audit_fail_rate, accuracy = 0.1)
+  ) %>%
+  kable()
+```
+
+```{r plot-ebh-rank}
+ebh_results %>%
+  filter(status == "ok", ebh_eligible %in% TRUE) %>%
+  ggplot(aes(x = ebh_rank)) +
+  geom_line(aes(y = final_e_value, color = "Observed e-value")) +
+  geom_line(aes(y = ebh_e_threshold_at_rank, color = "e-BH threshold")) +
+  geom_point(data = ~ filter(.x, ebh_selected %in% TRUE), aes(y = final_e_value), size = 0.8, alpha = 0.7) +
+  facet_wrap(~ difficulty, scales = "free") +
+  scale_y_log10() +
+  labs(
+    title = "e-BH ranking: observed e-values versus selection threshold",
+    x = "Rank by e-value",
+    y = "E-value / threshold, log10 scale",
+    color = NULL
+  ) +
+  theme_minimal()
+```
+
+## Audit failure distribution and theoretical reference lines
+
+```{r plot-audit-failure-distribution}
+task_results %>%
+  filter(status == "ok", arm == "repair_eprocess") %>%
+  mutate(certified = if_else(certificate_decision %in% TRUE, "certified", "not certified")) %>%
+  ggplot(aes(x = audit_fail_rate, fill = certified)) +
+  geom_histogram(bins = 50, alpha = 0.75, position = "identity") +
+  geom_vline(xintercept = 0.10, linetype = "dashed", color = "#228833", linewidth = 0.9) +
+  geom_vline(xintercept = 0.30, linetype = "dashed", color = "#CC3311", linewidth = 0.9) +
+  facet_wrap(~ difficulty, scales = "free_y") +
+  scale_x_continuous(labels = percent_format()) +
+  labs(
+    title = "Audit failure rates for repaired candidates",
+    subtitle = "Green line: q1 = 10% target failure. Red line: q0 = 30% bad-candidate boundary.",
+    x = "Held-out audit failure rate",
+    y = "Number of tasks",
+    fill = NULL
+  ) +
+  theme_minimal()
+```
+
+## Theoretical certification simulation
+
+This chunk simulates the certification rules under independent Bernoulli failures with true failure probability `p`.
+
+Interpretation:
+
+- For `p >= q0 = 0.30`, certification is a false certificate under the bad-candidate null.
+- For `p = q1 = 0.10`, certification probability is power near the design target.
+- Average draws shows how much early stopping saves.
+
+```{r theoretical-simulation-functions}
+q0 <- 0.30
+q1 <- 0.10
+alpha <- 0.10
+batch_size <- 16
+max_rounds <- 3
+max_draws <- batch_size * max_rounds
+
+log_lr_batch <- function(z_fail, m = batch_size, q0 = 0.30, q1 = 0.10) {
+  z_fail * (log(q1) - log(q0)) +
+    (m - z_fail) * (log1p(-q1) - log1p(-q0))
+}
+
+simulate_eprocess_certification <- function(p, reps = 20000) {
+  certified <- logical(reps)
+  draws_used <- integer(reps)
+  failures <- integer(reps)
+  for (i in seq_len(reps)) {
+    log_e <- 0
+    total_failures <- 0
+    total_draws <- 0
+    crossed <- FALSE
+    for (round_index in seq_len(max_rounds)) {
+      z <- rbinom(1, batch_size, p)
+      total_failures <- total_failures + z
+      total_draws <- total_draws + batch_size
+      log_e <- log_e + log_lr_batch(z)
+      if (log_e >= log(1 / alpha)) {
+        crossed <- TRUE
+        break
+      }
+    }
+    certified[i] <- crossed
+    draws_used[i] <- total_draws
+    failures[i] <- total_failures
+  }
+  tibble(
+    p = p,
+    method = "e-process",
+    certification_probability = mean(certified),
+    avg_draws = mean(draws_used),
+    avg_failures = mean(failures)
+  )
+}
+
+simulate_fixed_certification <- function(p, reps = 20000) {
+  failures <- rbinom(reps, max_draws, p)
+  p_values <- pbinom(failures, size = max_draws, prob = q0)
+  certified <- p_values <= alpha
+  tibble(
+    p = p,
+    method = "fixed sample",
+    certification_probability = mean(certified),
+    avg_draws = max_draws,
+    avg_failures = mean(failures)
+  )
+}
+```
+
+```{r theoretical-simulation-run}
+set.seed(20260913)
+
+p_grid <- seq(0, 0.50, by = 0.01)
+
+theoretical_sim <- map_dfr(
+  p_grid,
+  ~ bind_rows(
+    simulate_eprocess_certification(.x, reps = params$theory_reps),
+    simulate_fixed_certification(.x, reps = params$theory_reps)
+  )
+)
+
+theoretical_sim %>%
+  filter(p %in% c(0.10, 0.30)) %>%
+  mutate(
+    certification_probability = percent(certification_probability, accuracy = 0.1),
+    avg_draws = round(avg_draws, 2)
+  ) %>%
+  kable()
+```
+
+```{r plot-theoretical-certification}
+theoretical_sim %>%
+  ggplot(aes(x = p, y = certification_probability, color = method)) +
+  geom_line(linewidth = 1) +
+  geom_vline(xintercept = q1, linetype = "dashed", color = "#228833") +
+  geom_vline(xintercept = q0, linetype = "dashed", color = "#CC3311") +
+  scale_x_continuous(labels = percent_format()) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = "Theoretical certification probability under Bernoulli failures",
+    subtitle = "Green: q1 = 10%. Red: q0 = 30%.",
+    x = "True failure probability p",
+    y = "Certification probability",
+    color = NULL
+  ) +
+  theme_minimal()
+```
+
+```{r plot-theoretical-draws}
+theoretical_sim %>%
+  filter(method == "e-process") %>%
+  ggplot(aes(x = p, y = avg_draws)) +
+  geom_line(linewidth = 1, color = "#4477AA") +
+  geom_hline(yintercept = max_draws, linetype = "dashed") +
+  geom_vline(xintercept = q1, linetype = "dashed", color = "#228833") +
+  geom_vline(xintercept = q0, linetype = "dashed", color = "#CC3311") +
+  scale_x_continuous(labels = percent_format()) +
+  labs(
+    title = "Theoretical average certification draws for e-process",
+    subtitle = "Dashed horizontal line is fixed-sample cost: 48 draws.",
+    x = "True failure probability p",
+    y = "Average draws"
+  ) +
+  theme_minimal()
+```
+
+## Empirical certification rate versus theoretical curve
+
+This compares empirical certification decisions to the theoretical curve by using audit failure rate as a noisy proxy for the true failure probability. This is not a formal proof, but it is a useful calibration check.
+
+```{r empirical-vs-theoretical}
+empirical_by_audit_bin <- task_results %>%
+  filter(status == "ok", arm == "repair_eprocess", !is.na(audit_fail_rate)) %>%
+  mutate(
+    audit_bin = cut(
+      audit_fail_rate,
+      breaks = seq(0, 0.50, by = 0.05),
+      include.lowest = TRUE,
+      right = FALSE
+    ),
+    audit_bin_mid = as.numeric(str_extract(as.character(audit_bin), "(?<=\\[|\\()\\d+\\.?\\d*")) + 0.025
+  ) %>%
+  filter(!is.na(audit_bin)) %>%
+  group_by(difficulty, audit_bin, audit_bin_mid) %>%
+  summarise(
+    tasks = n(),
+    empirical_certification_rate = mean(certificate_decision %in% TRUE, na.rm = TRUE),
+    avg_audit_fail_rate = mean(audit_fail_rate, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+smooth_empirical_bins <- function(data) {
+  if (nrow(data) < 4 || length(unique(data$empirical_certification_rate)) < 2) {
+    return(tibble())
+  }
+  fit <- loess(
+    empirical_certification_rate ~ avg_audit_fail_rate,
+    data = data,
+    weights = pmax(tasks, 1),
+    span = 0.85,
+    degree = 1,
+    control = loess.control(surface = "direct")
+  )
+  grid <- tibble(
+    avg_audit_fail_rate = seq(min(data$avg_audit_fail_rate), max(data$avg_audit_fail_rate), length.out = 200)
+  )
+  grid %>%
+    mutate(
+      smoothed_empirical_certification_rate = pmin(pmax(predict(fit, newdata = grid), 0), 1)
+    )
+}
+
+empirical_smooth <- empirical_by_audit_bin %>%
+  group_by(difficulty) %>%
+  group_modify(~ smooth_empirical_bins(.x)) %>%
+  ungroup()
+
+theoretical_eprocess <- theoretical_sim %>%
+  filter(method == "e-process")
+
+ggplot() +
+  geom_line(
+    data = theoretical_eprocess,
+    aes(x = p, y = certification_probability, color = "theoretical e-process"),
+    linewidth = 1
+  ) +
+  geom_point(
+    data = empirical_by_audit_bin,
+    aes(x = avg_audit_fail_rate, y = empirical_certification_rate, size = tasks, color = "empirical binned tasks"),
+    alpha = 0.8
+  ) +
+  geom_line(
+    data = empirical_smooth,
+    aes(x = avg_audit_fail_rate, y = smoothed_empirical_certification_rate, color = "smoothed empirical trend"),
+    linewidth = 1.1,
+    linetype = "longdash"
+  ) +
+  geom_vline(xintercept = q1, linetype = "dashed", color = "#228833") +
+  geom_vline(xintercept = q0, linetype = "dashed", color = "#CC3311") +
+  facet_wrap(~ difficulty) +
+  scale_x_continuous(labels = percent_format(), limits = c(0, 0.50)) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = "Empirical certification versus theoretical e-process curve",
+    subtitle = "Empirical x-axis uses held-out audit failure rate as a noisy proxy for true p.",
+    x = "Failure probability / audit failure rate",
+    y = "Certification probability",
+    color = NULL,
+    size = "Tasks"
+  ) +
+  theme_minimal()
+```
+
+```{r empirical-vs-theoretical-table}
+empirical_by_audit_bin %>%
+  mutate(
+    avg_audit_fail_rate = percent(avg_audit_fail_rate, accuracy = 0.1),
+    empirical_certification_rate = percent(empirical_certification_rate, accuracy = 0.1)
+  ) %>%
+  select(difficulty, audit_bin, tasks, avg_audit_fail_rate, empirical_certification_rate) %>%
+  kable()
+```
+
+## Bootstrap uncertainty over tasks
+
+This bootstrap resamples tasks with replacement. It captures uncertainty from task composition, not model stochasticity from rerunning the same task.
+
+```{r bootstrap-functions}
+bootstrap_once <- function(data) {
+  task_ids <- unique(data$task_id)
+  sampled_tasks <- sample(task_ids, size = length(task_ids), replace = TRUE)
+  boot_data <- map_dfr(sampled_tasks, ~ filter(data, task_id == .x))
+  
+  one_shot <- boot_data %>% filter(arm == "one_shot", status == "ok")
+  repaired <- boot_data %>% filter(arm == "repair_eprocess", status == "ok")
+  certified <- repaired %>% filter(certificate_decision %in% TRUE)
+  
+  tibble(
+    one_shot_pass_rate = 1 - sum(one_shot$audit_failures, na.rm = TRUE) / sum(one_shot$audit_total, na.rm = TRUE),
+    repaired_pass_rate = 1 - sum(repaired$audit_failures, na.rm = TRUE) / sum(repaired$audit_total, na.rm = TRUE),
+    certified_pass_rate = 1 - sum(certified$audit_failures, na.rm = TRUE) / sum(certified$audit_total, na.rm = TRUE),
+    certification_rate = nrow(certified) / nrow(repaired),
+    avg_eprocess_draws = mean(repaired$certification_draws, na.rm = TRUE),
+    draw_saving_vs_fixed = 1 - mean(repaired$certification_draws, na.rm = TRUE) / max_draws
+  )
+}
+
+bootstrap_ci <- function(x) {
+  tibble(
+    estimate = mean(x, na.rm = TRUE),
+    ci_low = quantile(x, 0.025, na.rm = TRUE),
+    ci_high = quantile(x, 0.975, na.rm = TRUE)
+  )
+}
+```
+
+```{r bootstrap-run}
+set.seed(params$bootstrap_seed)
+
+bootstrap_input <- task_results %>%
+  filter(status == "ok") %>%
+  group_by(run_label, difficulty, task_id) %>%
+  filter(all(c("one_shot", "repair_eprocess") %in% arm)) %>%
+  ungroup()
+
+bootstrap_results <- bootstrap_input %>%
+  group_split(difficulty) %>%
+  map_dfr(function(data) {
+    difficulty_value <- unique(data$difficulty)
+    map_dfr(seq_len(params$bootstrap_reps), ~ bootstrap_once(data)) %>%
+      mutate(difficulty = difficulty_value)
+  })
+
+bootstrap_summary <- bootstrap_results %>%
+  pivot_longer(
+    cols = -difficulty,
+    names_to = "metric",
+    values_to = "value"
+  ) %>%
+  group_by(difficulty, metric) %>%
+  summarise(bootstrap_ci(value), .groups = "drop")
+
+bootstrap_summary %>%
+  mutate(
+    estimate = if_else(str_detect(metric, "draws"), estimate, 100 * estimate),
+    ci_low = if_else(str_detect(metric, "draws"), ci_low, 100 * ci_low),
+    ci_high = if_else(str_detect(metric, "draws"), ci_high, 100 * ci_high),
+    across(c(estimate, ci_low, ci_high), ~ round(.x, 2))
+  ) %>%
+  kable()
+```
+
+```{r plot-bootstrap-ci}
+bootstrap_summary %>%
+  filter(metric %in% c("one_shot_pass_rate", "repaired_pass_rate", "certified_pass_rate", "certification_rate", "draw_saving_vs_fixed")) %>%
+  mutate(
+    metric = recode(
+      metric,
+      one_shot_pass_rate = "One-shot pass",
+      repaired_pass_rate = "Repaired pass",
+      certified_pass_rate = "Certified pass",
+      certification_rate = "Certification rate",
+      draw_saving_vs_fixed = "Draw saving"
+    )
+  ) %>%
+  ggplot(aes(x = metric, y = estimate, ymin = ci_low, ymax = ci_high)) +
+  geom_pointrange(color = "#4477AA") +
+  facet_wrap(~ difficulty) +
+  scale_y_continuous(labels = percent_format(), limits = c(0, 1)) +
+  labs(
+    title = "Task-bootstrap uncertainty intervals",
+    x = NULL,
+    y = "Estimate with 95% bootstrap interval"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+## Suspicious certified tasks
+
+These are certified/e-BH-selected tasks whose audit failure rate is high. They are the most useful cases to inspect manually.
+
+```{r suspicious-certified}
+suspicious_certified <- ebh_results %>%
+  filter(status == "ok", ebh_selected %in% TRUE) %>%
+  arrange(desc(audit_fail_rate)) %>%
+  mutate(
+    audit_fail_rate = percent(audit_fail_rate, accuracy = 0.1),
+    final_e_value = round(final_e_value, 3)
+  ) %>%
+  select(
+    run_label, difficulty, task_id,
+    audit_failures, audit_total, audit_fail_rate,
+    final_e_value, ebh_rank
+  )
+
+suspicious_certified %>%
+  head(30) %>%
+  kable()
+```
+
+## API robustness diagnostics
+
+This chunk reads `attempts.jsonl` files when available and reports retry / JSON-repair usage. It is optional because it depends on saved attempt metadata.
+
+```{r attempts-diagnostics}
+read_attempts_for_run <- function(run_dir, run_label) {
+  attempt_files <- list.files(run_dir, pattern = "attempts\\.jsonl$", recursive = TRUE, full.names = TRUE)
+  if (length(attempt_files) == 0) {
+    return(tibble())
+  }
+  map_dfr(attempt_files, function(path) {
+    lines <- readLines(path, warn = FALSE)
+    parsed <- purrr::map(lines[nzchar(lines)], jsonlite::fromJSON, simplifyVector = FALSE)
+    tibble(
+      run_label = run_label,
+      path = path,
+      task_id = map_chr(parsed, ~ .x$task_id %||% NA_character_),
+      attempt_id = map_chr(parsed, ~ .x$attempt_id %||% NA_character_),
+      openai_retry_count = map_dbl(parsed, ~ .x$metadata$openai_retry_count %||% 0),
+      recovered_from_malformed_json = map_lgl(parsed, ~ .x$metadata$recovered_from_malformed_json %||% FALSE)
+    )
+  })
+}
+
+if (!requireNamespace("jsonlite", quietly = TRUE)) {
+  attempts_diagnostics <- tibble(note = "Install jsonlite to read attempts.jsonl diagnostics.")
+  attempts_diagnostics %>% kable()
+} else {
+  attempts_data <- available_runs %>%
+    mutate(data = map2(run_dir, run_label, read_attempts_for_run)) %>%
+    select(data) %>%
+    unnest(data)
+  
+  attempts_data %>%
+    summarise(
+      attempts = n(),
+      retried_attempts = sum(openai_retry_count > 0, na.rm = TRUE),
+      recovered_json_attempts = sum(recovered_from_malformed_json, na.rm = TRUE),
+      max_retry_count = max(openai_retry_count, na.rm = TRUE)
+    ) %>%
+    kable()
+}
+```
+
+## Notes for interpretation
+
+- Audit cases are held out from search and certification. Audit pass rate is therefore the main empirical reliability metric.
+- The e-process certificate is a per-task sequential certificate against `H0: p >= q0 = 0.30`.
+- e-BH is the multi-task selection layer. The selected set is the set to describe as FDR-controlled.
+- The raw number of tasks crossing the per-task threshold should not be described as a globally 90%-reliable set unless the e-BH layer is also applied.
+- The bootstrap intervals above resample tasks. They do not measure model rerun stochasticity.

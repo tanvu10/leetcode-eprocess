@@ -1,0 +1,836 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+
+\title{Interpreting the LeetCode E-Process Benchmark}
+\author{Vu Huynh}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{What this report is trying to explain}
+
+This project is not only asking whether a language model can solve LeetCode problems.
+
+The deeper question is:
+
+\begin{quote}
+Can we tell which model-generated solutions are reliable enough to trust?
+\end{quote}
+
+That is why the e-process matters. It gives a statistical rule for turning sampled test outcomes into a certification decision.
+
+The important distinction is:
+
+\begin{itemize}
+    \item Repair/search improves candidate solutions.
+    \item E-process certification decides which improved solutions are safe enough to accept.
+\end{itemize}
+
+The benchmark now has final results for both Medium and Hard tasks.
+
+\section{Executive summary}
+
+The main result is strong.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Medium & Hard & Combined \\
+\midrule
+Tasks requested & 1210 & 567 & 1777 \\
+Completed tasks & 1185 & 532 & 1717 \\
+Task-level errors & 25 & 35 & 60 \\
+One-shot audit pass rate & 83.3\% & 73.2\% & 80.1\% \\
+Repaired audit pass rate & 91.9\% & 85.5\% & 89.9\% \\
+E-process certified tasks & 1030 & 409 & 1439 \\
+E-process certification rate & 86.9\% & 76.9\% & 83.8\% \\
+Certified/e-BH audit pass rate & 99.0\% & 98.4\% & 98.8\% \\
+Average e-process draws & 20.7 & 24.0 & 21.7 \\
+Draw saving versus fixed 48 draws & 56.9\% & 50.0\% & 54.8\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The simple interpretation is:
+
+\begin{quote}
+Hard tasks are genuinely harder, but the e-process still filters the accepted set very well.
+\end{quote}
+
+One-shot performance drops substantially from Medium to Hard:
+
+\[
+83.3\% \quad \text{to} \quad 73.2\%.
+\]
+
+Repair/search helps both:
+
+\[
+83.3\% \to 91.9\% \quad \text{on Medium},
+\]
+
+\[
+73.2\% \to 85.5\% \quad \text{on Hard}.
+\]
+
+Then e-process certification selects a smaller, cleaner subset:
+
+\[
+99.0\% \quad \text{certified audit pass on Medium},
+\]
+
+\[
+98.4\% \quad \text{certified audit pass on Hard}.
+\]
+
+So the central insight is:
+
+\begin{quote}
+The e-process is valuable because it converts a noisy repaired candidate pool into a much more reliable accepted set.
+\end{quote}
+
+\section{What are the three benchmark arms?}
+
+\subsection{Arm A: one-shot}
+
+The model receives the problem once and returns code. That code is audited directly.
+
+This measures raw model ability.
+
+\subsection{Arm B: repair + fixed certification}
+
+The model can make several attempts. A search panel chooses the best repaired candidate. Then the candidate is evaluated using a fixed 48 certification draws.
+
+This measures what happens if we always spend the full certification budget.
+
+\subsection{Arm C: repair + e-process certification}
+
+This uses the same repaired/search-selected candidate as Arm B, but certification is sequential.
+
+The e-process checks after each batch of 16 draws:
+
+\[
+16,\quad 32,\quad 48.
+\]
+
+If evidence is strong enough after 16 or 32 draws, the procedure stops early.
+
+This is why e-process certification can save test cost while keeping a valid statistical stopping rule.
+
+\section{What does audit pass rate mean?}
+
+Audit pass rate means:
+
+\[
+\text{audit pass rate}
+=
+\frac{\text{passed audit test cases}}
+{\text{total audit test cases}}.
+\]
+
+Equivalently:
+
+\[
+\text{audit pass rate}
+=
+1 -
+\frac{\text{failed audit test cases}}
+{\text{total audit test cases}}.
+\]
+
+Audit tests are held out. They are not used for search and not used for certification. That is why audit pass rate is the best empirical estimate of final reliability.
+
+\section{Medium versus Hard: what changed?}
+
+The Hard benchmark is clearly harder.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Medium audit pass & Hard audit pass \\
+\midrule
+One-shot & 83.3\% & 73.2\% \\
+After repair/search & 91.9\% & 85.5\% \\
+After e-process certification & 99.0\% & 98.4\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are three useful insights here.
+
+\subsection{Insight 1: Hard hurts raw model performance}
+
+One-shot Hard pass rate is only 73.2\%, compared with 83.3\% for Medium.
+
+This means the model's first answer is much less reliable on Hard tasks.
+
+\subsection{Insight 2: Repair/search helps even more on Hard}
+
+Repair/search improves Medium by:
+
+\[
+91.9\% - 83.3\% = 8.6 \text{ percentage points}.
+\]
+
+It improves Hard by:
+
+\[
+85.5\% - 73.2\% = 12.3 \text{ percentage points}.
+\]
+
+So repair/search is especially useful on Hard tasks. Hard problems leave more room for correction.
+
+\subsection{Insight 3: Certification still gives a very clean accepted set}
+
+Even though Hard repaired candidates average only 85.5\% audit pass, the certified Hard set reaches 98.4\% audit pass.
+
+That is the main value of certification.
+
+The e-process is not saying every repaired Hard solution is good. It is saying:
+
+\begin{quote}
+Among the repaired Hard solutions, here is the subset with enough statistical evidence to accept.
+\end{quote}
+
+\section{What are e-values doing here?}
+
+The certification problem is framed as a test against bad candidates.
+
+The null hypothesis is:
+
+\[
+H_0: p \geq q_0 = 0.30,
+\]
+
+where \(p\) is the candidate's true failure probability.
+
+The good-candidate design target is:
+
+\[
+q_1 = 0.10.
+\]
+
+So the method is designed around:
+
+\begin{itemize}
+    \item good candidate: about 10\% failure, 90\% pass;
+    \item bad candidate: at least 30\% failure, at most 70\% pass.
+\end{itemize}
+
+An e-value is a nonnegative evidence score against \(H_0\). If a certification batch has few failures, the e-value grows. If it has many failures, the e-value shrinks.
+
+Certification occurs when:
+
+\[
+E_t \geq \frac{1}{\alpha}.
+\]
+
+Here \(\alpha = 0.10\), so:
+
+\[
+E_t \geq 10.
+\]
+
+Plain language:
+
+\begin{quote}
+The e-process certifies when the accumulated evidence is strong enough against the claim that the candidate is bad.
+\end{quote}
+
+\section{Why e-values are valuable in this benchmark}
+
+\subsection{1. They make early stopping valid}
+
+Without e-values, repeatedly checking after 16, 32, and 48 tests can invalidate ordinary fixed-sample testing.
+
+E-values are designed for sequential testing. They let us look early without breaking the statistical rule.
+
+This is why the e-process can stop at 16 or 32 draws when evidence is already strong.
+
+\subsection{2. They reduce certification cost}
+
+Fixed certification always uses 48 draws.
+
+The e-process used:
+
+\[
+20.7 \text{ draws on Medium},
+\]
+
+\[
+24.0 \text{ draws on Hard},
+\]
+
+\[
+21.7 \text{ draws combined}.
+\]
+
+So it saved about:
+
+\[
+54.8\%
+\]
+
+of certification draws overall.
+
+\subsection{3. They filter unreliable repaired candidates}
+
+Repair/search alone gives:
+
+\[
+89.9\% \quad \text{combined audit pass}.
+\]
+
+After e-process certification:
+
+\[
+98.8\% \quad \text{combined audit pass}.
+\]
+
+That means e-values are not just producing a number. They are selecting a much cleaner accepted set.
+
+\subsection{4. They work with e-BH across many tasks}
+
+This benchmark tests many tasks. Some tasks can look good by luck.
+
+The e-BH procedure uses the final e-values across tasks to produce a globally selected set.
+
+When recomputed across all completed Medium and Hard tasks together:
+
+\begin{itemize}
+    \item eligible e-process rows: 1717;
+    \item selected tasks: 1439;
+    \item selected Medium tasks: 1030;
+    \item selected Hard tasks: 409.
+\end{itemize}
+
+The combined selected set has:
+
+\[
+98.8\% \quad \text{audit pass rate}.
+\]
+
+\section{Arm B versus Arm C: fixed certification versus e-process}
+
+Arm B and Arm C should be compared carefully.
+
+They are not two different repair methods. They use the same repaired/search-selected candidate.
+
+The difference is only the certification rule:
+
+\begin{itemize}
+    \item Arm B uses fixed-sample certification with 48 draws.
+    \item Arm C uses e-process certification and may stop after 16, 32, or 48 draws.
+\end{itemize}
+
+So the main question is not:
+
+\begin{quote}
+Does Arm C produce better code than Arm B?
+\end{quote}
+
+It is:
+
+\begin{quote}
+Does Arm C make almost the same certification decisions as Arm B while using many fewer certification tests?
+\end{quote}
+
+\subsection{Certification decision comparison}
+
+The paired decision table is:
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Split & Tasks & B certifies & C certifies & Both & B only & C only \\
+\midrule
+Medium & 1185 & 1038 & 1030 & 1027 & 11 & 3 \\
+Hard & 532 & 414 & 409 & 409 & 5 & 0 \\
+Combined & 1717 & 1452 & 1439 & 1436 & 16 & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Interpretation:
+
+\begin{itemize}
+    \item Arm B certifies slightly more tasks.
+    \item Arm C certifies almost the same set.
+    \item The difference is small: only 19 total disagreements out of 1717 completed tasks.
+\end{itemize}
+
+The paired McNemar exact p-values are:
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Split & McNemar exact p-value \\
+\midrule
+Medium & 0.057 \\
+Hard & 0.063 \\
+Combined & 0.0044 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The combined p-value is statistically significant because the disagreement is mostly in one direction: Arm B certifies more than Arm C. But the effect size is small:
+
+\[
+1452 - 1439 = 13 \text{ tasks}.
+\]
+
+So the practical interpretation is:
+
+\begin{quote}
+Fixed certification is slightly more permissive, but e-process certification gives nearly the same accepted set.
+\end{quote}
+
+\subsection{Draw savings comparison}
+
+The bigger difference is cost.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Split & Fixed draws & E-process avg draws & Avg draw reduction & Draw saving \\
+\midrule
+Medium & 48.0 & 20.7 & 27.3 & 56.9\% \\
+Hard & 48.0 & 24.0 & 24.0 & 50.0\% \\
+Combined & 48.0 & 21.7 & 26.3 & 54.8\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Bootstrap intervals for the average draw reduction are:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Split & Avg draw reduction & 95\% bootstrap interval \\
+\midrule
+Medium & 27.3 & 26.7--27.9 \\
+Hard & 24.0 & 22.8--25.1 \\
+Combined & 26.3 & 25.7--26.8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is the strongest Arm B versus Arm C result.
+
+Plain language:
+
+\begin{quote}
+Arm C gives almost the same certification behavior as Arm B, but uses about half as many certification tests.
+\end{quote}
+
+\subsection{Audit quality of the certified sets}
+
+The certified audit pass rates are:
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Split & Arm B certified pass & Arm C certified pass \\
+\midrule
+Medium & 98.9\% & 99.0\% \\
+Hard & 98.3\% & 98.4\% \\
+Combined & 98.7\% & 98.8\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are effectively the same.
+
+This means Arm C's early stopping is not obviously hurting final accepted quality.
+
+\subsection{What about B-only and C-only tasks?}
+
+The disagreement cases are small but useful to inspect.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Group & Tasks & Audit failures & Audit total & Audit pass rate \\
+\midrule
+B-only combined & 16 & 67 & 497 & 86.5\% \\
+C-only combined & 3 & 16 & 83 & 80.7\% \\
+Both certified combined & 1436 & 508 & 45249 & 98.9\% \\
+Neither certified combined & 262 & 4895 & 8474 & 42.2\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The important pattern is:
+
+\begin{itemize}
+    \item Tasks certified by both methods are very reliable.
+    \item Tasks certified by neither method are very weak.
+    \item Disagreement tasks are few and lower quality.
+\end{itemize}
+
+This supports the idea that both certification methods identify the same high-quality core set, while the e-process is more efficient.
+
+\subsection{Bottom line for Arm B versus Arm C}
+
+Arm B is a useful baseline because it shows what happens if we spend the full 48 certification draws every time.
+
+Arm C is preferable if we care about efficiency.
+
+The main result is:
+
+\begin{quote}
+E-process certification sacrifices only 13 certificates out of 1717 completed tasks, keeps essentially the same certified audit quality, and saves about 55\% of certification draws.
+\end{quote}
+
+That is a strong argument for using e-process certification instead of fixed-sample certification.
+
+\section{How to interpret the theoretical plots}
+
+The R Markdown report includes theoretical plots. These plots do not use real LeetCode tasks directly. Instead, they simulate fake candidates with known true failure probability \(p\).
+
+This helps us understand what the certification rule is supposed to do.
+
+\subsection{Theoretical certification probability}
+
+This plot asks:
+
+\begin{quote}
+If the true candidate failure probability were \(p\), how often would the e-process certify?
+\end{quote}
+
+The theory says approximately:
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+True failure probability \(p\) & E-process certification probability & Average draws \\
+\midrule
+0.00 & 100.0\% & 16.0 \\
+0.05 & 99.8\% & 19.3 \\
+0.10 & 92.3\% & 26.7 \\
+0.20 & 32.8\% & 41.7 \\
+0.30 & 4.2\% & 47.0 \\
+0.40 & 0.4\% & 47.9 \\
+0.50 & 0.0\% & 48.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The interpretation is:
+
+\begin{itemize}
+    \item Good candidates certify often.
+    \item Bad candidates certify rarely.
+    \item Around \(p=0.10\), certification probability is high.
+    \item Around \(p=0.30\), certification probability is low.
+\end{itemize}
+
+\subsection{Theoretical average draws}
+
+This plot asks:
+
+\begin{quote}
+How many certification tests should the e-process use on average?
+\end{quote}
+
+Good candidates often stop early because they pass many tests quickly. Bad or unclear candidates usually need all 48 draws because there is not enough evidence to certify early.
+
+This matches the empirical pattern:
+
+\begin{itemize}
+    \item Medium average draws: 20.7;
+    \item Hard average draws: 24.0.
+\end{itemize}
+
+Hard uses more draws because Hard candidates are more uncertain.
+
+\section{How empirical behavior compares with theory}
+
+The empirical-vs-theoretical plot is a calibration diagnostic.
+
+The theory assumes we know true failure probability \(p\). In real tasks, we do not know \(p\). The R Markdown report therefore uses audit failure rate as a noisy proxy for \(p\).
+
+Each empirical point means:
+
+\begin{quote}
+Among tasks with this audit failure rate range, what fraction certified?
+\end{quote}
+
+\subsection{Medium empirical calibration}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Audit failure range & Tasks & Average audit failure & Certification rate \\
+\midrule
+0--5\% & 963 & 0.2\% & 99.6\% \\
+5--10\% & 43 & 7.2\% & 81.4\% \\
+10--15\% & 28 & 12.2\% & 67.9\% \\
+20--25\% & 19 & 22.0\% & 57.9\% \\
+25--30\% & 11 & 27.1\% & 18.2\% \\
+\(\geq 30\%\) & 113 & high & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Medium matches the theory well:
+
+\begin{itemize}
+    \item Very low-failure tasks certify almost always.
+    \item Near-target tasks certify often.
+    \item High-failure tasks certify rarely.
+    \item Tasks above the bad boundary \(q_0=30\%\) did not certify.
+\end{itemize}
+
+\subsection{Hard empirical calibration}
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Audit failure range & Tasks & Average audit failure & Certification rate \\
+\midrule
+0--5\% & 366 & 0.2\% & 99.7\% \\
+5--10\% & 27 & 7.1\% & 88.9\% \\
+10--15\% & 11 & 11.2\% & 54.5\% \\
+20--25\% & 11 & 22.1\% & 45.5\% \\
+25--30\% & 9 & 27.7\% & 22.2\% \\
+\(\geq 30\%\) & 99 & high & 1.0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hard also broadly matches the theory:
+
+\begin{itemize}
+    \item Very low-failure Hard tasks certify almost always.
+    \item Medium-failure Hard tasks certify less often.
+    \item Clearly bad Hard tasks almost never certify.
+\end{itemize}
+
+There is one important warning:
+
+\begin{quote}
+One Hard task above 30\% audit failure still certified.
+\end{quote}
+
+That task was:
+
+\[
+\texttt{transform-to-chessboard}: 7/23 = 30.4\% \text{ audit failure}.
+\]
+
+This is a finite-sample false positive example. It is not surprising that this can happen sometimes. The method controls risk statistically; it does not guarantee that no bad candidate ever certifies.
+
+But the overall result is still strong:
+
+\[
+1 \text{ task above } 30\% \text{ among } 409 \text{ certified Hard tasks}.
+\]
+
+\section{What insights do the plots give?}
+
+\subsection{Plot: audit pass by arm}
+
+This plot shows the core story:
+
+\[
+\text{one-shot} < \text{repair/search} < \text{certified set}.
+\]
+
+For Hard, the jump from one-shot to repair is especially large. This means repair/search is important for difficult tasks.
+
+\subsection{Plot: repair gain}
+
+This plot shows whether repair helps broadly across tasks.
+
+The insight is:
+
+\begin{quote}
+Repair/search improves average quality, but it can still make some individual tasks worse.
+\end{quote}
+
+That is why we still need certification after repair.
+
+\subsection{Plot: draw distribution}
+
+This plot shows how often the e-process stopped after 16, 32, or 48 draws.
+
+Medium has more early stops. Hard uses more 48-draw cases.
+
+Interpretation:
+
+\begin{quote}
+Hard candidates need more evidence before certification, so the e-process spends more draws on them.
+\end{quote}
+
+\subsection{Plot: e-BH rank}
+
+This plot compares final e-values to the e-BH threshold.
+
+If an e-value is above the threshold at its rank, it is selected.
+
+For the combined Medium+Hard results, all 1439 nominal e-process certificates survive combined e-BH.
+
+That means the certified tasks have enough evidence even after correcting across many tasks.
+
+\subsection{Plot: audit failure distribution}
+
+This plot shows where certified tasks sit relative to:
+
+\[
+q_1 = 0.10
+\]
+
+and:
+
+\[
+q_0 = 0.30.
+\]
+
+The key thing to look for is whether certified tasks are mostly below 10\% and away from 30\%.
+
+The results show:
+
+\begin{itemize}
+    \item most certified tasks are very low failure;
+    \item some certified tasks are between 10\% and 30\%;
+    \item only one certified Hard task is slightly above 30\%.
+\end{itemize}
+
+\subsection{Plot: empirical versus theoretical curve}
+
+This is the most important calibration plot.
+
+It asks:
+
+\begin{quote}
+Do real tasks behave roughly like the theoretical e-process curve says they should?
+\end{quote}
+
+The answer is yes, at the broad level.
+
+The empirical trend is:
+
+\[
+\text{higher audit failure rate}
+\quad \Rightarrow \quad
+\text{lower certification probability}.
+\]
+
+That is exactly the intended behavior.
+
+The middle bins are noisy because there are fewer tasks there. For example, the 20--25\% bins have only 19 Medium tasks and 11 Hard tasks. Therefore, we should interpret the smooth trend, not every individual point.
+
+\section{Suspicious certified tasks}
+
+The certified set is strong overall, but suspicious cases are still useful.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Difficulty & Task & Audit failures & Audit total & Audit fail rate \\
+\midrule
+Hard & \texttt{transform-to-chessboard} & 7 & 23 & 30.4\% \\
+Medium & \texttt{earliest-second-to-mark-indices-i} & 10 & 34 & 29.4\% \\
+Hard & \texttt{count-the-number-of-ideal-arrays} & 7 & 24 & 29.2\% \\
+Hard & \texttt{special-binary-string} & 11 & 38 & 28.9\% \\
+Medium & \texttt{find-the-power-of-k-size-subarrays-i} & 10 & 38 & 26.3\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are the best tasks to inspect manually.
+
+They may reveal:
+
+\begin{itemize}
+    \item weak certification samples;
+    \item search overfitting;
+    \item tricky edge cases;
+    \item generated tests that do not represent audit cases perfectly.
+\end{itemize}
+
+\section{Errors and practical robustness}
+
+The final benchmark had:
+
+\begin{itemize}
+    \item 25 Medium task errors;
+    \item 35 Hard task errors;
+    \item 60 total task errors.
+\end{itemize}
+
+Most errors were not audit failures. They were API or response-format issues, especially malformed JSON, truncated responses, or prompt-policy false positives.
+
+The retry and JSON-repair logic helped:
+
+\begin{itemize}
+    \item Medium: 18 retried attempts and 19 JSON-repaired attempts.
+    \item Hard: 5 retried attempts and 6 JSON-repaired attempts.
+\end{itemize}
+
+These task errors should be reported separately from algorithmic failures.
+
+\section{What claims are safe to make?}
+
+Avoid saying:
+
+\begin{quote}
+The model is 98.8\% correct on all LeetCode tasks.
+\end{quote}
+
+That is too broad.
+
+A safer claim is:
+
+\begin{quote}
+Across 1717 completed Medium and Hard tasks, the repaired candidate pool achieved 89.9\% held-out audit pass rate. The e-process certified 1439 tasks, and the combined e-BH-selected certified set achieved 98.8\% held-out audit pass rate while using 54.8\% fewer certification draws than fixed-sample certification.
+\end{quote}
+
+This is precise.
+
+\section{Bottom line}
+
+The Hard results make the story stronger, not weaker.
+
+Hard tasks are clearly more difficult:
+
+\[
+73.2\% \quad \text{one-shot audit pass}.
+\]
+
+Repair/search improves them:
+
+\[
+85.5\% \quad \text{repaired audit pass}.
+\]
+
+But the repaired Hard pool is still not reliable enough by itself.
+
+The e-process selects the subset that has strong statistical evidence:
+
+\[
+98.4\% \quad \text{certified Hard audit pass}.
+\]
+
+Combined across Medium and Hard:
+
+\[
+98.8\% \quad \text{certified/e-BH audit pass}.
+\]
+
+Therefore, the main insight is:
+
+\begin{quote}
+E-values are valuable because they turn model-generated code from ``maybe correct'' into a statistically screened accepted set. They preserve high reliability, save certification tests, and make the final claim much more defensible than raw model accuracy alone.
+\end{quote}
+
+\end{document}
