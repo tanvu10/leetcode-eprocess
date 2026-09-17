@@ -1,5 +1,6 @@
 from __future__ import annotations
 import math
+from collections.abc import Sequence
 
 LOG_FLOAT_MAX = math.log(float("1.7976931348623157e308"))
 LOG_FLOAT_MIN = math.log(float("5e-324"))
@@ -55,3 +56,53 @@ def binomial_lower_tail_pvalue(z_fail: int, m: int, q0: float) -> float:
     if q0 == 1.0:
         return 1.0 if z_fail == m else 0.0
     return sum(math.comb(m, k) * (q0 ** k) * ((1.0 - q0) ** (m - k)) for k in range(z_fail + 1))
+
+def logsumexp(values: Sequence[float]) -> float:
+    if not values:
+        raise ValueError("values must contain at least one number")
+    if any(math.isnan(value) for value in values):
+        raise ValueError("values must not contain NaN")
+    maximum = max(values)
+    if maximum == math.inf:
+        return math.inf
+    if maximum == -math.inf:
+        return -math.inf
+    return maximum + math.log(sum(math.exp(value - maximum) for value in values))
+
+def compute_log_mixture(component_log_values: Sequence[float], weights: Sequence[float]) -> float:
+    _validate_mixture_inputs(component_log_values, weights)
+    return logsumexp([
+        math.log(weight) + component_log_value
+        for component_log_value, weight in zip(component_log_values, weights)
+    ])
+
+def update_log_mixture_eprocess(
+    prev_component_log_values: Sequence[float],
+    *,
+    z_fail: int,
+    m: int,
+    q0: float,
+    q1_grid: Sequence[float],
+    weights: Sequence[float],
+) -> tuple[list[float], float]:
+    if len(prev_component_log_values) != len(q1_grid):
+        raise ValueError("prev_component_log_values and q1_grid must have the same length")
+    _validate_mixture_inputs(prev_component_log_values, weights)
+    component_log_values = [
+        update_log_eprocess(
+            prev_log_M,
+            compute_binomial_lr_log_evalue(z_fail, m, q0, q1),
+        )
+        for prev_log_M, q1 in zip(prev_component_log_values, q1_grid)
+    ]
+    return component_log_values, compute_log_mixture(component_log_values, weights)
+
+def _validate_mixture_inputs(component_log_values: Sequence[float], weights: Sequence[float]) -> None:
+    if not component_log_values:
+        raise ValueError("component_log_values must contain at least one value")
+    if len(component_log_values) != len(weights):
+        raise ValueError("component_log_values and weights must have the same length")
+    if any(not math.isfinite(weight) or weight <= 0 for weight in weights):
+        raise ValueError("weights must be finite and > 0")
+    if not math.isclose(sum(weights), 1.0, rel_tol=1e-9, abs_tol=1e-12):
+        raise ValueError("weights must sum to 1")
