@@ -50,30 +50,28 @@ def simulate_certification_sequence(
     continuous_oracle_log_M = 0.0 if continuous_oracle_available else None
     continuous_oracle_crossing_time = None
 
-    for batch_index in range(max_batches):
-        start = batch_index * batch_size
-        end = start + batch_size
-        z_fail = sum(failure_path[start:end])
+    cumulative_failures = 0
+    for draw_index, failure in enumerate(failure_path, start=1):
+        cumulative_failures += failure
         component_log_M, mixture_log_M = update_log_mixture_eprocess(
             component_log_M,
-            z_fail=z_fail,
-            m=batch_size,
+            z_fail=failure,
+            m=1,
             q0=q0,
             q1_grid=q1_values,
             weights=weights,
         )
-        draw_index = end
         for component_index, component_value in enumerate(component_log_M):
             if component_crossing_times[component_index] is None and should_stop_log(component_value, alpha):
                 component_crossing_times[component_index] = draw_index
         if mixture_crossing_time is None and should_stop_log(mixture_log_M, alpha):
             mixture_crossing_time = draw_index
             mixture_log_M_at_crossing = mixture_log_M
-            failures_at_mixture_crossing = sum(failure_path[:draw_index])
+            failures_at_mixture_crossing = cumulative_failures
         if continuous_oracle_log_M is not None:
             continuous_oracle_log_M = update_log_eprocess(
                 continuous_oracle_log_M,
-                compute_binomial_lr_log_evalue(z_fail, batch_size, q0, p_fail),
+                compute_binomial_lr_log_evalue(failure, 1, q0, p_fail),
             )
             if continuous_oracle_crossing_time is None and should_stop_log(continuous_oracle_log_M, alpha):
                 continuous_oracle_crossing_time = draw_index
@@ -100,7 +98,7 @@ def simulate_certification_sequence(
         # Legacy aliases preserve the original single-q1 simulator contract.
         "certified": mixture_crossing_time is not None,
         "stop_reason": "threshold_crossed" if mixture_crossing_time is not None else "max_batches_reached",
-        "stop_batch": mixture_stop_draws // batch_size,
+        "stop_batch": math.ceil(mixture_stop_draws / batch_size),
         "stop_draws": mixture_stop_draws,
         "total_failures": legacy_total_failures,
         "final_log_M": legacy_final_log_M,
@@ -239,8 +237,13 @@ def simulate_certification_grid(
             "median_tests_used": median(mixture_stop_draws),
         }
         row["passes_alpha_check"] = row["passes_alpha_check_mix"] and all(row["passes_alpha_check_by_q1"])
+        previous_stop_draw = 0
         for stop_draw in range(batch_size, max_draws + 1, batch_size):
-            row[f"prob_stop_after_{stop_draw}_draws"] = mixture_stop_draws.count(stop_draw) / trials
+            row[f"prob_stop_after_{stop_draw}_draws"] = sum(
+                previous_stop_draw < value <= stop_draw
+                for value in mixture_stop_draws
+            ) / trials
+            previous_stop_draw = stop_draw
         rows.append(row)
     return rows
 

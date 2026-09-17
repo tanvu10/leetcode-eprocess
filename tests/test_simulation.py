@@ -3,7 +3,7 @@ import random
 from leetcode_eprocess.simulation import simulate_certification_grid, simulate_certification_sequence
 
 
-def test_simulation_certifies_perfect_candidate_after_first_batch():
+def test_simulation_records_exact_per_draw_crossing_for_perfect_candidate():
     result = simulate_certification_sequence(
         p_fail=0.0,
         rng=random.Random(1),
@@ -16,7 +16,8 @@ def test_simulation_certifies_perfect_candidate_after_first_batch():
 
     assert result["certified"]
     assert result["stop_reason"] == "threshold_crossed"
-    assert result["stop_draws"] == 16
+    assert result["stop_draws"] == 10
+    assert result["stop_batch"] == 1
     assert result["total_failures"] == 0
 
 
@@ -96,6 +97,8 @@ def test_multi_component_simulation_records_all_crossing_times_on_one_path():
         value for value in result["component_crossing_times"] if value is not None
     )
     assert result["mixture_crossing_time"] is not None
+    assert result["component_crossing_times"] == [7, 8, 10, 18]
+    assert result["mixture_crossing_time"] == 9
 
 
 def test_multi_component_grid_reports_method_level_probabilities_and_times():
