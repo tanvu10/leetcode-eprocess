@@ -40,7 +40,8 @@ def main() -> int:
     seed = args.seed if args.seed is not None else int(cfg["sampling"]["split_seed"])
     batch_size = int(cfg["sampling"]["certification_case_sample_size"])
     q0 = float(cfg["evalues"]["q0"])
-    q1 = float(cfg["evalues"]["q1"])
+    q1_grid = [float(value) for value in cfg["evalues"]["q1_grid"]]
+    mixture_weights = [float(value) for value in cfg["evalues"]["mixture_weights"]]
     alpha = float(cfg["evalues"]["alpha"])
 
     rows = simulate_certification_grid(
@@ -50,11 +51,20 @@ def main() -> int:
         batch_size=batch_size,
         max_batches=args.max_batches,
         q0=q0,
-        q1=q1,
+        q1_grid=q1_grid,
+        mixture_weights=mixture_weights,
         alpha=alpha,
     )
 
-    print_table(rows, batch_size=batch_size, max_batches=args.max_batches, q0=q0, q1=q1, alpha=alpha)
+    print_table(
+        rows,
+        batch_size=batch_size,
+        max_batches=args.max_batches,
+        q0=q0,
+        q1_grid=q1_grid,
+        mixture_weights=mixture_weights,
+        alpha=alpha,
+    )
 
     if args.json:
         path = Path(args.json)
@@ -84,13 +94,14 @@ def print_table(
     batch_size: int,
     max_batches: int,
     q0: float,
-    q1: float,
+    q1_grid: list[float],
+    mixture_weights: list[float],
     alpha: float,
 ) -> None:
     stop_columns = [f"prob_stop_after_{batch_size * index}_draws" for index in range(1, max_batches + 1)]
     print(
         f"Certification simulation: batch_size={batch_size}, max_batches={max_batches}, "
-        f"q0={q0:g}, q1={q1:g}, alpha={alpha:g}"
+        f"q0={q0:g}, q1_grid={q1_grid}, weights={mixture_weights}, alpha={alpha:g}"
     )
     header = ["p_fail", "cert_prob", "se", "avg_tests", "median_tests", *stop_columns, "alpha_ok"]
     print("\t".join(header))

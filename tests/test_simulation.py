@@ -54,3 +54,66 @@ def test_simulation_grid_reports_planned_stop_probabilities():
     assert rows[1]["certification_probability"] == 0.0
     assert rows[1]["prob_stop_after_48_draws"] == 1.0
     assert all(row["passes_alpha_check"] for row in rows)
+
+
+def test_single_component_grid_reproduces_legacy_scalar_sequence():
+    common = {
+        "p_fail": 0.12,
+        "batch_size": 16,
+        "max_batches": 3,
+        "q0": 0.30,
+        "alpha": 0.10,
+    }
+    scalar = simulate_certification_sequence(rng=random.Random(99), q1=0.10, **common)
+    mixture = simulate_certification_sequence(
+        rng=random.Random(99),
+        q1_grid=[0.10],
+        mixture_weights=[1.0],
+        **common,
+    )
+
+    assert scalar == mixture
+    assert mixture["component_crossing_times"] == [mixture["mixture_crossing_time"]]
+    assert mixture["component_final_log_M"] == [mixture["mixture_final_log_M"]]
+
+
+def test_multi_component_simulation_records_all_crossing_times_on_one_path():
+    result = simulate_certification_sequence(
+        p_fail=0.0,
+        rng=random.Random(1),
+        batch_size=16,
+        max_batches=3,
+        q0=0.30,
+        q1_grid=[0.02, 0.05, 0.10, 0.20],
+        mixture_weights=[0.25, 0.25, 0.25, 0.25],
+        alpha=0.10,
+    )
+
+    assert result["total_draws"] == 48
+    assert result["path_total_failures"] == 0
+    assert len(result["component_crossing_times"]) == 4
+    assert result["best_grid_crossing_time"] == min(
+        value for value in result["component_crossing_times"] if value is not None
+    )
+    assert result["mixture_crossing_time"] is not None
+
+
+def test_multi_component_grid_reports_method_level_probabilities_and_times():
+    rows = simulate_certification_grid(
+        failure_probabilities=[0.0, 1.0],
+        trials=10,
+        seed=123,
+        batch_size=16,
+        max_batches=3,
+        q0=0.30,
+        q1_grid=[0.02, 0.10, 0.20],
+        mixture_weights=[0.2, 0.5, 0.3],
+        alpha=0.10,
+    )
+
+    assert rows[0]["certification_probability_mix"] == 1.0
+    assert rows[1]["certification_probability_mix"] == 0.0
+    assert len(rows[0]["certification_probability_by_q1"]) == 3
+    assert len(rows[0]["mean_tau_by_q1"]) == 3
+    assert len(rows[0]["median_tau_by_q1"]) == 3
+    assert rows[0]["mean_tau_best_grid"] <= rows[0]["mean_tau_mix"]
