@@ -113,6 +113,44 @@ def test_three_arm_experiment_uses_shared_repair_candidate_and_cert_sequence(tmp
     assert fixed_grading["sampled_case_ids"] == sequence["case_ids"]
     assert eprocess_grading["sampled_case_ids"] == sequence["case_ids"][:16]
 
+    outcomes_path = tmp_path / "runs" / "unit" / "task_toy-task" / "certification" / "outcomes.jsonl"
+    outcomes = [json.loads(line) for line in outcomes_path.read_text(encoding="utf-8").splitlines()]
+    assert len(outcomes) == 48
+    assert [row["draw_index"] for row in outcomes] == list(range(1, 49))
+    assert [row["case_id"] for row in outcomes] == sequence["case_ids"]
+    assert {row["failure"] for row in outcomes} == {0}
+
+
+def test_certification_sequence_is_executed_only_once(tmp_path):
+    class CountingRunner(PythonCaseRunner):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.provider_calls = []
+
+        def run_case(self, attempt, problem, case):
+            self.provider_calls.append(attempt.provider_type)
+            return super().run_case(attempt, problem, case)
+
+    cfg = experiment_config(tmp_path)
+    write_reference_toy_problem(tmp_path / "data", "toy-task")
+    runner = CountingRunner(tmp_path / "tmp", timeout_sec=3)
+    evaluator = CandidateEvaluator(runner)
+
+    run_experiment_one_task(
+        config=cfg,
+        task_id="toy-task",
+        procedure_root=tmp_path / "runs" / "unit",
+        evaluator=evaluator,
+        provider_type="reference",
+        certification_rounds=3,
+        overwrite_splits=True,
+    )
+
+    certification_calls = [value for value in runner.provider_calls if value.endswith("_certification_path")]
+    assert len(certification_calls) == 48
+    assert not any(value.endswith("_fixed_certification") for value in runner.provider_calls)
+    assert not any(value.endswith("_certification") for value in runner.provider_calls)
+
 
 def test_experiment_results_table_has_one_row_per_task_arm_seed(tmp_path):
     cfg = experiment_config(tmp_path)

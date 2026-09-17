@@ -1,21 +1,23 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import replace
 from datetime import datetime, timezone
 import json
 import math
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 from .dataset import ensure_case_split, load_case_split, load_cases, load_problem, subset_cases
 from .evaluator import CandidateEvaluator
 from .evalues import binomial_lower_tail_pvalue
-from .jsonio import append_jsonl, read_json, write_json
+from .jsonio import append_jsonl, read_json, write_json, write_jsonl
 from .multiple_testing import write_ebh_report
 from .openai_provider import OpenAIAttemptProvider, ReferenceAttemptProvider
 from .procedure import build_history_entry, run_search_loop, select_candidate
 from .runner import PythonCaseRunner
-from .types import AttemptRecord, LoopState, ProblemSpec, TestCase, dataclass_to_dict
+from .types import AttemptRecord, AttemptResult, AttemptStatus, LoopState, ProblemSpec, TestCase, dataclass_to_dict
 
 ARM_ONE_SHOT = "one_shot"
 ARM_REPAIR_FIXED = "repair_fixed"
@@ -188,22 +190,30 @@ def run_experiment_one_task(
                 "case_ids": [case.case_id for case in cert_sequence],
             },
         )
-        repair_fixed = run_repair_fixed_arm(
-            config=config,
+        certification_result = execute_certification_path(
             problem=problem,
             cert_sequence=cert_sequence,
             evaluator=evaluator,
             attempt=selected,
             sequence_seed=cert_sequence_seed,
+            run_root=task_root / "certification",
+        )
+        repair_fixed = run_repair_fixed_arm(
+            config=config,
+            problem=problem,
+            evaluator=evaluator,
+            attempt=selected,
+            sequence_seed=cert_sequence_seed,
+            certification_result=certification_result,
             run_root=task_root / ARM_REPAIR_FIXED,
         )
         repair_eprocess = run_repair_eprocess_arm(
             config=config,
             problem=problem,
-            cert_sequence=cert_sequence,
             evaluator=evaluator,
             attempt=selected,
             sequence_seed=cert_sequence_seed,
+            certification_result=certification_result,
             run_root=task_root / ARM_REPAIR_EPROCESS,
             rounds=certification_rounds,
         )
@@ -260,22 +270,22 @@ def run_repair_fixed_arm(
     *,
     config: dict[str, Any],
     problem: ProblemSpec,
-    cert_sequence: list[TestCase],
     evaluator: CandidateEvaluator,
     attempt: AttemptRecord,
     sequence_seed: str,
+    certification_result: AttemptResult,
     run_root: Path,
 ) -> dict[str, Any]:
     run_root.mkdir(parents=True, exist_ok=True)
     fixed_attempt = AttemptRecord(f"{attempt.attempt_id}_fixed_cert_001", attempt.task_id, f"{attempt.provider_type}_fixed_certification", attempt.code_path, dict(attempt.metadata))
     append_jsonl(run_root / "attempts.jsonl", dataclass_to_dict(fixed_attempt))
-    grading = evaluator.evaluate_cases(
+    grading = derive_certification_result(
+        source=certification_result,
         attempt=fixed_attempt,
-        problem=problem,
-        cases=cert_sequence,
-        sample_seed=sequence_seed,
-        sample_with_replacement=True,
-        requested_sample_size=len(cert_sequence),
+        evaluator=evaluator,
+        start=0,
+        end=certification_result.total_cases,
+        sequence_seed=sequence_seed,
     )
     append_jsonl(run_root / "grading.jsonl", dataclass_to_dict(grading))
     p_value = binomial_lower_tail_pvalue(grading.failure_cases, grading.total_cases, float(config["evalues"]["q0"]))
@@ -302,10 +312,10 @@ def run_repair_eprocess_arm(
     *,
     config: dict[str, Any],
     problem: ProblemSpec,
-    cert_sequence: list[TestCase],
     evaluator: CandidateEvaluator,
     attempt: AttemptRecord,
     sequence_seed: str,
+    certification_result: AttemptResult,
     run_root: Path,
     rounds: int,
 ) -> dict[str, Any]:
@@ -315,18 +325,18 @@ def run_repair_eprocess_arm(
     state = LoopState(problem.task_id, alpha=float(config["evalues"]["alpha"]), current_M=initial_capital, current_log_M=math.log(initial_capital), best_attempt_id=attempt.attempt_id, best_code_path=str(attempt.code_path))
     for idx in range(rounds):
         start = idx * batch_size
-        batch = cert_sequence[start:start + batch_size]
-        if not batch:
+        end = min(start + batch_size, certification_result.total_cases)
+        if start >= end:
             break
         round_attempt = AttemptRecord(f"{attempt.attempt_id}_cert_{idx + 1:03d}", attempt.task_id, f"{attempt.provider_type}_certification", attempt.code_path, dict(attempt.metadata))
         append_jsonl(run_root / "attempts.jsonl", dataclass_to_dict(round_attempt))
-        grading = evaluator.evaluate_cases(
+        grading = derive_certification_result(
+            source=certification_result,
             attempt=round_attempt,
-            problem=problem,
-            cases=batch,
-            sample_seed=f"{sequence_seed}:batch:{idx}",
-            sample_with_replacement=True,
-            requested_sample_size=batch_size,
+            evaluator=evaluator,
+            start=start,
+            end=end,
+            sequence_seed=f"{sequence_seed}:batch:{idx}",
         )
         append_jsonl(run_root / "grading.jsonl", dataclass_to_dict(grading))
         entry = build_history_entry(config, round_attempt, grading, state.current_log_M)
@@ -355,6 +365,100 @@ def run_repair_eprocess_arm(
     })
     write_json(run_root / "final_summary.json", summary)
     return summary
+
+
+def execute_certification_path(
+    *,
+    problem: ProblemSpec,
+    cert_sequence: list[TestCase],
+    evaluator: CandidateEvaluator,
+    attempt: AttemptRecord,
+    sequence_seed: str,
+    run_root: Path,
+) -> AttemptResult:
+    run_root.mkdir(parents=True, exist_ok=True)
+    path_attempt = AttemptRecord(
+        f"{attempt.attempt_id}_certification_path",
+        attempt.task_id,
+        f"{attempt.provider_type}_certification_path",
+        attempt.code_path,
+        dict(attempt.metadata),
+    )
+    result = evaluator.evaluate_cases(
+        attempt=path_attempt,
+        problem=problem,
+        cases=cert_sequence,
+        sample_seed=sequence_seed,
+        sample_with_replacement=True,
+        requested_sample_size=len(cert_sequence),
+    )
+    write_jsonl(run_root / "attempts.jsonl", [dataclass_to_dict(path_attempt)])
+    write_jsonl(run_root / "grading.jsonl", [dataclass_to_dict(result)])
+    outcomes = [
+        {
+            "draw_index": draw_index,
+            "case_id": case_id,
+            "failure": int(case_result.status != AttemptStatus.SUCCESS),
+            "status": case_result.status.value,
+            "reason": case_result.reason.value,
+            "runtime_sec": case_result.duration_sec,
+            "return_code": case_result.return_code,
+            "sequence_seed": sequence_seed,
+        }
+        for draw_index, (case_id, case_result) in enumerate(
+            zip(result.sampled_case_ids, result.case_results),
+            start=1,
+        )
+    ]
+    write_jsonl(run_root / "outcomes.jsonl", outcomes)
+    write_json(
+        run_root / "final_summary.json",
+        {
+            "task_id": problem.task_id,
+            "selected_attempt_id": attempt.attempt_id,
+            "sequence_seed": sequence_seed,
+            "total_draws": result.total_cases,
+            "unique_case_count": len(set(result.sampled_case_ids)),
+            "total_failures": result.failure_cases,
+            "runtime_sec_total": result.runtime_sec_total,
+            "outcomes_path": str(run_root / "outcomes.jsonl"),
+        },
+    )
+    return result
+
+
+def derive_certification_result(
+    *,
+    source: AttemptResult,
+    attempt: AttemptRecord,
+    evaluator: CandidateEvaluator,
+    start: int,
+    end: int,
+    sequence_seed: str,
+) -> AttemptResult:
+    case_results = [replace(result, attempt_id=attempt.attempt_id) for result in source.case_results[start:end]]
+    sampled_case_ids = source.sampled_case_ids[start:end]
+    success_cases = sum(result.status == AttemptStatus.SUCCESS for result in case_results)
+    durations = [result.duration_sec for result in case_results if result.duration_sec is not None]
+    return AttemptResult(
+        source.task_id,
+        attempt.attempt_id,
+        len(case_results),
+        success_cases,
+        len(case_results) - success_cases,
+        case_results,
+        sampled_case_ids,
+        evaluator.build_feedback_summary(case_results),
+        sum(durations) if durations else None,
+        mean(durations) if durations else None,
+        max(durations) if durations else None,
+        {
+            "sample_seed": sequence_seed,
+            "sample_with_replacement": True,
+            "requested_sample_size": len(case_results),
+            "derived_from_certification_path": True,
+        },
+    )
 
 
 def evaluate_audit(*, config: dict[str, Any], problem: ProblemSpec, audit_cases: list[TestCase], evaluator: CandidateEvaluator, attempt: AttemptRecord):
