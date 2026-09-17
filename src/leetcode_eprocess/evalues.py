@@ -57,6 +57,28 @@ def binomial_lower_tail_pvalue(z_fail: int, m: int, q0: float) -> float:
         return 1.0 if z_fail == m else 0.0
     return sum(math.comb(m, k) * (q0 ** k) * ((1.0 - q0) ** (m - k)) for k in range(z_fail + 1))
 
+def bernoulli_kl_divergence(p: float, q: float) -> float:
+    if not 0 <= p <= 1 or not 0 <= q <= 1:
+        raise ValueError("p and q must be in [0, 1]")
+    if p == q:
+        return 0.0
+    if q == 0.0 or q == 1.0:
+        return math.inf
+    if p == 0.0:
+        return -math.log1p(-q)
+    if p == 1.0:
+        return -math.log(q)
+    return p * (math.log(p) - math.log(q)) + (1.0 - p) * (math.log1p(-p) - math.log1p(-q))
+
+def bernoulli_lr_expected_log_growth(p: float, q0: float, q1: float) -> float:
+    if not 0 <= q1 < q0 <= 1:
+        raise ValueError("Need 0 <= q1 < q0 <= 1")
+    kl_p_q0 = bernoulli_kl_divergence(p, q0)
+    kl_p_q1 = bernoulli_kl_divergence(p, q1)
+    if kl_p_q0 == math.inf and kl_p_q1 == math.inf:
+        raise ValueError("expected log growth is undefined at these boundary values")
+    return kl_p_q0 - kl_p_q1
+
 def logsumexp(values: Sequence[float]) -> float:
     if not values:
         raise ValueError("values must contain at least one number")

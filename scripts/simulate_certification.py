@@ -103,15 +103,31 @@ def print_table(
         f"Certification simulation: batch_size={batch_size}, max_batches={max_batches}, "
         f"q0={q0:g}, q1_grid={q1_grid}, weights={mixture_weights}, alpha={alpha:g}"
     )
-    header = ["p_fail", "cert_prob", "se", "avg_tests", "median_tests", *stop_columns, "alpha_ok"]
+    header = [
+        "p_fail",
+        "mix_cert_prob",
+        "fixed_cert_probs",
+        "mix_se",
+        "mean_tau_mix",
+        "mean_tau_best_grid",
+        "mean_tau_cont_oracle",
+        *stop_columns,
+        "alpha_ok",
+    ]
     print("\t".join(header))
     for row in rows:
         values = [
             f"{row['p_fail']:.2f}",
-            f"{row['certification_probability']:.4f}",
-            f"{row['certification_probability_se']:.4f}",
-            f"{row['average_tests_used']:.2f}",
-            f"{row['median_tests_used']:.0f}",
+            f"{row['certification_probability_mix']:.4f}",
+            "[" + ",".join(f"{value:.4f}" for value in row["certification_probability_by_q1"]) + "]",
+            f"{row['certification_probability_mix_se']:.4f}",
+            f"{row['mean_tau_mix']:.2f}",
+            f"{row['mean_tau_best_grid']:.2f}",
+            (
+                f"{row['mean_tau_continuous_oracle']:.2f}"
+                if row["mean_tau_continuous_oracle"] is not None
+                else "NA"
+            ),
             *[f"{row[column]:.4f}" for column in stop_columns],
             str(row["passes_alpha_check"]),
         ]

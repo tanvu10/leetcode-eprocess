@@ -117,3 +117,28 @@ def test_multi_component_grid_reports_method_level_probabilities_and_times():
     assert len(rows[0]["mean_tau_by_q1"]) == 3
     assert len(rows[0]["median_tau_by_q1"]) == 3
     assert rows[0]["mean_tau_best_grid"] <= rows[0]["mean_tau_mix"]
+    assert rows[0]["continuous_oracle_available"]
+    assert rows[0]["mean_tau_continuous_oracle"] is not None
+    assert rows[0]["kl_p_q0"] > 0
+    assert len(rows[0]["kl_p_q1"]) == 3
+    assert len(rows[0]["growth_rate_by_q1"]) == 3
+    assert rows[1]["continuous_oracle_available"] is False
+    assert rows[1]["mean_tau_continuous_oracle"] is None
+    assert rows[1]["tau_approx_continuous_oracle"] is None
+
+
+def test_continuous_oracle_is_distinct_from_best_grid_oracle():
+    result = simulate_certification_sequence(
+        p_fail=0.07,
+        rng=random.Random(7),
+        batch_size=16,
+        max_batches=3,
+        q0=0.30,
+        q1_grid=[0.02, 0.10, 0.20],
+        mixture_weights=[0.2, 0.5, 0.3],
+        alpha=0.10,
+    )
+
+    assert result["continuous_oracle_available"]
+    assert "best_grid_crossing_time" in result
+    assert "continuous_oracle_crossing_time" in result

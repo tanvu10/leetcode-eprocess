@@ -6,7 +6,15 @@ from collections.abc import Sequence
 from statistics import mean, median
 from typing import Any
 
-from .evalues import exp_or_boundary, should_stop_log, update_log_mixture_eprocess
+from .evalues import (
+    bernoulli_kl_divergence,
+    bernoulli_lr_expected_log_growth,
+    compute_binomial_lr_log_evalue,
+    exp_or_boundary,
+    should_stop_log,
+    update_log_eprocess,
+    update_log_mixture_eprocess,
+)
 
 
 DEFAULT_FAILURE_PROBABILITIES = (0.00, 0.05, 0.10, 0.20, 0.30, 0.40, 0.60)
@@ -38,6 +46,9 @@ def simulate_certification_sequence(
     mixture_log_M = 0.0
     mixture_log_M_at_crossing = None
     failures_at_mixture_crossing = None
+    continuous_oracle_available = p_fail < q0
+    continuous_oracle_log_M = 0.0 if continuous_oracle_available else None
+    continuous_oracle_crossing_time = None
 
     for batch_index in range(max_batches):
         start = batch_index * batch_size
@@ -59,6 +70,13 @@ def simulate_certification_sequence(
             mixture_crossing_time = draw_index
             mixture_log_M_at_crossing = mixture_log_M
             failures_at_mixture_crossing = sum(failure_path[:draw_index])
+        if continuous_oracle_log_M is not None:
+            continuous_oracle_log_M = update_log_eprocess(
+                continuous_oracle_log_M,
+                compute_binomial_lr_log_evalue(z_fail, batch_size, q0, p_fail),
+            )
+            if continuous_oracle_crossing_time is None and should_stop_log(continuous_oracle_log_M, alpha):
+                continuous_oracle_crossing_time = draw_index
 
     best_grid_crossing_time = _minimum_crossing_time(component_crossing_times)
     mixture_stop_draws = mixture_crossing_time or max_draws
@@ -76,6 +94,9 @@ def simulate_certification_sequence(
         "mixture_crossing_time": mixture_crossing_time,
         "mixture_final_log_M": mixture_log_M,
         "best_grid_crossing_time": best_grid_crossing_time,
+        "continuous_oracle_available": continuous_oracle_available,
+        "continuous_oracle_crossing_time": continuous_oracle_crossing_time,
+        "continuous_oracle_final_log_M": continuous_oracle_log_M,
         # Legacy aliases preserve the original single-q1 simulator contract.
         "certified": mixture_crossing_time is not None,
         "stop_reason": "threshold_crossed" if mixture_crossing_time is not None else "max_batches_reached",
@@ -127,22 +148,44 @@ def simulate_certification_grid(
             for index in range(len(q1_values))
         ]
         best_grid_crossing_times = [outcome["best_grid_crossing_time"] for outcome in outcomes]
+        continuous_oracle_crossing_times = [outcome["continuous_oracle_crossing_time"] for outcome in outcomes]
         mixture_certified_count = sum(crossing_time is not None for crossing_time in mixture_crossing_times)
         mixture_probability = mixture_certified_count / trials
         mixture_probability_se = _binomial_standard_error(mixture_probability, trials)
         monte_carlo_tolerance = 3.0 * mixture_probability_se
+        component_probabilities = [
+            sum(value is not None for value in values) / trials
+            for values in component_crossing_times
+        ]
+        component_probability_ses = [
+            _binomial_standard_error(probability, trials)
+            for probability in component_probabilities
+        ]
         mixture_stop_draws = [_censored_time(value, max_draws) for value in mixture_crossing_times]
+        kl_p_q0 = bernoulli_kl_divergence(p_fail, q0)
+        kl_p_q1 = [bernoulli_kl_divergence(p_fail, q1_value) for q1_value in q1_values]
+        growth_rates = [
+            bernoulli_lr_expected_log_growth(p_fail, q0, q1_value)
+            for q1_value in q1_values
+        ]
+        continuous_oracle_available = p_fail < q0
+        continuous_oracle_stop_draws = (
+            [_censored_time(value, max_draws) for value in continuous_oracle_crossing_times]
+            if continuous_oracle_available
+            else None
+        )
         row = {
+            "p_true": p_fail,
             "p_fail": p_fail,
             "trials": trials,
+            "q0": q0,
+            "alpha": alpha,
             "q1_grid": q1_values,
             "mixture_weights": weights,
             "certification_probability_mix": mixture_probability,
             "certification_probability_mix_se": mixture_probability_se,
-            "certification_probability_by_q1": [
-                sum(value is not None for value in values) / trials
-                for values in component_crossing_times
-            ],
+            "certification_probability_by_q1": component_probabilities,
+            "certification_probability_by_q1_se": component_probability_ses,
             "mean_tau_mix": mean(mixture_stop_draws),
             "median_tau_mix": median(mixture_stop_draws),
             "mean_tau_by_q1": [
@@ -155,21 +198,47 @@ def simulate_certification_grid(
             ],
             "mean_tau_best_grid": mean(_censored_time(value, max_draws) for value in best_grid_crossing_times),
             "median_tau_best_grid": median(_censored_time(value, max_draws) for value in best_grid_crossing_times),
+            "continuous_oracle_available": continuous_oracle_available,
+            "certification_probability_continuous_oracle": (
+                sum(value is not None for value in continuous_oracle_crossing_times) / trials
+                if continuous_oracle_available
+                else None
+            ),
+            "mean_tau_continuous_oracle": (
+                mean(continuous_oracle_stop_draws) if continuous_oracle_stop_draws is not None else None
+            ),
+            "median_tau_continuous_oracle": (
+                median(continuous_oracle_stop_draws) if continuous_oracle_stop_draws is not None else None
+            ),
             "noncertification_rate_mix": 1.0 - mixture_probability,
             "noncertification_rate_by_q1": [
                 sum(value is None for value in values) / trials
                 for values in component_crossing_times
             ],
             "monte_carlo_tolerance": monte_carlo_tolerance,
+            "monte_carlo_tolerance_by_q1": [3.0 * value for value in component_probability_ses],
+            "passes_alpha_check_mix": p_fail < q0 or mixture_probability <= alpha + monte_carlo_tolerance,
+            "passes_alpha_check_by_q1": [
+                p_fail < q0 or probability <= alpha + 3.0 * standard_error
+                for probability, standard_error in zip(component_probabilities, component_probability_ses)
+            ],
+            "kl_p_q0": kl_p_q0,
+            "kl_p_q1": kl_p_q1,
+            "growth_rate_by_q1": growth_rates,
+            "tau_approx_by_q1": [_approximate_stopping_time(value, alpha) for value in growth_rates],
+            "continuous_oracle_growth_rate": kl_p_q0,
+            "tau_approx_continuous_oracle": (
+                _approximate_stopping_time(kl_p_q0, alpha) if continuous_oracle_available else None
+            ),
             "mean_failure_rate_observed": sum(int(outcome["path_total_failures"]) for outcome in outcomes)
             / (trials * max_draws),
-            "passes_alpha_check": p_fail < q0 or mixture_probability <= alpha + monte_carlo_tolerance,
             # Legacy aliases retain compatibility with existing reports.
             "certification_probability": mixture_probability,
             "certification_probability_se": mixture_probability_se,
             "average_tests_used": mean(mixture_stop_draws),
             "median_tests_used": median(mixture_stop_draws),
         }
+        row["passes_alpha_check"] = row["passes_alpha_check_mix"] and all(row["passes_alpha_check_by_q1"])
         for stop_draw in range(batch_size, max_draws + 1, batch_size):
             row[f"prob_stop_after_{stop_draw}_draws"] = mixture_stop_draws.count(stop_draw) / trials
         rows.append(row)
@@ -212,6 +281,10 @@ def _minimum_crossing_time(crossing_times: Sequence[int | None]) -> int | None:
 
 def _censored_time(crossing_time: int | None, max_draws: int) -> int:
     return crossing_time if crossing_time is not None else max_draws
+
+
+def _approximate_stopping_time(growth_rate: float, alpha: float) -> float | None:
+    return math.log(1.0 / alpha) / growth_rate if growth_rate > 0 else None
 
 
 def _binomial_standard_error(rate: float, n: int) -> float:

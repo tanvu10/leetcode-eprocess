@@ -2,6 +2,8 @@ import math
 import random
 
 from leetcode_eprocess.evalues import (
+    bernoulli_kl_divergence,
+    bernoulli_lr_expected_log_growth,
     binomial_lower_tail_pvalue,
     compute_binomial_lr_evalue,
     compute_binomial_lr_log_evalue,
@@ -101,3 +103,19 @@ def test_log_space_mixture_remains_finite_when_direct_values_overflow():
 def test_logsumexp_handles_infinite_boundaries():
     assert logsumexp([-math.inf, -math.inf]) == -math.inf
     assert logsumexp([0.0, math.inf]) == math.inf
+
+def test_bernoulli_kl_divergence_handles_interior_and_boundaries():
+    expected = 0.10 * math.log(0.10 / 0.30) + 0.90 * math.log(0.90 / 0.70)
+
+    assert math.isclose(bernoulli_kl_divergence(0.10, 0.30), expected)
+    assert bernoulli_kl_divergence(0.0, 0.0) == 0.0
+    assert bernoulli_kl_divergence(1.0, 1.0) == 0.0
+    assert bernoulli_kl_divergence(0.10, 0.0) == math.inf
+    assert bernoulli_kl_divergence(0.90, 1.0) == math.inf
+
+def test_expected_log_growth_matches_kl_difference():
+    growth = bernoulli_lr_expected_log_growth(0.05, 0.30, 0.10)
+    expected = bernoulli_kl_divergence(0.05, 0.30) - bernoulli_kl_divergence(0.05, 0.10)
+
+    assert math.isclose(growth, expected)
+    assert growth > 0
