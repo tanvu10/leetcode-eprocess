@@ -72,7 +72,15 @@ def experiment_config(tmp_path):
             "sample_with_replacement": False,
         },
         "execution": {"timeout_sec": 3, "cleanup_workdir": True},
-        "evalues": {"alpha": 0.1, "q0": 0.30, "q1": 0.10, "initial_capital": 1.0},
+        "evalues": {
+            "alpha": 0.1,
+            "q0": 0.30,
+            "q1": 0.10,
+            "q1_grid": [0.10],
+            "mixture_weights": [1.0],
+            "initial_capital": 1.0,
+        },
+        "certification": {"mode": "benchmark", "max_draws": 48, "deployed_method": "mixture"},
         "search_control": {"small_failure_threshold": 1, "moderate_failure_threshold": 3},
     }
 
@@ -150,6 +158,42 @@ def test_certification_sequence_is_executed_only_once(tmp_path):
     assert len(certification_calls) == 48
     assert not any(value.endswith("_fixed_certification") for value in runner.provider_calls)
     assert not any(value.endswith("_certification") for value in runner.provider_calls)
+
+
+def test_operational_mode_stops_execution_at_exact_mixture_crossing(tmp_path):
+    class CountingRunner(PythonCaseRunner):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.provider_calls = []
+
+        def run_case(self, attempt, problem, case):
+            self.provider_calls.append(attempt.provider_type)
+            return super().run_case(attempt, problem, case)
+
+    cfg = experiment_config(tmp_path)
+    cfg["certification"]["mode"] = "operational"
+    write_reference_toy_problem(tmp_path / "data", "toy-task")
+    runner = CountingRunner(tmp_path / "tmp", timeout_sec=3)
+    evaluator = CandidateEvaluator(runner)
+
+    summary = run_experiment_one_task(
+        config=cfg,
+        task_id="toy-task",
+        procedure_root=tmp_path / "runs" / "unit",
+        evaluator=evaluator,
+        provider_type="reference",
+        certification_rounds=None,
+        overwrite_splits=True,
+    )
+
+    certification_calls = [value for value in runner.provider_calls if value.endswith("_certification_path")]
+    assert len(certification_calls) == 10
+    assert summary["certification_mode"] == "operational"
+    assert summary["arms"][ARM_REPAIR_FIXED]["status"] == "not_run_in_operational_mode"
+    assert summary["arms"][ARM_REPAIR_EPROCESS]["certified"]
+    assert summary["arms"][ARM_REPAIR_EPROCESS]["total_draws"] == 10
+    outcomes_path = tmp_path / "runs" / "unit" / "task_toy-task" / "certification" / "outcomes.jsonl"
+    assert len(outcomes_path.read_text(encoding="utf-8").splitlines()) == 10
 
 
 def test_experiment_results_table_has_one_row_per_task_arm_seed(tmp_path):

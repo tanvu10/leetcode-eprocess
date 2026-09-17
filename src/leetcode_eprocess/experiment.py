@@ -9,9 +9,10 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
+from .certification import analyze_certification_outcomes
 from .dataset import ensure_case_split, load_case_split, load_cases, load_problem, subset_cases
 from .evaluator import CandidateEvaluator
-from .evalues import binomial_lower_tail_pvalue
+from .evalues import binomial_lower_tail_pvalue, should_stop_log, update_log_mixture_eprocess
 from .jsonio import append_jsonl, read_json, write_json, write_jsonl
 from .multiple_testing import write_ebh_report
 from .openai_provider import OpenAIAttemptProvider, ReferenceAttemptProvider
@@ -65,7 +66,7 @@ def run_experiment_tasks(
     task_ids: list[str],
     run_label: str | None = None,
     provider_type: str | None = None,
-    certification_rounds: int = 3,
+    certification_rounds: int | None = None,
     overwrite_splits: bool = False,
     continue_on_error: bool = True,
     resume: bool = False,
@@ -85,6 +86,7 @@ def run_experiment_tasks(
     summary = read_json(summary_path) if resume and summary_path.exists() else {
         "procedure_root": str(procedure_root),
         "mode": "experiment_arms",
+        "certification_mode": config.get("certification", {}).get("mode", "benchmark"),
         "arms": list(EXPERIMENT_ARMS),
         "provider_type": provider_type or config["attempt_provider"]["provider_type"],
         "task_ids": task_ids,
@@ -135,7 +137,7 @@ def run_experiment_one_task(
     procedure_root: Path,
     evaluator: CandidateEvaluator,
     provider_type: str,
-    certification_rounds: int,
+    certification_rounds: int | None,
     overwrite_splits: bool,
 ) -> dict[str, Any]:
     data_root = Path(config["paths"]["data_root"])
@@ -178,7 +180,14 @@ def run_experiment_one_task(
     repair_fixed = {"arm": ARM_REPAIR_FIXED, "status": "no_selected_candidate"}
     repair_eprocess = {"arm": ARM_REPAIR_EPROCESS, "status": "no_selected_candidate"}
     if selected is not None:
-        max_certification_draws = int(config["sampling"]["certification_case_sample_size"]) * certification_rounds
+        certification_mode = config.get("certification", {}).get("mode", "benchmark")
+        batch_size = int(config["sampling"]["certification_case_sample_size"])
+        max_certification_draws = (
+            batch_size * certification_rounds
+            if certification_rounds is not None
+            else int(config.get("certification", {}).get("max_draws", 3 * batch_size))
+        )
+        analysis_rounds = math.ceil(max_certification_draws / batch_size)
         cert_sequence_seed = certification_sequence_seed(config, task_id, max_certification_draws)
         cert_sequence = evaluator.select_cases(cert_cases, max_certification_draws, cert_sequence_seed, sample_with_replacement=True)
         write_json(
@@ -197,34 +206,62 @@ def run_experiment_one_task(
             attempt=selected,
             sequence_seed=cert_sequence_seed,
             run_root=task_root / "certification",
-        )
-        repair_fixed = run_repair_fixed_arm(
+            mode=certification_mode,
             config=config,
-            problem=problem,
-            evaluator=evaluator,
-            attempt=selected,
-            sequence_seed=cert_sequence_seed,
-            certification_result=certification_result,
-            run_root=task_root / ARM_REPAIR_FIXED,
         )
-        repair_eprocess = run_repair_eprocess_arm(
-            config=config,
-            problem=problem,
-            evaluator=evaluator,
-            attempt=selected,
-            sequence_seed=cert_sequence_seed,
-            certification_result=certification_result,
-            run_root=task_root / ARM_REPAIR_EPROCESS,
-            rounds=certification_rounds,
+        failure_path = [int(result.status != AttemptStatus.SUCCESS) for result in certification_result.case_results]
+        certification_analysis = analyze_certification_outcomes(
+            failure_path,
+            q0=float(config["evalues"]["q0"]),
+            alpha=float(config["evalues"]["alpha"]),
+            q1_grid=config["evalues"]["q1_grid"],
+            mixture_weights=config["evalues"]["mixture_weights"],
+            initial_capital=float(config["evalues"]["initial_capital"]),
         )
+        write_certification_analysis(task_root / "certification", certification_analysis)
+        if certification_mode == "benchmark":
+            repair_fixed = run_repair_fixed_arm(
+                config=config,
+                problem=problem,
+                evaluator=evaluator,
+                attempt=selected,
+                sequence_seed=cert_sequence_seed,
+                certification_result=certification_result,
+                run_root=task_root / ARM_REPAIR_FIXED,
+            )
+            repair_eprocess = run_repair_eprocess_arm(
+                config=config,
+                problem=problem,
+                evaluator=evaluator,
+                attempt=selected,
+                sequence_seed=cert_sequence_seed,
+                certification_result=certification_result,
+                run_root=task_root / ARM_REPAIR_EPROCESS,
+                rounds=analysis_rounds,
+            )
+        else:
+            repair_fixed = {
+                "arm": ARM_REPAIR_FIXED,
+                "status": "not_run_in_operational_mode",
+                "method": "fixed_sample_exact_binomial",
+            }
+            write_json(task_root / ARM_REPAIR_FIXED / "final_summary.json", repair_fixed)
+            repair_eprocess = operational_mixture_summary(
+                attempt=selected,
+                certification_result=certification_result,
+                analysis=certification_analysis,
+            )
+            write_json(task_root / ARM_REPAIR_EPROCESS / "final_summary.json", repair_eprocess)
         audit_result = evaluate_audit(config=config, problem=problem, audit_cases=audit_cases, evaluator=evaluator, attempt=selected)
-        attach_audit_result(task_root / ARM_REPAIR_FIXED, repair_fixed, audit_result)
+        if certification_mode == "benchmark":
+            attach_audit_result(task_root / ARM_REPAIR_FIXED, repair_fixed, audit_result)
         attach_audit_result(task_root / ARM_REPAIR_EPROCESS, repair_eprocess, audit_result)
 
     return {
         "task_id": task_id,
         "difficulty": problem.difficulty,
         "case_count": len(cases),
+        "certification_mode": config.get("certification", {}).get("mode", "benchmark"),
         "split": split,
         "selected_candidate": dataclass_to_dict(selected) if selected else None,
         "repair_search": repair_search.final_summary(),
@@ -375,6 +412,8 @@ def execute_certification_path(
     attempt: AttemptRecord,
     sequence_seed: str,
     run_root: Path,
+    mode: str,
+    config: dict[str, Any],
 ) -> AttemptResult:
     run_root.mkdir(parents=True, exist_ok=True)
     path_attempt = AttemptRecord(
@@ -384,14 +423,28 @@ def execute_certification_path(
         attempt.code_path,
         dict(attempt.metadata),
     )
-    result = evaluator.evaluate_cases(
-        attempt=path_attempt,
-        problem=problem,
-        cases=cert_sequence,
-        sample_seed=sequence_seed,
-        sample_with_replacement=True,
-        requested_sample_size=len(cert_sequence),
-    )
+    if mode == "benchmark":
+        result = evaluator.evaluate_cases(
+            attempt=path_attempt,
+            problem=problem,
+            cases=cert_sequence,
+            sample_seed=sequence_seed,
+            sample_with_replacement=True,
+            requested_sample_size=len(cert_sequence),
+        )
+        operational_stop = False
+    elif mode == "operational":
+        result = evaluate_operational_certification_path(
+            config=config,
+            problem=problem,
+            cert_sequence=cert_sequence,
+            evaluator=evaluator,
+            attempt=path_attempt,
+            sequence_seed=sequence_seed,
+        )
+        operational_stop = result.total_cases < len(cert_sequence)
+    else:
+        raise ValueError(f"unknown certification mode {mode!r}")
     write_jsonl(run_root / "attempts.jsonl", [dataclass_to_dict(path_attempt)])
     write_jsonl(run_root / "grading.jsonl", [dataclass_to_dict(result)])
     outcomes = [
@@ -416,15 +469,125 @@ def execute_certification_path(
         {
             "task_id": problem.task_id,
             "selected_attempt_id": attempt.attempt_id,
+            "mode": mode,
             "sequence_seed": sequence_seed,
+            "planned_draws": len(cert_sequence),
             "total_draws": result.total_cases,
             "unique_case_count": len(set(result.sampled_case_ids)),
             "total_failures": result.failure_cases,
             "runtime_sec_total": result.runtime_sec_total,
+            "operational_stop": operational_stop,
             "outcomes_path": str(run_root / "outcomes.jsonl"),
         },
     )
     return result
+
+
+def evaluate_operational_certification_path(
+    *,
+    config: dict[str, Any],
+    problem: ProblemSpec,
+    cert_sequence: list[TestCase],
+    evaluator: CandidateEvaluator,
+    attempt: AttemptRecord,
+    sequence_seed: str,
+) -> AttemptResult:
+    evalues = config["evalues"]
+    component_log_M = [math.log(float(evalues["initial_capital"]))] * len(evalues["q1_grid"])
+    case_results = []
+    sampled_case_ids = []
+    for draw_index, case in enumerate(cert_sequence, start=1):
+        draw_result = evaluator.evaluate_cases(
+            attempt=attempt,
+            problem=problem,
+            cases=[case],
+            sample_seed=f"{sequence_seed}:draw:{draw_index}",
+            sample_with_replacement=True,
+            requested_sample_size=1,
+        )
+        case_results.extend(draw_result.case_results)
+        sampled_case_ids.extend(draw_result.sampled_case_ids)
+        failure = int(draw_result.failure_cases > 0)
+        component_log_M, mixture_log_M = update_log_mixture_eprocess(
+            component_log_M,
+            z_fail=failure,
+            m=1,
+            q0=float(evalues["q0"]),
+            q1_grid=evalues["q1_grid"],
+            weights=evalues["mixture_weights"],
+        )
+        if should_stop_log(mixture_log_M, float(evalues["alpha"])):
+            break
+    return build_attempt_result(
+        task_id=problem.task_id,
+        attempt_id=attempt.attempt_id,
+        case_results=case_results,
+        sampled_case_ids=sampled_case_ids,
+        evaluator=evaluator,
+        metadata={
+            "sample_seed": sequence_seed,
+            "sample_with_replacement": True,
+            "requested_sample_size": len(cert_sequence),
+            "certification_mode": "operational",
+        },
+    )
+
+
+def build_attempt_result(
+    *,
+    task_id: str,
+    attempt_id: str,
+    case_results: list,
+    sampled_case_ids: list[str],
+    evaluator: CandidateEvaluator,
+    metadata: dict[str, Any],
+) -> AttemptResult:
+    success_cases = sum(result.status == AttemptStatus.SUCCESS for result in case_results)
+    durations = [result.duration_sec for result in case_results if result.duration_sec is not None]
+    return AttemptResult(
+        task_id,
+        attempt_id,
+        len(case_results),
+        success_cases,
+        len(case_results) - success_cases,
+        case_results,
+        sampled_case_ids,
+        evaluator.build_feedback_summary(case_results),
+        sum(durations) if durations else None,
+        mean(durations) if durations else None,
+        max(durations) if durations else None,
+        metadata,
+    )
+
+
+def write_certification_analysis(run_root: Path, analysis: dict[str, Any]) -> None:
+    summary = {key: value for key, value in analysis.items() if key != "paths"}
+    write_json(run_root / "analysis_summary.json", summary)
+    write_jsonl(run_root / "analysis_paths.jsonl", analysis["paths"])
+
+
+def operational_mixture_summary(
+    *,
+    attempt: AttemptRecord,
+    certification_result: AttemptResult,
+    analysis: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "arm": ARM_REPAIR_EPROCESS,
+        "status": "ok",
+        "method": "mixture_eprocess_operational",
+        "certified": analysis["mixture_certified"],
+        "stop_reason": "threshold_crossed" if analysis["mixture_certified"] else "max_draws_reached",
+        "selected_candidate": dataclass_to_dict(attempt),
+        "total_draws": certification_result.total_cases,
+        "unique_case_count": len(set(certification_result.sampled_case_ids)),
+        "total_failures": certification_result.failure_cases,
+        "final_M": analysis["mixture_final_M"],
+        "final_log_M": analysis["mixture_final_log_M"],
+        "mixture_crossing_time": analysis["mixture_crossing_time"],
+        "component_results": analysis["component_results"],
+        "certification_runtime_sec_total": certification_result.runtime_sec_total,
+    }
 
 
 def derive_certification_result(

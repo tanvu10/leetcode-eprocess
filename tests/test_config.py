@@ -84,3 +84,21 @@ def test_grid_and_weight_lengths_must_match(tmp_path):
 def test_grid_and_weights_must_be_provided_together(tmp_path):
     with pytest.raises(ValueError, match="provided together"):
         load_config(write_config(tmp_path, {"q1_grid": [0.10]}))
+
+
+@pytest.mark.parametrize(
+    ("certification", "message"),
+    [
+        ({"mode": "invalid"}, "certification.mode"),
+        ({"max_draws": 0}, "certification.max_draws"),
+        ({"deployed_method": "fixed_q1"}, "certification.deployed_method"),
+    ],
+)
+def test_certification_settings_are_validated(tmp_path, certification, message):
+    config_dir = tmp_path / "configs"
+    config_dir.mkdir()
+    path = config_dir / "test.yaml"
+    path.write_text(yaml.safe_dump({"certification": certification}), encoding="utf-8")
+
+    with pytest.raises(ValueError, match=message):
+        load_config(path)

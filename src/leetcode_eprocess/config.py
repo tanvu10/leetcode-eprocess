@@ -12,6 +12,7 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "sampling": {"split_seed": 20260712, "search_fraction": 0.4, "certification_fraction": 0.3, "search_case_sample_size": 8, "certification_case_sample_size": 16, "sample_with_replacement": False},
     "execution": {"timeout_sec": 8, "cleanup_workdir": True},
     "evalues": {"alpha": 0.1, "q0": 0.30, "q1": 0.10, "initial_capital": 1.0},
+    "certification": {"mode": "benchmark", "max_draws": 48, "deployed_method": "mixture"},
     "search_control": {"small_failure_threshold": 1, "moderate_failure_threshold": 3},
     "llm": {"model": "gpt-5-nano", "api_base": "https://api.openai.com/v1", "api_key_env_var": "OPENAI_API_KEY", "max_output_tokens": 8000, "timeout_sec": 120, "max_history_items": 4, "store": False, "reasoning_effort": "minimal", "max_retries": 2, "retry_initial_delay_sec": 1.0, "retry_backoff": 2.0},
     "logging": {"save_jsonl": True, "save_config_snapshot": True},
@@ -61,6 +62,12 @@ def validate_config(cfg: dict[str, Any]) -> None:
         raise ValueError("evalues.mixture_weights must sum to 1")
     if cfg["evalues"]["initial_capital"] <= 0:
         raise ValueError("evalues.initial_capital must be > 0")
+    if cfg["certification"]["mode"] not in {"benchmark", "operational"}:
+        raise ValueError("certification.mode must be 'benchmark' or 'operational'")
+    if cfg["certification"]["max_draws"] < 1:
+        raise ValueError("certification.max_draws must be >= 1")
+    if cfg["certification"]["deployed_method"] != "mixture":
+        raise ValueError("certification.deployed_method must be 'mixture'")
 
 def _normalize_evalue_config(cfg: dict[str, Any], *, supplied: dict[str, Any]) -> None:
     evalues = cfg["evalues"]

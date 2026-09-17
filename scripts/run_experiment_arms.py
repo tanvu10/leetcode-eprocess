@@ -23,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int)
     parser.add_argument("--provider", choices=["openai", "reference"])
     parser.add_argument("--run-label")
-    parser.add_argument("--certification-rounds", type=int, default=3)
+    parser.add_argument("--certification-rounds", type=int, help="Legacy override; otherwise use certification.max_draws from config.")
     parser.add_argument("--overwrite-splits", action="store_true")
     parser.add_argument("--resume", action="store_true", help="Reuse an existing run folder and skip tasks already present in procedure_summary.json.")
     parser.add_argument("--stop-on-error", action="store_true", help="Stop the whole run when one task fails. Default records the error and continues.")
