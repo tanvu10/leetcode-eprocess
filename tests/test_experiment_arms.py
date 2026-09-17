@@ -7,6 +7,7 @@ from leetcode_eprocess.experiment import (
     ARM_REPAIR_EPROCESS,
     ARM_REPAIR_FIXED,
     flatten_experiment_summary,
+    flatten_paper1_method_results,
     run_experiment_one_task,
     write_experiment_results,
 )
@@ -239,6 +240,29 @@ def test_experiment_results_table_has_one_row_per_task_arm_seed(tmp_path):
     assert (tmp_path / "runs" / "unit" / "eprocess_ebh_summary.json").exists()
     assert (tmp_path / "runs" / "unit" / "eprocess_ebh_results.csv").exists()
 
+    paper1_task_path = tmp_path / "runs" / "unit" / "paper1_task_results.jsonl"
+    paper1_method_path = tmp_path / "runs" / "unit" / "paper1_method_results.jsonl"
+    paper1_tasks = [json.loads(line) for line in paper1_task_path.read_text(encoding="utf-8").splitlines()]
+    paper1_methods = [json.loads(line) for line in paper1_method_path.read_text(encoding="utf-8").splitlines()]
+    assert len(paper1_tasks) == 1
+    assert paper1_tasks[0]["mixture_certified"]
+    assert paper1_tasks[0]["mixture_tau"] == 10
+    assert paper1_tasks[0]["best_grid_q1"] == 0.10
+    assert paper1_tasks[0]["fixed_sample_certified"]
+    assert paper1_tasks[0]["q1_grid"] == [0.10]
+    assert {row["method"] for row in paper1_methods} == {
+        "fixed_q1",
+        "mixture",
+        "best_grid_oracle",
+        "fixed_sample",
+    }
+    mixture_row = next(row for row in paper1_methods if row["method"] == "mixture")
+    fixed_q1_row = next(row for row in paper1_methods if row["method"] == "fixed_q1")
+    assert mixture_row["crossing_time"] == 10
+    assert mixture_row["final_log_M"] == fixed_q1_row["final_log_M"]
+    assert (tmp_path / "runs" / "unit" / "paper1_task_results.csv").exists()
+    assert (tmp_path / "runs" / "unit" / "paper1_method_results.csv").exists()
+
 
 def test_flattened_error_task_keeps_three_arm_rows(tmp_path):
     cfg = experiment_config(tmp_path)
@@ -259,6 +283,70 @@ def test_flattened_error_task_keeps_three_arm_rows(tmp_path):
     assert len(rows) == 3
     assert {row["arm"] for row in rows} == {ARM_ONE_SHOT, ARM_REPAIR_FIXED, ARM_REPAIR_EPROCESS}
     assert all(row["status"] == "error" for row in rows)
+
+
+def test_paper1_method_results_have_one_row_per_component_and_comparator(tmp_path):
+    cfg = experiment_config(tmp_path)
+    cfg["evalues"].update(
+        {
+            "q1_grid": [0.05, 0.10],
+            "mixture_weights": [0.4, 0.6],
+        }
+    )
+    summary = {
+        "provider_type": "reference",
+        "tasks": [
+            {
+                "task_id": "toy-task",
+                "difficulty": "Medium",
+                "status": "ok",
+                "certification_mode": "benchmark",
+                "certification_analysis": {
+                    "total_draws": 20,
+                    "total_failures": 1,
+                    "component_results": [
+                        {
+                            "q1": 0.05,
+                            "weight": 0.4,
+                            "certified": True,
+                            "crossing_time": 12,
+                            "final_log_M": 3.0,
+                            "final_M": 20.0,
+                        },
+                        {
+                            "q1": 0.10,
+                            "weight": 0.6,
+                            "certified": True,
+                            "crossing_time": 10,
+                            "final_log_M": 4.0,
+                            "final_M": 55.0,
+                        },
+                    ],
+                    "mixture_certified": True,
+                    "mixture_crossing_time": 11,
+                    "mixture_final_log_M": 3.5,
+                    "mixture_final_M": 33.0,
+                    "best_grid_q1": 0.10,
+                    "best_grid_crossing_time": 10,
+                },
+                "arms": {
+                    ARM_REPAIR_FIXED: {"certified": True, "p_value": 0.01},
+                    ARM_REPAIR_EPROCESS: {},
+                },
+            }
+        ],
+    }
+
+    rows = flatten_paper1_method_results(summary, cfg)
+
+    assert len(rows) == 5
+    assert [row["q1"] for row in rows if row["method"] == "fixed_q1"] == [0.05, 0.10]
+    oracle = next(row for row in rows if row["method"] == "best_grid_oracle")
+    assert oracle["q1"] == 0.10
+    assert oracle["crossing_time"] == 10
+    fixed_sample = next(row for row in rows if row["method"] == "fixed_sample")
+    assert fixed_sample["crossing_time"] == 20
+    assert fixed_sample["p_value"] == 0.01
 
 
 def test_openai_attempt_metadata_records_usage_and_latency(tmp_path, monkeypatch):

@@ -58,6 +58,66 @@ RESULT_COLUMNS = [
     "error_type",
     "error",
 ]
+PAPER1_TASK_COLUMNS = [
+    "task_id",
+    "difficulty",
+    "model",
+    "seed",
+    "status",
+    "certification_mode",
+    "q0",
+    "alpha",
+    "q1_grid",
+    "mixture_weights",
+    "selected_candidate_id",
+    "search_attempts",
+    "certification_draws",
+    "certification_failures",
+    "mixture_certified",
+    "mixture_tau",
+    "mixture_final_log_M",
+    "best_grid_q1",
+    "best_grid_tau",
+    "maximum_log_regret",
+    "regret_bound_holds",
+    "fixed_sample_certified",
+    "fixed_sample_p_value",
+    "audit_failures",
+    "audit_total",
+    "audit_fail_rate",
+    "model_calls",
+    "tokens",
+    "cost",
+    "latency_sec",
+    "execution_time_sec",
+    "error_type",
+    "error",
+]
+PAPER1_METHOD_COLUMNS = [
+    "task_id",
+    "difficulty",
+    "model",
+    "seed",
+    "status",
+    "certification_mode",
+    "q0",
+    "alpha",
+    "method",
+    "q1",
+    "weight",
+    "certified",
+    "crossing_time",
+    "final_log_M",
+    "final_M",
+    "p_value",
+    "total_draws",
+    "total_failures",
+    "audit_failures",
+    "audit_total",
+    "audit_fail_rate",
+    "error_type",
+    "error",
+]
 
 
 def run_experiment_tasks(
@@ -179,6 +239,8 @@ def run_experiment_one_task(
     selected = select_candidate(repair_search, task_id)
     repair_fixed = {"arm": ARM_REPAIR_FIXED, "status": "no_selected_candidate"}
     repair_eprocess = {"arm": ARM_REPAIR_EPROCESS, "status": "no_selected_candidate"}
+    certification_analysis = None
+    certification_execution = None
     if selected is not None:
         certification_mode = config.get("certification", {}).get("mode", "benchmark")
         batch_size = int(config["sampling"]["certification_case_sample_size"])
@@ -219,6 +281,7 @@ def run_experiment_one_task(
             initial_capital=float(config["evalues"]["initial_capital"]),
         )
         write_certification_analysis(task_root / "certification", certification_analysis)
+        certification_execution = summarize_attempt_result(certification_result)
         if certification_mode == "benchmark":
             repair_fixed = run_repair_fixed_arm(
                 config=config,
@@ -264,6 +327,8 @@ def run_experiment_one_task(
         "certification_mode": config.get("certification", {}).get("mode", "benchmark"),
         "split": split,
         "selected_candidate": dataclass_to_dict(selected) if selected else None,
+        "certification_execution": certification_execution,
+        "certification_analysis": certification_analysis_summary(certification_analysis),
         "repair_search": repair_search.final_summary(),
         "repair_search_attempts": summarize_history(repair_search),
         "arms": {
@@ -561,9 +626,15 @@ def build_attempt_result(
 
 
 def write_certification_analysis(run_root: Path, analysis: dict[str, Any]) -> None:
-    summary = {key: value for key, value in analysis.items() if key != "paths"}
+    summary = certification_analysis_summary(analysis)
     write_json(run_root / "analysis_summary.json", summary)
     write_jsonl(run_root / "analysis_paths.jsonl", analysis["paths"])
+
+
+def certification_analysis_summary(analysis: dict[str, Any] | None) -> dict[str, Any] | None:
+    if analysis is None:
+        return None
+    return {key: value for key, value in analysis.items() if key != "paths"}
 
 
 def operational_mixture_summary(
@@ -691,8 +762,213 @@ def write_experiment_results(procedure_root: Path, summary: dict[str, Any], conf
             writer.writerows({_csv_key: _csv_value(value) for _csv_key, value in row.items()} for row in rows)
     else:
         csv_path.write_text("", encoding="utf-8")
+    write_paper1_results(procedure_root, summary, config)
     write_ebh_report(procedure_root, rows, alpha=float(config["evalues"]["alpha"]), arm=ARM_REPAIR_EPROCESS)
     return rows
+
+
+def write_paper1_results(
+    procedure_root: Path,
+    summary: dict[str, Any],
+    config: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    task_rows = [normalize_columns(row, PAPER1_TASK_COLUMNS) for row in flatten_paper1_task_results(summary, config)]
+    method_rows = [normalize_columns(row, PAPER1_METHOD_COLUMNS) for row in flatten_paper1_method_results(summary, config)]
+    write_result_table(procedure_root / "paper1_task_results", task_rows, PAPER1_TASK_COLUMNS)
+    write_result_table(procedure_root / "paper1_method_results", method_rows, PAPER1_METHOD_COLUMNS)
+    return task_rows, method_rows
+
+
+def write_result_table(path_without_suffix: Path, rows: list[dict[str, Any]], columns: list[str]) -> None:
+    jsonl_path = path_without_suffix.with_suffix(".jsonl")
+    csv_path = path_without_suffix.with_suffix(".csv")
+    jsonl_path.write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in rows), encoding="utf-8")
+    if not rows:
+        csv_path.write_text("", encoding="utf-8")
+        return
+    with csv_path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(
+            {column: _csv_value(row.get(column)) for column in columns}
+            for row in rows
+        )
+
+
+def flatten_paper1_task_results(summary: dict[str, Any], config: dict[str, Any]) -> list[dict[str, Any]]:
+    experiment_seed, model = experiment_seed_and_model(summary, config)
+    rows = []
+    for task in summary.get("tasks", []):
+        base = paper1_base_row(config, task, experiment_seed, model)
+        if task.get("status") == "error":
+            rows.append(base | {
+                "status": "error",
+                "error_type": task.get("error_type"),
+                "error": task.get("error"),
+            })
+            continue
+        analysis = task.get("certification_analysis") or {}
+        arms = task.get("arms") or {}
+        fixed = arms.get(ARM_REPAIR_FIXED) or {}
+        repair = arms.get(ARM_REPAIR_EPROCESS) or {}
+        audit = repair.get("audit") or fixed.get("audit") or {}
+        execution = task.get("certification_execution") or {}
+        rows.append(base | {
+            "status": "ok" if analysis else repair.get("status", task.get("status", "ok")),
+            "selected_candidate_id": (task.get("selected_candidate") or {}).get("attempt_id"),
+            "search_attempts": (task.get("repair_search") or {}).get("attempt_count"),
+            "certification_draws": analysis.get("total_draws"),
+            "certification_failures": analysis.get("total_failures"),
+            "mixture_certified": analysis.get("mixture_certified"),
+            "mixture_tau": analysis.get("mixture_crossing_time"),
+            "mixture_final_log_M": analysis.get("mixture_final_log_M"),
+            "best_grid_q1": analysis.get("best_grid_q1"),
+            "best_grid_tau": analysis.get("best_grid_crossing_time"),
+            "maximum_log_regret": analysis.get("maximum_log_regret"),
+            "regret_bound_holds": analysis.get("regret_bound_holds"),
+            "fixed_sample_certified": fixed.get("certified"),
+            "fixed_sample_p_value": fixed.get("p_value"),
+            "audit_failures": audit.get("failed"),
+            "audit_total": audit.get("total"),
+            "audit_fail_rate": audit.get("fail_rate"),
+            "model_calls": model_calls_for_arm(task, ARM_REPAIR_EPROCESS, repair),
+            "tokens": tokens_for_arm(task, ARM_REPAIR_EPROCESS, repair),
+            "cost": cost_for_arm(task, ARM_REPAIR_EPROCESS, repair),
+            "latency_sec": latency_for_arm(task, ARM_REPAIR_EPROCESS, repair),
+            "execution_time_sec": sum_optional_times(
+                execution.get("runtime_sec_total"),
+                audit.get("runtime_sec_total"),
+            ),
+        })
+    return rows
+
+
+def flatten_paper1_method_results(summary: dict[str, Any], config: dict[str, Any]) -> list[dict[str, Any]]:
+    experiment_seed, model = experiment_seed_and_model(summary, config)
+    rows = []
+    for task in summary.get("tasks", []):
+        base = paper1_method_base_row(config, task, experiment_seed, model)
+        if task.get("status") == "error":
+            rows.extend(
+                base | {
+                    "status": "error",
+                    "method": method,
+                    "q1": q1,
+                    "weight": weight,
+                    "error_type": task.get("error_type"),
+                    "error": task.get("error"),
+                }
+                for method, q1, weight in configured_paper1_methods(config)
+            )
+            continue
+
+        analysis = task.get("certification_analysis") or {}
+        arms = task.get("arms") or {}
+        fixed = arms.get(ARM_REPAIR_FIXED) or {}
+        repair = arms.get(ARM_REPAIR_EPROCESS) or {}
+        audit = repair.get("audit") or fixed.get("audit") or {}
+        common = base | {
+            "status": "ok" if analysis else repair.get("status", task.get("status", "ok")),
+            "total_draws": analysis.get("total_draws"),
+            "total_failures": analysis.get("total_failures"),
+            "audit_failures": audit.get("failed"),
+            "audit_total": audit.get("total"),
+            "audit_fail_rate": audit.get("fail_rate"),
+        }
+        components = analysis.get("component_results") or []
+        component_rows = components or [
+            {"q1": q1, "weight": weight}
+            for q1, weight in zip(config["evalues"]["q1_grid"], config["evalues"]["mixture_weights"])
+        ]
+        rows.extend(
+            common | {
+                "method": "fixed_q1",
+                "q1": component.get("q1"),
+                "weight": component.get("weight"),
+                "certified": component.get("certified"),
+                "crossing_time": component.get("crossing_time"),
+                "final_log_M": component.get("final_log_M"),
+                "final_M": component.get("final_M"),
+            }
+            for component in component_rows
+        )
+        rows.append(common | {
+            "method": "mixture",
+            "certified": analysis.get("mixture_certified"),
+            "crossing_time": analysis.get("mixture_crossing_time"),
+            "final_log_M": analysis.get("mixture_final_log_M"),
+            "final_M": analysis.get("mixture_final_M"),
+        })
+        best_component = component_for_q1(components, analysis.get("best_grid_q1"))
+        rows.append(common | {
+            "method": "best_grid_oracle",
+            "q1": analysis.get("best_grid_q1"),
+            "certified": analysis.get("best_grid_crossing_time") is not None,
+            "crossing_time": analysis.get("best_grid_crossing_time"),
+            "final_log_M": best_component.get("final_log_M") if best_component else None,
+            "final_M": best_component.get("final_M") if best_component else None,
+        })
+        rows.append(common | {
+            "method": "fixed_sample",
+            "certified": fixed.get("certified"),
+            "crossing_time": analysis.get("total_draws") if fixed.get("certified") else None,
+            "p_value": fixed.get("p_value"),
+        })
+    return rows
+
+
+def experiment_seed_and_model(summary: dict[str, Any], config: dict[str, Any]) -> tuple[int, str | None]:
+    provider_type = summary.get("provider_type") or config.get("attempt_provider", {}).get("provider_type")
+    model = config.get("llm", {}).get("model") if provider_type == "openai" else provider_type
+    return config["sampling"]["split_seed"], model
+
+
+def paper1_base_row(
+    config: dict[str, Any],
+    task: dict[str, Any],
+    experiment_seed: int,
+    model: str | None,
+) -> dict[str, Any]:
+    return paper1_method_base_row(config, task, experiment_seed, model) | {
+        "q1_grid": list(config["evalues"]["q1_grid"]),
+        "mixture_weights": list(config["evalues"]["mixture_weights"]),
+    }
+
+
+def paper1_method_base_row(
+    config: dict[str, Any],
+    task: dict[str, Any],
+    experiment_seed: int,
+    model: str | None,
+) -> dict[str, Any]:
+    return {
+        "task_id": task.get("task_id"),
+        "difficulty": task.get("difficulty"),
+        "model": model,
+        "seed": experiment_seed,
+        "certification_mode": task.get("certification_mode") or config.get("certification", {}).get("mode", "benchmark"),
+        "q0": config["evalues"]["q0"],
+        "alpha": config["evalues"]["alpha"],
+    }
+
+
+def configured_paper1_methods(config: dict[str, Any]):
+    for q1, weight in zip(config["evalues"]["q1_grid"], config["evalues"]["mixture_weights"]):
+        yield "fixed_q1", q1, weight
+    yield "mixture", None, None
+    yield "best_grid_oracle", None, None
+    yield "fixed_sample", None, None
+
+
+def component_for_q1(components: list[dict[str, Any]], q1: float | None) -> dict[str, Any] | None:
+    if q1 is None:
+        return None
+    return next((component for component in components if component.get("q1") == q1), None)
+
+
+def sum_optional_times(*values: Any) -> float | None:
+    numbers = [float(value) for value in values if value is not None]
+    return sum(numbers) if numbers else None
 
 
 def flatten_experiment_summary(summary: dict[str, Any], config: dict[str, Any]) -> list[dict[str, Any]]:
@@ -839,6 +1115,10 @@ def _csv_value(value: Any) -> Any:
 
 def normalize_result_row(row: dict[str, Any]) -> dict[str, Any]:
     return {column: row.get(column) for column in RESULT_COLUMNS}
+
+
+def normalize_columns(row: dict[str, Any], columns: list[str]) -> dict[str, Any]:
+    return {column: row.get(column) for column in columns}
 
 
 def make_provider(provider_type: str, task_id: str, artifacts_root: Path, config: dict[str, Any]):
