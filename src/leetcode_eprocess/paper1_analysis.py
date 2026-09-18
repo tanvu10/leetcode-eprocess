@@ -11,7 +11,9 @@ def summarize_method_results(rows: list[dict[str, Any]]) -> list[dict[str, Any]]
         selected = rows if difficulty is None else [row for row in rows if row.get("difficulty") == difficulty]
         grouped: dict[tuple[str | None, float | None], list[dict[str, Any]]] = defaultdict(list)
         for row in selected:
-            grouped[(row.get("method"), row.get("q1"))].append(row)
+            method = row.get("method")
+            component_q1 = row.get("q1") if method == "fixed_q1" else None
+            grouped[(method, component_q1)].append(row)
         for (method, q1), group in sorted(grouped.items(), key=_method_group_sort_key):
             summaries.append(_summarize_method_group(group, difficulty=difficulty, method=method, q1=q1))
     return summaries

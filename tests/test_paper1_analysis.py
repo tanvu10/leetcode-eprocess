@@ -43,6 +43,26 @@ def test_task_summary_reports_regret_checks_and_mixture_metrics():
     assert [row["difficulty"] for row in summary["by_difficulty"]] == ["Easy", "Hard"]
 
 
+def test_best_grid_oracle_is_aggregated_as_one_method_not_by_winning_q1():
+    rows = [
+        method_row("task-1", "Easy", "best_grid_oracle", True, 7, q1=0.02),
+        method_row("task-2", "Easy", "best_grid_oracle", True, 10, q1=0.10),
+        method_row("task-3", "Easy", "best_grid_oracle", False, None, q1=None),
+    ]
+
+    overall = [
+        row
+        for row in summarize_method_results(rows)
+        if row["difficulty"] == "all" and row["method"] == "best_grid_oracle"
+    ]
+
+    assert len(overall) == 1
+    assert overall[0]["q1"] is None
+    assert overall[0]["task_count"] == 3
+    assert overall[0]["certification_rate"] == 2 / 3
+    assert overall[0]["median_crossing_time_certified"] == 8.5
+
+
 def method_row(task_id, difficulty, method, certified, crossing_time, *, q1=None, weight=None, audit_failures=0):
     return {
         "task_id": task_id,
