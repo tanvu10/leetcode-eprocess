@@ -1,8 +1,12 @@
 from pathlib import Path
 
+import pytest
+
+from leetcode_eprocess.batch_worker import evaluate_payload
 from leetcode_eprocess.jsonio import write_json, write_jsonl
 from leetcode_eprocess.paired_benchmark import (
     FrozenCandidate,
+    _case_isolation_mode,
     analyze_exhaustive_candidates,
     attach_separate_ebh,
     compare_legacy_audit,
@@ -107,6 +111,63 @@ def test_audit_replay_compares_every_case_status():
 
     assert replay["checked"]
     assert replay["mismatches"] == 2
+
+
+def test_fork_worker_preserves_case_isolation_and_failure_reasons():
+    if not hasattr(__import__("os"), "fork"):
+        pytest.skip("fork backend is unavailable")
+    payload = {
+        "code": (
+            "class Solution:\n"
+            "    def solve(self, value):\n"
+            "        if value < 0:\n"
+            "            raise ValueError('bad')\n"
+            "        return value\n"
+        ),
+        "entry_point": "Solution().solve",
+        "timeout_sec": 1,
+        "cases": [
+            {"case_id": "pass", "assertion": "assert candidate(1) == 1"},
+            {"case_id": "assert", "assertion": "assert candidate(1) == 2"},
+            {"case_id": "runtime", "assertion": "assert candidate(-1) == 1"},
+            {"case_id": "attribute", "assertion": "assert candidate.missing == 1"},
+        ],
+    }
+
+    results = evaluate_payload(payload)["case_results"]
+
+    assert [row["reason"] for row in results] == [
+        "pass",
+        "assertion_failed",
+        "runtime_error",
+        "missing_entrypoint",
+    ]
+
+
+def test_hybrid_worker_resets_namespace_and_routes_process_state_to_fork():
+    payload = {
+        "code": (
+            "counter = 0\n"
+            "class Solution:\n"
+            "    def solve(self):\n"
+            "        global counter\n"
+            "        counter += 1\n"
+            "        return counter\n"
+        ),
+        "entry_point": "Solution().solve",
+        "timeout_sec": 1,
+        "case_isolation": "fresh_namespace",
+        "cases": [
+            {"case_id": "first", "assertion": "assert candidate() == 1"},
+            {"case_id": "second", "assertion": "assert candidate() == 1"},
+        ],
+    }
+
+    results = evaluate_payload(payload)["case_results"]
+
+    assert [row["status"] for row in results] == ["success", "success"]
+    assert _case_isolation_mode("class Solution: pass", "hybrid_namespace_per_case") == "fresh_namespace"
+    assert _case_isolation_mode("import random", "hybrid_namespace_per_case") == "fork_per_case"
 
 
 def make_dataset(tmp_path: Path) -> Path:

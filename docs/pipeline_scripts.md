@@ -538,6 +538,12 @@ pair on every unique local case, and checkpoints each exhaustive result under
 the configured output run. Re-running the command validates and reuses those
 checkpoints.
 
+The frozen evaluator sets `PYTHONHASHSEED=0` and a deterministic candidate
+random seed. Ordinary candidates receive a fresh namespace for every case;
+candidates that touch process-global facilities are automatically routed to a
+fork-isolated case runner. This removes the legacy run's hash-order
+nondeterminism while retaining per-case isolation for stateful code.
+
 For each task and code version, the output reports exact failure rates for the
 search, certification, audit, and full finite pools. It then draws one frozen
 48-observation sequence with replacement from the certification pool. The same

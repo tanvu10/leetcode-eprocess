@@ -10,7 +10,7 @@ paper1:
     - 488507ef58b2a06f63fe08512759e5dadf295e6529b7ca77a4b6c71894775a0a
     - 09f3213e161fba211f131bbd4e7a224bc42c328ee3e596306df87578514b83e5
   dataset_manifest_sha256: b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623
-  output_run: outputs/runs/paper1_gpt5_nano_paired_exhaustive
+  output_run: outputs/runs/paper1_gpt5_nano_paired_exhaustive_v1
   candidate_versions: [one_shot, repaired]
   certification_sequence_seed: paper1-paired-confirmatory-v1-20260919
   reuse_identical_candidate_hashes: true
@@ -37,6 +37,9 @@ execution:
   timeout_sec: 8
   cleanup_workdir: true
   workers: 8
+  backend: hybrid_namespace_per_case
+  python_hash_seed: "0"
+  candidate_random_seed: paper1-paired-candidate-random-v1
 evalues:
   alpha: 0.10
   q0: 0.30

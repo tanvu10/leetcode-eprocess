@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import random
+import re
 import statistics
+import subprocess
+import sys
+import tempfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -16,11 +21,13 @@ from .evalues import binomial_lower_tail_pvalue
 from .jsonio import read_json, read_jsonl, write_json, write_jsonl
 from .legacy_import import sha256_file
 from .multiple_testing import apply_ebh
-from .runner import PythonCaseRunner
+from .runner import PythonCaseRunner, strip_code_fences
 from .types import AttemptRecord, AttemptStatus, dataclass_to_dict
 
 
 SCHEMA_VERSION = 1
+PYTHON_HASH_SEED = "0"
+CANDIDATE_RANDOM_SEED = "paper1-paired-candidate-random-v1"
 CANDIDATE_VERSIONS = ("one_shot", "repaired")
 SPLIT_NAMES = ("search", "certification", "audit")
 
@@ -193,6 +200,10 @@ def run_paired_exhaustive_benchmark(
     workers: int | None = None,
     task_ids: set[str] | None = None,
 ) -> dict[str, Any]:
+    if str(config["execution"].get("python_hash_seed")) != PYTHON_HASH_SEED:
+        raise ValueError(f"execution.python_hash_seed must be {PYTHON_HASH_SEED!r}")
+    if str(config["execution"].get("candidate_random_seed")) != CANDIDATE_RANDOM_SEED:
+        raise ValueError(f"execution.candidate_random_seed must be {CANDIDATE_RANDOM_SEED!r}")
     protocol = validate_frozen_protocol(config, source_roots)
     candidates, unavailable = discover_frozen_candidates(
         source_roots=source_roots,
@@ -219,6 +230,9 @@ def run_paired_exhaustive_benchmark(
         "max_draws": config["certification"]["max_draws"],
         "certification_sequence_seed": config["paper1"]["certification_sequence_seed"],
         "candidate_versions": list(CANDIDATE_VERSIONS),
+        "execution_backend": config["execution"].get("backend", "subprocess_per_case"),
+        "python_hash_seed": str(config["execution"].get("python_hash_seed")),
+        "candidate_random_seed": str(config["execution"].get("candidate_random_seed")),
         "strict_oracle_target": "certification_pool_failure_rate < q0",
         "null_hypothesis": "certification_pool_failure_rate >= q0",
         "model_api_calls": 0,
@@ -238,6 +252,7 @@ def run_paired_exhaustive_benchmark(
         temp_root=Path(config["paths"]["temp_root"]),
         timeout_sec=int(config["execution"]["timeout_sec"]),
         cleanup_workdir=bool(config["execution"]["cleanup_workdir"]),
+        execution_backend=str(config["execution"].get("backend", "subprocess_per_case")),
         workers=workers or int(config["execution"].get("workers", 1)),
     )
     rows, paths = analyze_exhaustive_candidates(
@@ -767,6 +782,7 @@ def _execute_unique_candidates(
     temp_root: Path,
     timeout_sec: int,
     cleanup_workdir: bool,
+    execution_backend: str,
     workers: int,
 ) -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, int]]:
     if workers < 1:
@@ -786,6 +802,7 @@ def _execute_unique_candidates(
             candidate=candidate,
             data_root=data_root,
             timeout_sec=timeout_sec,
+            execution_backend=execution_backend,
         )
         if cached_payload is not None:
             evaluations[key] = cached_payload
@@ -805,6 +822,7 @@ def _execute_unique_candidates(
                 temp_root=temp_root,
                 timeout_sec=timeout_sec,
                 cleanup_workdir=cleanup_workdir,
+                execution_backend=execution_backend,
             ): (key, cache_path)
             for key, (candidate, cache_path) in pending.items()
         }
@@ -838,6 +856,7 @@ def _evaluate_one_candidate(
     temp_root: Path,
     timeout_sec: int,
     cleanup_workdir: bool,
+    execution_backend: str,
 ) -> dict[str, Any]:
     problem = load_problem(data_root, candidate.task_id)
     cases = load_cases(data_root, candidate.task_id)
@@ -848,19 +867,35 @@ def _evaluate_one_candidate(
         code_path=candidate.code_path,
         metadata={"candidate_version": candidate.candidate_version},
     )
-    runner = PythonCaseRunner(
-        temp_root,
-        timeout_sec=timeout_sec,
-        cleanup_workdir=cleanup_workdir,
-    )
-    case_results = []
-    for case in cases:
-        result = runner.run_case(attempt, problem, case)
-        serialized = dataclass_to_dict(result)
-        serialized.pop("stdout", None)
-        serialized.pop("stderr", None)
-        serialized.pop("work_dir", None)
-        case_results.append(serialized)
+    if execution_backend in {"fork_per_case", "hybrid_namespace_per_case"}:
+        code = strip_code_fences(attempt.code_path.read_text(encoding="utf-8"))
+        case_isolation = _case_isolation_mode(code, execution_backend)
+        case_results = _evaluate_with_case_controller(
+            attempt=attempt,
+            problem=problem,
+            cases=cases,
+            temp_root=temp_root,
+            timeout_sec=timeout_sec,
+            code=code,
+            case_isolation=case_isolation,
+        )
+    elif execution_backend == "subprocess_per_case":
+        case_isolation = "fresh_interpreter"
+        runner = PythonCaseRunner(
+            temp_root,
+            timeout_sec=timeout_sec,
+            cleanup_workdir=cleanup_workdir,
+        )
+        case_results = []
+        for case in cases:
+            result = runner.run_case(attempt, problem, case)
+            serialized = dataclass_to_dict(result)
+            serialized.pop("stdout", None)
+            serialized.pop("stderr", None)
+            serialized.pop("work_dir", None)
+            case_results.append(serialized)
+    else:
+        raise ValueError(f"unknown exhaustive execution backend: {execution_backend}")
     return {
         "schema_version": SCHEMA_VERSION,
         "task_id": candidate.task_id,
@@ -870,6 +905,8 @@ def _evaluate_one_candidate(
         "cases_sha256": sha256_file(problem.cases_path),
         "split_sha256": sha256_file(data_root / "case_splits" / f"{candidate.task_id}.json"),
         "timeout_sec": timeout_sec,
+        "execution_backend": execution_backend,
+        "case_isolation": case_isolation,
         "program_executions": len(cases),
         "case_results": case_results,
     }
@@ -881,6 +918,7 @@ def _read_valid_evaluation_cache(
     candidate: FrozenCandidate,
     data_root: Path,
     timeout_sec: int,
+    execution_backend: str,
 ) -> dict[str, Any] | None:
     if not path.exists():
         return None
@@ -893,12 +931,89 @@ def _read_valid_evaluation_cache(
         "cases_sha256": sha256_file(problem.cases_path),
         "split_sha256": sha256_file(data_root / "case_splits" / f"{candidate.task_id}.json"),
         "timeout_sec": timeout_sec,
+        "execution_backend": execution_backend,
     }
     if any(payload.get(key) != value for key, value in expected.items()):
         raise ValueError(f"stale or incompatible exhaustive cache: {path}")
     if len(payload.get("case_results") or []) != len(load_cases(data_root, candidate.task_id)):
         raise ValueError(f"incomplete exhaustive cache: {path}")
     return payload
+
+
+def _evaluate_with_case_controller(
+    *,
+    attempt: AttemptRecord,
+    problem: Any,
+    cases: list[Any],
+    temp_root: Path,
+    timeout_sec: int,
+    code: str,
+    case_isolation: str,
+) -> list[dict[str, Any]]:
+    worker_path = Path(__file__).with_name("batch_worker.py")
+    temp_root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f"paired-{problem.task_id}-", dir=temp_root) as temporary:
+        work_dir = Path(temporary)
+        payload_path = work_dir / "payload.json"
+        output_path = work_dir / "results.json"
+        write_json(
+            payload_path,
+            {
+                "code": code,
+                "entry_point": problem.entry_point,
+                "timeout_sec": timeout_sec,
+                "case_isolation": case_isolation,
+                "candidate_random_seed": (
+                    f"{CANDIDATE_RANDOM_SEED}:{attempt.attempt_id}:{problem.task_id}"
+                ),
+                "cases": [
+                    {"case_id": case.case_id, "assertion": case.assertion}
+                    for case in cases
+                ],
+            },
+        )
+        maximum_runtime = timeout_sec * len(cases) + max(60, len(cases))
+        controller_environment = os.environ.copy()
+        controller_environment["PYTHONHASHSEED"] = PYTHON_HASH_SEED
+        process = subprocess.run(
+            [sys.executable, str(worker_path), str(payload_path), str(output_path)],
+            cwd=work_dir,
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=maximum_runtime,
+            env=controller_environment,
+        )
+        if process.returncode != 0 or not output_path.exists():
+            raise RuntimeError(
+                f"fork controller failed for {problem.task_id}: "
+                f"{process.stderr[-2000:]}"
+            )
+        raw_results = list(read_json(output_path).get("case_results") or [])
+    if [row.get("case_id") for row in raw_results] != [case.case_id for case in cases]:
+        raise ValueError(f"fork controller returned incomplete or reordered cases for {problem.task_id}")
+    return [
+        {
+            "task_id": problem.task_id,
+            "attempt_id": attempt.attempt_id,
+            "case_id": row["case_id"],
+            "status": row["status"],
+            "reason": row["reason"],
+            "return_code": row.get("return_code"),
+            "duration_sec": row.get("duration_sec"),
+            "metadata": {},
+        }
+        for row in raw_results
+    ]
+
+
+def _case_isolation_mode(code: str, execution_backend: str) -> str:
+    if execution_backend == "fork_per_case":
+        return "fork_per_case"
+    risky_process_state = re.compile(
+        r"\b(random|signal|os|subprocess|multiprocessing|threading|builtins|BaseException)\b|\bsys\s*\."
+    )
+    return "fork_per_case" if risky_process_state.search(code) else "fresh_namespace"
 
 
 def _candidate_from_selected(
