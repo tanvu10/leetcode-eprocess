@@ -522,3 +522,38 @@ This separates three ideas:
 1. Did search improve the model's code?
 2. Did the frozen selected candidate pass certification samples?
 3. Did the e-process reject the bad-failure-rate null?
+
+## 8. Paired Exhaustive Paper 1 Benchmark
+
+Command:
+
+```bash
+python scripts/run_paired_exhaustive_benchmark.py \
+  --config configs/paper1_gpt5_nano_paired_exhaustive.yaml
+```
+
+This command makes no model API calls. It recovers each retained GPT-5 nano
+one-shot candidate and repaired candidate, evaluates each distinct task/code
+pair on every unique local case, and checkpoints each exhaustive result under
+the configured output run. Re-running the command validates and reuses those
+checkpoints.
+
+For each task and code version, the output reports exact failure rates for the
+search, certification, audit, and full finite pools. It then draws one frozen
+48-observation sequence with replacement from the certification pool. The same
+case sequence is used for the one-shot and repaired versions, which makes their
+comparison paired.
+
+The generated tables compare:
+
+- no certification filter;
+- the mixture e-process;
+- each fixed alternative in the mixture grid;
+- a fixed-sample exact-binomial test;
+- e-BH applied separately to the one-shot and repaired families;
+- the finite-pool oracle defined by `p_cert < q0`.
+
+The audit pool remains separate in the results. Search-pool and whole-pool
+rates are descriptive because the repair procedure observed search cases; the
+certification-pool rate is the exact finite-population truth for the e-process,
+and the audit-pool rate is the held-out generalization diagnostic.
