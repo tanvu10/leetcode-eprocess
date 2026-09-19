@@ -170,6 +170,30 @@ def test_hybrid_worker_resets_namespace_and_routes_process_state_to_fork():
     assert _case_isolation_mode("import random", "hybrid_namespace_per_case") == "fork_per_case"
 
 
+def test_fresh_namespace_worker_records_timeout_without_leaking_alarm():
+    payload = {
+        "code": (
+            "class Solution:\n"
+            "    def solve(self, forever):\n"
+            "        if forever:\n"
+            "            while True:\n"
+            "                pass\n"
+            "        return 1\n"
+        ),
+        "entry_point": "Solution().solve",
+        "timeout_sec": 0.02,
+        "case_isolation": "fresh_namespace",
+        "cases": [
+            {"case_id": "timeout", "assertion": "assert candidate(True) == 1"},
+            {"case_id": "after", "assertion": "assert candidate(False) == 1"},
+        ],
+    }
+
+    results = evaluate_payload(payload)["case_results"]
+
+    assert [row["status"] for row in results] == ["timeout", "success"]
+
+
 def make_dataset(tmp_path: Path) -> Path:
     root = tmp_path / "data"
     write_json(

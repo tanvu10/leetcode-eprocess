@@ -122,6 +122,15 @@ def run_case_in_fresh_namespace(
             "return_code": None,
         }
     finally:
+        # A computation can finish at the exact timer boundary. In that case
+        # SIGALRM may arrive while cleanup itself is cancelling the timer.
+        # Install SIG_IGN first and retry if the old handler wins that race.
+        while True:
+            try:
+                signal.signal(signal.SIGALRM, signal.SIG_IGN)
+                break
+            except CaseTimeout:
+                continue
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, previous_handler)
         sys.setrecursionlimit(previous_recursion_limit)
