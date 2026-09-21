@@ -6,15 +6,19 @@ import json
 import os
 import random
 import re
+import signal
 import statistics
 import subprocess
 import sys
 import tempfile
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
+
+import psutil
 
 from .certification import analyze_certification_outcomes
 from .dataset import load_case_split, load_cases, load_manifest, load_problem
@@ -239,6 +243,8 @@ def run_paired_exhaustive_benchmark(
         "candidate_versions": list(CANDIDATE_VERSIONS),
         "excluded_tasks": excluded_specs,
         "execution_backend": config["execution"].get("backend", "subprocess_per_case"),
+        "execution_workers": int(config["execution"].get("workers", 1)),
+        "memory_limit_mb": int(config["execution"]["memory_limit_mb"]),
         "python_hash_seed": str(config["execution"].get("python_hash_seed")),
         "candidate_random_seed": str(config["execution"].get("candidate_random_seed")),
         "strict_oracle_target": "certification_pool_failure_rate < q0",
@@ -265,6 +271,7 @@ def run_paired_exhaustive_benchmark(
         cleanup_workdir=bool(config["execution"]["cleanup_workdir"]),
         execution_backend=str(config["execution"].get("backend", "subprocess_per_case")),
         workers=workers or int(config["execution"].get("workers", 1)),
+        memory_limit_mb=int(config["execution"]["memory_limit_mb"]),
     )
     rows, paths = analyze_exhaustive_candidates(
         candidates=candidates,
@@ -389,6 +396,24 @@ def write_or_amend_protocol(
     previous_config = read_json(previous_config_path)
     if _config_without_exclusions(previous_config) != _config_without_exclusions(config):
         raise ValueError(f"existing output has a materially different frozen protocol: {protocol_path}")
+    previous_execution = previous_config.get("execution") or {}
+    current_execution = config.get("execution") or {}
+    previous_workers = previous_execution.get("workers")
+    current_workers = current_execution.get("workers")
+    previous_memory_limit = previous_execution.get("memory_limit_mb")
+    current_memory_limit = current_execution.get("memory_limit_mb")
+    if previous_workers is not None and (
+        current_workers is None or int(current_workers) > int(previous_workers)
+    ):
+        raise ValueError("a resource amendment may reduce execution workers but may not increase them")
+    if previous_memory_limit is not None and current_memory_limit != previous_memory_limit:
+        raise ValueError("a resource amendment may add a memory limit but may not change or remove it")
+    if current_memory_limit is not None and int(current_memory_limit) < 1:
+        raise ValueError("execution.memory_limit_mb must be >= 1")
+    resource_changed = (
+        previous_workers != current_workers
+        or previous_memory_limit != current_memory_limit
+    )
     previous_exclusions = {
         row["task_id"]: row for row in normalize_excluded_tasks(existing.get("excluded_tasks") or [])
     }
@@ -411,11 +436,23 @@ def write_or_amend_protocol(
         current_exclusions[task_id]
         for task_id in sorted(current_exclusions.keys() - previous_exclusions.keys())
     ]
-    if not additions:
+    if not additions and not resource_changed:
         raise ValueError(f"existing output has a different frozen protocol: {protocol_path}")
     amendment = {
-        "amendment_type": "exclude_tasks",
+        "amendment_type": (
+            "safety_controls" if additions and resource_changed
+            else "exclude_tasks" if additions
+            else "resource_policy"
+        ),
         "added_exclusions": additions,
+        "previous_execution": {
+            "workers": previous_workers,
+            "memory_limit_mb": previous_memory_limit,
+        },
+        "amended_execution": {
+            "workers": current_workers,
+            "memory_limit_mb": current_memory_limit,
+        },
         "previous_config_sha256": existing["config_sha256"],
         "amended_config_sha256": protocol_record["config_sha256"],
         "preserved_exhaustive_checkpoints": True,
@@ -430,6 +467,8 @@ def write_or_amend_protocol(
 def _config_without_exclusions(config: dict[str, Any]) -> dict[str, Any]:
     normalized = copy.deepcopy(config)
     normalized.get("paper1", {}).pop("excluded_tasks", None)
+    normalized.get("execution", {}).pop("workers", None)
+    normalized.get("execution", {}).pop("memory_limit_mb", None)
     return normalized
 
 
@@ -437,13 +476,15 @@ def _protocol_without_exclusions(protocol: dict[str, Any]) -> dict[str, Any]:
     normalized = copy.deepcopy(protocol)
     normalized.pop("excluded_tasks", None)
     normalized.pop("config_sha256", None)
+    normalized.pop("execution_workers", None)
+    normalized.pop("memory_limit_mb", None)
     return normalized
 
 
 def analyze_exhaustive_candidates(
     *,
     candidates: list[FrozenCandidate],
-    evaluation_by_key: dict[tuple[str, str], dict[str, Any]],
+    evaluation_by_key: dict[tuple[str, str], dict[str, Any] | Path],
     config: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     data_root = Path(config["paths"]["data_root"])
@@ -454,9 +495,17 @@ def analyze_exhaustive_candidates(
     rows = []
     all_paths = []
     sequence_cache: dict[str, list[str]] = {}
+    loaded_key: tuple[str, str] | None = None
+    loaded_evaluation: dict[str, Any] | None = None
 
     for candidate in candidates:
-        evaluation = evaluation_by_key[(candidate.task_id, candidate.code_sha256)]
+        key = (candidate.task_id, candidate.code_sha256)
+        if key != loaded_key:
+            source = evaluation_by_key[key]
+            loaded_evaluation = read_json(source) if isinstance(source, Path) else source
+            loaded_key = key
+        assert loaded_evaluation is not None
+        evaluation = loaded_evaluation
         case_results = {row["case_id"]: row for row in evaluation["case_results"]}
         cases = load_cases(data_root, candidate.task_id)
         split = load_case_split(data_root, candidate.task_id)
@@ -923,13 +972,19 @@ def _execute_unique_candidates(
     cleanup_workdir: bool,
     execution_backend: str,
     workers: int,
-) -> tuple[dict[tuple[str, str], dict[str, Any]], dict[str, int]]:
+    memory_limit_mb: int,
+) -> tuple[dict[tuple[str, str], Path], dict[str, int]]:
     if workers < 1:
         raise ValueError("workers must be >= 1")
+    if memory_limit_mb < 1:
+        raise ValueError("memory_limit_mb must be >= 1")
     unique: dict[tuple[str, str], FrozenCandidate] = {}
     for candidate in candidates:
         unique.setdefault((candidate.task_id, candidate.code_sha256), candidate)
-    evaluations: dict[tuple[str, str], dict[str, Any]] = {}
+    # Keep only paths in the parent.  A cache that is 100 MB on disk expands
+    # substantially when thousands of JSON payloads are retained as Python
+    # dicts/lists, which made a resumed run consume avoidable memory.
+    evaluations: dict[tuple[str, str], Path] = {}
     pending: dict[tuple[str, str], tuple[FrozenCandidate, Path]] = {}
     cached = 0
     total_executions = 0
@@ -942,9 +997,10 @@ def _execute_unique_candidates(
             data_root=data_root,
             timeout_sec=timeout_sec,
             execution_backend=execution_backend,
+            memory_limit_mb=memory_limit_mb,
         )
         if cached_payload is not None:
-            evaluations[key] = cached_payload
+            evaluations[key] = cache_path
             cached += 1
             total_executions += int(cached_payload["program_executions"])
         else:
@@ -962,14 +1018,15 @@ def _execute_unique_candidates(
                 timeout_sec=timeout_sec,
                 cleanup_workdir=cleanup_workdir,
                 execution_backend=execution_backend,
+                memory_limit_mb=memory_limit_mb,
             ): (key, cache_path)
             for key, (candidate, cache_path) in pending.items()
         }
         for future in as_completed(futures):
-            key, cache_path = futures[future]
+            key, cache_path = futures.pop(future)
             payload = future.result()
             write_json(cache_path, payload)
-            evaluations[key] = payload
+            evaluations[key] = cache_path
             completed += 1
             executions = int(payload["program_executions"])
             executions_this_invocation += executions
@@ -996,6 +1053,7 @@ def _evaluate_one_candidate(
     timeout_sec: int,
     cleanup_workdir: bool,
     execution_backend: str,
+    memory_limit_mb: int,
 ) -> dict[str, Any]:
     problem = load_problem(data_root, candidate.task_id)
     cases = load_cases(data_root, candidate.task_id)
@@ -1009,7 +1067,7 @@ def _evaluate_one_candidate(
     if execution_backend in {"fork_per_case", "hybrid_namespace_per_case"}:
         code = strip_code_fences(attempt.code_path.read_text(encoding="utf-8"))
         case_isolation = _case_isolation_mode(code, execution_backend)
-        case_results = _evaluate_with_case_controller(
+        case_results, case_isolation = _evaluate_with_case_controller(
             attempt=attempt,
             problem=problem,
             cases=cases,
@@ -1017,6 +1075,7 @@ def _evaluate_one_candidate(
             timeout_sec=timeout_sec,
             code=code,
             case_isolation=case_isolation,
+            memory_limit_mb=memory_limit_mb,
         )
     elif execution_backend == "subprocess_per_case":
         case_isolation = "fresh_interpreter"
@@ -1045,6 +1104,7 @@ def _evaluate_one_candidate(
         "split_sha256": sha256_file(data_root / "case_splits" / f"{candidate.task_id}.json"),
         "timeout_sec": timeout_sec,
         "execution_backend": execution_backend,
+        "memory_limit_mb": memory_limit_mb,
         "case_isolation": case_isolation,
         "program_executions": len(cases),
         "case_results": case_results,
@@ -1058,6 +1118,7 @@ def _read_valid_evaluation_cache(
     data_root: Path,
     timeout_sec: int,
     execution_backend: str,
+    memory_limit_mb: int,
 ) -> dict[str, Any] | None:
     if not path.exists():
         return None
@@ -1074,6 +1135,9 @@ def _read_valid_evaluation_cache(
     }
     if any(payload.get(key) != value for key, value in expected.items()):
         raise ValueError(f"stale or incompatible exhaustive cache: {path}")
+    cached_memory_limit = payload.get("memory_limit_mb")
+    if cached_memory_limit is not None and cached_memory_limit != memory_limit_mb:
+        raise ValueError(f"stale or incompatible exhaustive cache: {path}")
     if len(payload.get("case_results") or []) != len(load_cases(data_root, candidate.task_id)):
         raise ValueError(f"incomplete exhaustive cache: {path}")
     return payload
@@ -1088,47 +1152,74 @@ def _evaluate_with_case_controller(
     timeout_sec: int,
     code: str,
     case_isolation: str,
-) -> list[dict[str, Any]]:
+    memory_limit_mb: int,
+) -> tuple[list[dict[str, Any]], str]:
     worker_path = Path(__file__).with_name("batch_worker.py")
     temp_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=f"paired-{problem.task_id}-", dir=temp_root) as temporary:
         work_dir = Path(temporary)
         payload_path = work_dir / "payload.json"
         output_path = work_dir / "results.json"
-        write_json(
-            payload_path,
-            {
-                "code": code,
-                "entry_point": problem.entry_point,
-                "timeout_sec": timeout_sec,
-                "case_isolation": case_isolation,
-                "candidate_random_seed": (
-                    f"{CANDIDATE_RANDOM_SEED}:{attempt.attempt_id}:{problem.task_id}"
-                ),
-                "cases": [
-                    {"case_id": case.case_id, "assertion": case.assertion}
-                    for case in cases
-                ],
-            },
-        )
+        payload = {
+            "code": code,
+            "entry_point": problem.entry_point,
+            "timeout_sec": timeout_sec,
+            "case_isolation": case_isolation,
+            "memory_limit_mb": memory_limit_mb,
+            "candidate_random_seed": (
+                f"{CANDIDATE_RANDOM_SEED}:{attempt.attempt_id}:{problem.task_id}"
+            ),
+            "cases": [
+                {"case_id": case.case_id, "assertion": case.assertion}
+                for case in cases
+            ],
+        }
+        write_json(payload_path, payload)
         maximum_runtime = timeout_sec * len(cases) + max(60, len(cases))
         controller_environment = os.environ.copy()
         controller_environment["PYTHONHASHSEED"] = PYTHON_HASH_SEED
-        process = subprocess.run(
+        process, memory_exceeded = _run_monitored_controller(
             [sys.executable, str(worker_path), str(payload_path), str(output_path)],
             cwd=work_dir,
-            text=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=maximum_runtime,
             env=controller_environment,
+            timeout_sec=maximum_runtime,
+            memory_limit_mb=memory_limit_mb,
         )
-        if process.returncode != 0 or not output_path.exists():
+        if memory_exceeded and case_isolation == "fresh_namespace":
+            # The batch controller cannot persist partial results if its own
+            # process is killed. Retry in per-case children so the resource
+            # failure is attributed only to the cases that actually exceed
+            # the limit instead of pessimistically failing the entire pool.
+            case_isolation = "fork_per_case"
+            payload["case_isolation"] = case_isolation
+            write_json(payload_path, payload)
+            output_path.unlink(missing_ok=True)
+            process, memory_exceeded = _run_monitored_controller(
+                [sys.executable, str(worker_path), str(payload_path), str(output_path)],
+                cwd=work_dir,
+                env=controller_environment,
+                timeout_sec=maximum_runtime,
+                memory_limit_mb=memory_limit_mb,
+            )
+        if memory_exceeded:
+            raw_results = [
+                {
+                    "case_id": case.case_id,
+                    "status": AttemptStatus.FAILURE.value,
+                    "reason": "memory_limit",
+                    "return_code": process.returncode,
+                    "duration_sec": None,
+                }
+                for case in cases
+            ]
+        elif process.returncode != 0 or not output_path.exists():
             raise RuntimeError(
-                f"fork controller failed for {problem.task_id}: "
+                f"fork controller failed for {problem.task_id} "
+                f"(return code {process.returncode}): "
                 f"{process.stderr[-2000:]}"
             )
-        raw_results = list(read_json(output_path).get("case_results") or [])
+        else:
+            raw_results = list(read_json(output_path).get("case_results") or [])
     if [row.get("case_id") for row in raw_results] != [case.case_id for case in cases]:
         raise ValueError(f"fork controller returned incomplete or reordered cases for {problem.task_id}")
     return [
@@ -1143,7 +1234,74 @@ def _evaluate_with_case_controller(
             "metadata": {},
         }
         for row in raw_results
-    ]
+    ], case_isolation
+
+
+def _run_monitored_controller(
+    command: list[str],
+    *,
+    cwd: Path,
+    env: dict[str, str],
+    timeout_sec: float,
+    memory_limit_mb: int,
+) -> tuple[subprocess.CompletedProcess[str], bool]:
+    """Run one candidate controller while bounding its process-tree RSS."""
+    process = subprocess.Popen(
+        command,
+        cwd=cwd,
+        env=env,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+    )
+    deadline = time.monotonic() + timeout_sec
+    memory_limit_bytes = memory_limit_mb * 1024 * 1024
+    memory_exceeded = False
+    stdout = ""
+    stderr = ""
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            _kill_process_group(process)
+            stdout, stderr = process.communicate()
+            raise subprocess.TimeoutExpired(command, timeout_sec, output=stdout, stderr=stderr)
+        try:
+            stdout, stderr = process.communicate(timeout=min(0.02, remaining))
+            break
+        except subprocess.TimeoutExpired:
+            if _process_tree_rss_bytes(process.pid) > memory_limit_bytes:
+                memory_exceeded = True
+                _kill_process_group(process)
+                stdout, stderr = process.communicate()
+                break
+    completed = subprocess.CompletedProcess(
+        command,
+        process.returncode,
+        stdout or "",
+        stderr or "",
+    )
+    return completed, memory_exceeded
+
+
+def _process_tree_rss_bytes(pid: int) -> int:
+    try:
+        # The controller itself owns candidate allocations in fresh-namespace
+        # mode. Fork-isolated children are monitored from batch_worker, which
+        # knows their PIDs without needing process-table enumeration (blocked
+        # in some macOS sandbox configurations).
+        return psutil.Process(pid).memory_info().rss
+    except (psutil.Error, OSError):
+        return 0
+
+
+def _kill_process_group(process: subprocess.Popen[str]) -> None:
+    if process.poll() is not None:
+        return
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        return
 
 
 def _case_isolation_mode(code: str, execution_backend: str) -> str:

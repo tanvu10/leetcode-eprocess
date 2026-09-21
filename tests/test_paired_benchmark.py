@@ -3,10 +3,12 @@ from pathlib import Path
 import pytest
 
 from leetcode_eprocess.batch_worker import evaluate_payload
+from leetcode_eprocess.dataset import load_cases, load_problem
 from leetcode_eprocess.jsonio import read_json, read_jsonl, write_json, write_jsonl
 from leetcode_eprocess.paired_benchmark import (
     FrozenCandidate,
     _case_isolation_mode,
+    _evaluate_with_case_controller,
     apply_task_exclusions,
     analyze_exhaustive_candidates,
     attach_separate_ebh,
@@ -16,6 +18,7 @@ from leetcode_eprocess.paired_benchmark import (
     summarize_paired_candidates,
     write_or_amend_protocol,
 )
+from leetcode_eprocess.types import AttemptRecord
 
 
 def test_prespecified_sequence_is_reproducible_and_samples_with_replacement():
@@ -249,6 +252,85 @@ def test_protocol_can_add_recorded_exclusion_without_invalidating_checkpoints(tm
     assert checkpoint.exists()
     assert read_jsonl(output / "protocol_amendments.jsonl")[0]["added_exclusions"][0]["task_id"] == "toy"
     assert read_json(output / "frozen_protocol.json")["excluded_tasks"][0]["task_id"] == "toy"
+
+
+def test_protocol_can_tighten_resource_policy_without_invalidating_checkpoints(tmp_path):
+    output = tmp_path / "run"
+    output.mkdir()
+    old_config = {
+        "paper1": {"analysis_version": "v1"},
+        "execution": {"workers": 8},
+        "config_path": "/tmp/config.yaml",
+    }
+    new_config = {
+        "paper1": {"analysis_version": "v1"},
+        "execution": {"workers": 2, "memory_limit_mb": 1024},
+        "config_path": "/tmp/config.yaml",
+    }
+    old_protocol = {"schema_version": 1, "config_sha256": "old"}
+    new_protocol = {
+        "schema_version": 1,
+        "config_sha256": "new",
+        "execution_workers": 2,
+        "memory_limit_mb": 1024,
+    }
+    write_json(output / "config_snapshot.json", old_config)
+    write_json(output / "frozen_protocol.json", old_protocol)
+    checkpoint = output / "exhaustive" / "toy" / "hash.json"
+    write_json(checkpoint, {"preserved": True})
+
+    write_or_amend_protocol(
+        output_root=output,
+        protocol_record=new_protocol,
+        config=new_config,
+    )
+
+    amendment = read_jsonl(output / "protocol_amendments.jsonl")[0]
+    assert checkpoint.exists()
+    assert amendment["amendment_type"] == "resource_policy"
+    assert amendment["previous_execution"] == {"workers": 8, "memory_limit_mb": None}
+    assert amendment["amended_execution"] == {"workers": 2, "memory_limit_mb": 1024}
+
+
+@pytest.mark.parametrize("case_isolation", ["fresh_namespace", "fork_per_case"])
+def test_case_controller_stops_candidate_that_exceeds_memory_limit(tmp_path, case_isolation):
+    if case_isolation == "fork_per_case" and not hasattr(__import__("os"), "fork"):
+        pytest.skip("fork backend is unavailable")
+    data_root = make_dataset(tmp_path)
+    problem = load_problem(data_root, "toy")
+    cases = load_cases(data_root, "toy")
+    code_path = tmp_path / "memory_hog.py"
+    code_path.write_text("# supplied directly to the controller\n", encoding="utf-8")
+    attempt = AttemptRecord(
+        attempt_id="memory-hog",
+        task_id="toy",
+        provider_type="test",
+        code_path=code_path,
+        metadata={},
+    )
+    code = (
+        "import time\n"
+        "class Solution:\n"
+        "    def solve(self):\n"
+        "        self.data = bytearray(128 * 1024 * 1024)\n"
+        "        time.sleep(0.5)\n"
+        "        return 1\n"
+    )
+
+    results, effective_isolation = _evaluate_with_case_controller(
+        attempt=attempt,
+        problem=problem,
+        cases=cases,
+        temp_root=tmp_path / "controllers",
+        timeout_sec=2,
+        code=code,
+        case_isolation=case_isolation,
+        memory_limit_mb=64,
+    )
+
+    assert len(results) == len(cases)
+    assert {row["reason"] for row in results} == {"memory_limit"}
+    assert effective_isolation == "fork_per_case"
 
 
 def make_dataset(tmp_path: Path) -> Path:

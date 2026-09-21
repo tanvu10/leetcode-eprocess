@@ -7,8 +7,11 @@ import signal
 import sys
 import textwrap
 import time
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import Any
+
+import psutil
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -25,6 +28,7 @@ def evaluate_payload(payload: dict[str, Any]) -> dict[str, Any]:
     timeout_sec = float(payload["timeout_sec"])
     random_seed_root = str(payload.get("candidate_random_seed") or "candidate-random-default")
     isolation = str(payload.get("case_isolation") or "fork_per_case")
+    memory_limit_mb = int(payload.get("memory_limit_mb") or 0)
     try:
         compiled_code = compile(code, "<candidate>", "exec")
     except (SyntaxError, IndentationError):
@@ -65,6 +69,7 @@ def evaluate_payload(payload: dict[str, Any]) -> dict[str, Any]:
                 case_id=case_id,
                 timeout_sec=timeout_sec,
                 random_seed=f"{random_seed_root}:{case_id}",
+                memory_limit_mb=memory_limit_mb,
             )
             for case_id, compiled_check in prepared_cases
         ]
@@ -147,6 +152,7 @@ def run_case_forked(
     case_id: str,
     timeout_sec: float,
     random_seed: str,
+    memory_limit_mb: int = 0,
 ) -> dict[str, Any]:
     read_fd, write_fd = os.pipe()
     started = time.monotonic()
@@ -187,9 +193,15 @@ def run_case_forked(
     os.close(write_fd)
     deadline = started + timeout_sec
     timed_out = False
+    memory_exceeded = False
     while True:
         finished_pid, _status = os.waitpid(pid, os.WNOHANG)
         if finished_pid == pid:
+            break
+        if memory_limit_mb and _rss_bytes(pid) > memory_limit_mb * 1024 * 1024:
+            memory_exceeded = True
+            os.kill(pid, signal.SIGKILL)
+            os.waitpid(pid, 0)
             break
         if time.monotonic() >= deadline:
             timed_out = True
@@ -198,6 +210,15 @@ def run_case_forked(
             break
         time.sleep(0.001)
     duration = time.monotonic() - started
+    if memory_exceeded:
+        os.close(read_fd)
+        return {
+            "case_id": case_id,
+            "status": "failure",
+            "reason": "memory_limit",
+            "return_code": -signal.SIGKILL,
+            "duration_sec": duration,
+        }
     if timed_out:
         os.close(read_fd)
         return {
@@ -233,6 +254,13 @@ def run_case_forked(
             }
     result["duration_sec"] = duration
     return result
+
+
+def _rss_bytes(pid: int) -> int:
+    try:
+        return psutil.Process(pid).memory_info().rss
+    except (psutil.Error, OSError):
+        return 0
 
 
 def _execute_case(
@@ -302,7 +330,13 @@ def main() -> int:
     if len(sys.argv) != 3:
         raise SystemExit("usage: batch_worker.py PAYLOAD_JSON OUTPUT_JSON")
     payload = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    result = evaluate_payload(payload)
+    # Candidate stdout/stderr is not part of the benchmark result.  Discard it
+    # in the controller so a print-heavy candidate cannot fill the parent's
+    # capture pipes (and, consequently, its memory).  An uncaught controller
+    # exception is still printed after these contexts unwind.
+    with open(os.devnull, "w", encoding="utf-8") as sink:
+        with redirect_stdout(sink), redirect_stderr(sink):
+            result = evaluate_payload(payload)
     Path(sys.argv[2]).write_text(
         json.dumps(result, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",

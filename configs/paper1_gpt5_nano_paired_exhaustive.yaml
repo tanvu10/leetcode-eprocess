@@ -40,7 +40,8 @@ sampling:
 execution:
   timeout_sec: 8
   cleanup_workdir: true
-  workers: 8
+  workers: 2
+  memory_limit_mb: 1024
   backend: hybrid_namespace_per_case
   python_hash_seed: "0"
   candidate_random_seed: paper1-paired-candidate-random-v1
