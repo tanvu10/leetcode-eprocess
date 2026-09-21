@@ -3,16 +3,18 @@ from pathlib import Path
 import pytest
 
 from leetcode_eprocess.batch_worker import evaluate_payload
-from leetcode_eprocess.jsonio import write_json, write_jsonl
+from leetcode_eprocess.jsonio import read_json, read_jsonl, write_json, write_jsonl
 from leetcode_eprocess.paired_benchmark import (
     FrozenCandidate,
     _case_isolation_mode,
+    apply_task_exclusions,
     analyze_exhaustive_candidates,
     attach_separate_ebh,
     compare_legacy_audit,
     prespecified_case_sequence,
     summarize_methods,
     summarize_paired_candidates,
+    write_or_amend_protocol,
 )
 
 
@@ -192,6 +194,61 @@ def test_fresh_namespace_worker_records_timeout_without_leaking_alarm():
     results = evaluate_payload(payload)["case_results"]
 
     assert [row["status"] for row in results] == ["timeout", "success"]
+
+
+def test_task_exclusion_removes_candidate_and_unavailable_version(tmp_path):
+    candidate = make_candidate(tmp_path, "one_shot", "one.py", "hash-one")
+    unavailable = [{"task_id": "toy", "candidate_version": "repaired"}]
+    exclusion = [{"task_id": "toy", "excluded_on": "2026-09-20", "reason": "invalid pool"}]
+
+    candidates, unavailable, records = apply_task_exclusions(
+        [candidate], unavailable, exclusion
+    )
+
+    assert candidates == []
+    assert unavailable == []
+    assert records == [
+        {
+            **exclusion[0],
+            "candidate_versions_excluded": ["one_shot"],
+            "candidate_versions_already_unavailable": ["repaired"],
+        }
+    ]
+
+
+def test_protocol_can_add_recorded_exclusion_without_invalidating_checkpoints(tmp_path):
+    output = tmp_path / "run"
+    output.mkdir()
+    old_config = {"paper1": {"analysis_version": "v1"}, "config_path": "/tmp/config.yaml"}
+    new_config = {
+        "paper1": {
+            "analysis_version": "v1",
+            "excluded_tasks": [
+                {"task_id": "toy", "excluded_on": "2026-09-20", "reason": "invalid pool"}
+            ],
+        },
+        "config_path": "/tmp/config.yaml",
+    }
+    old_protocol = {"schema_version": 1, "config_sha256": "old"}
+    new_protocol = {
+        "schema_version": 1,
+        "config_sha256": "new",
+        "excluded_tasks": new_config["paper1"]["excluded_tasks"],
+    }
+    write_json(output / "config_snapshot.json", old_config)
+    write_json(output / "frozen_protocol.json", old_protocol)
+    checkpoint = output / "exhaustive" / "other" / "hash.json"
+    write_json(checkpoint, {"preserved": True})
+
+    write_or_amend_protocol(
+        output_root=output,
+        protocol_record=new_protocol,
+        config=new_config,
+    )
+
+    assert checkpoint.exists()
+    assert read_jsonl(output / "protocol_amendments.jsonl")[0]["added_exclusions"][0]["task_id"] == "toy"
+    assert read_json(output / "frozen_protocol.json")["excluded_tasks"][0]["task_id"] == "toy"
 
 
 def make_dataset(tmp_path: Path) -> Path:

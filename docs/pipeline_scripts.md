@@ -544,6 +544,11 @@ candidates that touch process-global facilities are automatically routed to a
 fork-isolated case runner. This removes the legacy run's hash-order
 nondeterminism while retaining per-case isolation for stateful code.
 
+Task exclusions are declared in the frozen config with a date and reason. A
+resume may add an exclusion as a recorded protocol amendment, but it cannot
+silently remove or modify an earlier exclusion. Existing per-candidate
+checkpoints remain reusable because excluded tasks are omitted from analysis.
+
 For each task and code version, the output reports exact failure rates for the
 search, certification, audit, and full finite pools. It then draws one frozen
 48-observation sequence with replacement from the certification pool. The same

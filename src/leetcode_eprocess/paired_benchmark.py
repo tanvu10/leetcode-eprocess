@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import copy
 import json
 import os
 import random
@@ -209,6 +210,12 @@ def run_paired_exhaustive_benchmark(
         source_roots=source_roots,
         data_root=config["paths"]["data_root"],
     )
+    excluded_specs = normalize_excluded_tasks(config["paper1"].get("excluded_tasks") or [])
+    candidates, unavailable, excluded_records = apply_task_exclusions(
+        candidates,
+        unavailable,
+        excluded_specs,
+    )
     if task_ids is not None:
         candidates = [candidate for candidate in candidates if candidate.task_id in task_ids]
         unavailable = [row for row in unavailable if row["task_id"] in task_ids]
@@ -230,6 +237,7 @@ def run_paired_exhaustive_benchmark(
         "max_draws": config["certification"]["max_draws"],
         "certification_sequence_seed": config["paper1"]["certification_sequence_seed"],
         "candidate_versions": list(CANDIDATE_VERSIONS),
+        "excluded_tasks": excluded_specs,
         "execution_backend": config["execution"].get("backend", "subprocess_per_case"),
         "python_hash_seed": str(config["execution"].get("python_hash_seed")),
         "candidate_random_seed": str(config["execution"].get("candidate_random_seed")),
@@ -239,11 +247,14 @@ def run_paired_exhaustive_benchmark(
         **protocol,
     }
     protocol_path = output_root / "frozen_protocol.json"
-    if protocol_path.exists() and read_json(protocol_path) != protocol_record:
-        raise ValueError(f"existing output has a different frozen protocol: {protocol_path}")
-    write_json(protocol_path, protocol_record)
+    write_or_amend_protocol(
+        output_root=output_root,
+        protocol_record=protocol_record,
+        config=config,
+    )
     write_json(output_root / "config_snapshot.json", config)
     write_jsonl(output_root / "unavailable_candidates.jsonl", unavailable)
+    write_jsonl(output_root / "excluded_tasks.jsonl", excluded_records)
 
     evaluation_by_key, execution_summary = _execute_unique_candidates(
         candidates=candidates,
@@ -286,6 +297,8 @@ def run_paired_exhaustive_benchmark(
         "repaired_candidates": sum(row.candidate_version == "repaired" for row in candidates),
         "paired_tasks": paired_summary["paired_tasks"],
         "unavailable_candidate_versions": len(unavailable),
+        "excluded_tasks": len(excluded_records),
+        "excluded_task_ids": [row["task_id"] for row in excluded_records],
         "unique_task_code_pairs": execution_summary["unique_task_code_pairs"],
         "program_executions_this_invocation": execution_summary["program_executions_this_invocation"],
         "program_executions_total": execution_summary["program_executions_total"],
@@ -300,6 +313,131 @@ def run_paired_exhaustive_benchmark(
         encoding="utf-8",
     )
     return run_summary
+
+
+def normalize_excluded_tasks(values: list[Any]) -> list[dict[str, str]]:
+    normalized = []
+    seen: set[str] = set()
+    for value in values:
+        if not isinstance(value, dict):
+            raise ValueError("paper1.excluded_tasks entries must be mappings")
+        task_id = str(value.get("task_id") or "").strip()
+        reason = str(value.get("reason") or "").strip()
+        excluded_on = str(value.get("excluded_on") or "").strip()
+        if not task_id or not reason or not excluded_on:
+            raise ValueError("each excluded task requires task_id, excluded_on, and reason")
+        if task_id in seen:
+            raise ValueError(f"duplicate excluded task: {task_id}")
+        seen.add(task_id)
+        normalized.append(
+            {"task_id": task_id, "excluded_on": excluded_on, "reason": reason}
+        )
+    return sorted(normalized, key=lambda row: row["task_id"])
+
+
+def apply_task_exclusions(
+    candidates: list[FrozenCandidate],
+    unavailable: list[dict[str, Any]],
+    excluded_specs: list[dict[str, str]],
+) -> tuple[list[FrozenCandidate], list[dict[str, Any]], list[dict[str, Any]]]:
+    excluded_ids = {row["task_id"] for row in excluded_specs}
+    known_ids = {candidate.task_id for candidate in candidates} | {
+        str(row["task_id"]) for row in unavailable
+    }
+    unknown = sorted(excluded_ids - known_ids)
+    if unknown:
+        raise ValueError(f"excluded tasks are absent from the frozen source runs: {', '.join(unknown)}")
+    records = []
+    for spec in excluded_specs:
+        task_id = spec["task_id"]
+        present_versions = sorted(
+            candidate.candidate_version for candidate in candidates if candidate.task_id == task_id
+        )
+        unavailable_versions = sorted(
+            str(row["candidate_version"]) for row in unavailable if row["task_id"] == task_id
+        )
+        records.append(
+            {
+                **spec,
+                "candidate_versions_excluded": present_versions,
+                "candidate_versions_already_unavailable": unavailable_versions,
+            }
+        )
+    return (
+        [candidate for candidate in candidates if candidate.task_id not in excluded_ids],
+        [row for row in unavailable if row["task_id"] not in excluded_ids],
+        records,
+    )
+
+
+def write_or_amend_protocol(
+    *,
+    output_root: Path,
+    protocol_record: dict[str, Any],
+    config: dict[str, Any],
+) -> None:
+    protocol_path = output_root / "frozen_protocol.json"
+    if not protocol_path.exists():
+        write_json(protocol_path, protocol_record)
+        return
+    existing = read_json(protocol_path)
+    if existing == protocol_record:
+        return
+    previous_config_path = output_root / "config_snapshot.json"
+    if not previous_config_path.exists():
+        raise ValueError(f"existing output has no config snapshot: {previous_config_path}")
+    previous_config = read_json(previous_config_path)
+    if _config_without_exclusions(previous_config) != _config_without_exclusions(config):
+        raise ValueError(f"existing output has a materially different frozen protocol: {protocol_path}")
+    previous_exclusions = {
+        row["task_id"]: row for row in normalize_excluded_tasks(existing.get("excluded_tasks") or [])
+    }
+    current_exclusions = {
+        row["task_id"]: row
+        for row in normalize_excluded_tasks(protocol_record.get("excluded_tasks") or [])
+    }
+    if not previous_exclusions.keys() <= current_exclusions.keys():
+        raise ValueError("a frozen protocol amendment may add exclusions but may not remove them")
+    changed_existing = [
+        task_id
+        for task_id, prior in previous_exclusions.items()
+        if current_exclusions[task_id] != prior
+    ]
+    if changed_existing:
+        raise ValueError("a frozen protocol amendment may not modify an existing exclusion")
+    if _protocol_without_exclusions(existing) != _protocol_without_exclusions(protocol_record):
+        raise ValueError(f"existing output has a materially different frozen protocol: {protocol_path}")
+    additions = [
+        current_exclusions[task_id]
+        for task_id in sorted(current_exclusions.keys() - previous_exclusions.keys())
+    ]
+    if not additions:
+        raise ValueError(f"existing output has a different frozen protocol: {protocol_path}")
+    amendment = {
+        "amendment_type": "exclude_tasks",
+        "added_exclusions": additions,
+        "previous_config_sha256": existing["config_sha256"],
+        "amended_config_sha256": protocol_record["config_sha256"],
+        "preserved_exhaustive_checkpoints": True,
+    }
+    amendment_path = output_root / "protocol_amendments.jsonl"
+    amendments = read_jsonl(amendment_path)
+    if amendment not in amendments:
+        write_jsonl(amendment_path, [*amendments, amendment])
+    write_json(protocol_path, protocol_record)
+
+
+def _config_without_exclusions(config: dict[str, Any]) -> dict[str, Any]:
+    normalized = copy.deepcopy(config)
+    normalized.get("paper1", {}).pop("excluded_tasks", None)
+    return normalized
+
+
+def _protocol_without_exclusions(protocol: dict[str, Any]) -> dict[str, Any]:
+    normalized = copy.deepcopy(protocol)
+    normalized.pop("excluded_tasks", None)
+    normalized.pop("config_sha256", None)
+    return normalized
 
 
 def analyze_exhaustive_candidates(
@@ -727,6 +865,7 @@ def render_markdown_report(
         f"- One-shot candidates: `{run_summary['one_shot_candidates']}`",
         f"- Repaired candidates: `{run_summary['repaired_candidates']}`",
         f"- Paired tasks: `{run_summary['paired_tasks']}`",
+        f"- Excluded tasks: `{run_summary['excluded_tasks']}`",
         f"- Program executions: `{run_summary['program_executions_total']}`",
         f"- Model API calls: `{run_summary['model_api_calls']}`",
         "",
