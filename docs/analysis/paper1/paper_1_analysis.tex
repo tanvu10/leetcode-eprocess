@@ -11,6 +11,8 @@
 \usepackage{hyperref}
 \usepackage{url}
 
+\graphicspath{{docs/analysis/paper1/figures/}{figures/}}
+
 \hypersetup{
   colorlinks=true,
   linkcolor=blue!55!black,
@@ -37,7 +39,7 @@
 
 \title{Paper 1 Analysis:\\Mixture E-Process Certification for LLM-Generated Code}
 \author{Vu Huynh}
-\date{September 21, 2026}
+\date{September 22, 2026}
 
 \begin{document}
 
@@ -66,74 +68,103 @@ the formal guarantees continue to come from the theorems rather than from a
 single empirical realization.
 \end{abstract}
 
-\section{Executive summary}
+\section{Problem setup}
 
-The primary scientific conclusion is that a prespecified finite mixture can
-provide anytime-valid certification without requiring advance knowledge of
-the most efficient alternative $q_1$.  The mixture retained approximately
-95--96\% of candidates that were good according to the exact finite-pool
-oracle, while using far fewer certification draws than the fixed-sample
-baseline.
+The object being evaluated is a \emph{frozen candidate program}: once
+certification starts, neither its source code nor the testing rule may change.
+Every executed test produces one binary observation: pass or fail.  The goal
+is not to prove that the program is universally correct.  The narrower goal
+is to certify that its failure probability on a stated certification
+distribution is below an acceptable boundary $q_0$.
 
-The strongest theory-to-implementation checks were:
+This report uses $q_0=0.30$.  Thus the null hypothesis says that the program
+fails at least 30\% of certification draws, and certification means that the
+data provide sufficient evidence against that null.  A program is certified
+when its e-process reaches $1/\alpha=10$, where $\alpha=0.10$.  The e-process
+can be checked after every draw, so a strong program may stop early instead of
+automatically using all 48 draws.
 
-\begin{itemize}
-  \item every fixed component and the mixture remained below the nominal
-  false-certification level in the 50,000-trial synthetic experiment;
-  \item the real exhaustive benchmark produced empirical false-certification
-  rates of 0\% for one-shot candidates and 0.4566\% for repaired candidates;
-  \item the largest observed mixture log regret was
-  $1.3862943611198872$, while the equal-weight theoretical bound was
-  $\log 4=1.3862943611198906$;
-  \item no path-level or candidate-level regret violation occurred;
-  \item the median crossing time among certified candidates was nine draws
-  for both candidate versions.
-\end{itemize}
+Each task has three separate case pools.  Search cases may be used to produce
+or repair code.  Certification cases are used by the statistical rule after
+the code is frozen.  Audit cases are held aside and used only to describe how
+the selected programs behave on separate cases.  This separation prevents the
+same evidence from being used both to improve a program and to certify it.
 
-The single false mixture certification is not a violation of theory.  A
-level-$0.10$ anytime-valid procedure permits rare false crossings.  The
-candidate in question had exact certification-pool failure rate $0.55$, but
-its first nine sampled outcomes were successes, causing a crossing at draw
-nine.  Its later failures drove the final e-value down to $0.00316$, and it
-was not selected by the final-e-value e-BH procedure.
+Two versions are studied.  The \emph{one-shot} version is the model's initial
+answer.  The \emph{repaired} version is the code obtained after the earlier
+search-and-repair stage.  Certification does not perform either repair: it
+only decides which already-frozen versions to accept.
 
-\section{Motivation}
+\section{Why a finite mixture is needed}
 
-\subsection{Why ordinary pass rates are not enough}
+A likelihood-ratio e-process must specify an alternative failure rate
+$q<q_0$.  This value expresses what kind of good program the process is tuned
+to recognize.  For a program with true failure rate $p$, the expected log
+evidence gained per draw by component $q$ is
+\[
+g_q(p)
+=p\log\frac{q}{q_0}+(1-p)\log\frac{1-q}{1-q_0}
+=\KL(p\|q_0)-\KL(p\|q).
+\]
+This growth rate is largest when $q=p$.  Consequently, there is no single
+fixed $q$ that is best for every candidate.  A very small $q$, such as 0.02,
+is well matched to almost-perfect programs but can lose evidence sharply when
+failures occur.  A larger $q$, such as 0.20, tolerates more failures but grows
+more slowly for nearly perfect programs.  Choosing the best-looking $q$ after
+seeing the certification outcomes would reuse the data and invalidate the
+simple guarantee.
 
-An LLM-generated program can pass a small set of tests and still fail on many
-other inputs.  Search and repair can improve a candidate, but those same
-search cases cannot then provide an unbiased certification claim.  The
-pipeline therefore separates three roles:
+The proposed solution is to choose a small grid in advance and combine the
+resulting e-processes.  The experiment uses
+\[
+q\in\{0.02,0.05,0.10,0.20\}
+\quad\text{with equal weights }w_j=0.25.
+\]
+This behaves like dividing one unit of initial betting capital equally among
+four strategies.  The mixture is designed to obtain useful evidence across a
+range of unknown candidate qualities while preserving validity.  The four
+theorems later establish (i) validity of each component, (ii) validity of the
+mixture, (iii) a precise bound on the price of adaptation, and (iv) the
+connection between that price and stopping time.
 
-\begin{enumerate}
-  \item a search pool used to choose or repair a candidate;
-  \item a certification pool used for the formal statistical decision; and
-  \item an audit pool used only for held-out descriptive evaluation.
-\end{enumerate}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{fixed_q_expected_growth.png}
+  \caption{Theoretical expected log-evidence gain per draw under each fixed
+  alternative.  Higher is better.  The dashed black envelope uses the
+  impossible hindsight choice $q=p$.  Near $p=0$, very small $q$ grows
+  fastest; nearer the null boundary, larger $q$ is better and badly mismatched
+  small-$q$ components can have negative growth.  This changing ranking is the
+  motivation for prespecifying a mixture rather than relying on one fixed
+  alternative.}
+  \label{fig:expected-growth}
+\end{figure}
 
-Once search ends, the candidate is frozen.  Certification asks whether its
-failure probability under the certification distribution is below a chosen
-tolerance $q_0$.  Because tests can be expensive, the decision should be
-allowed to stop as soon as the evidence is sufficient.  Repeatedly applying
-an ordinary fixed-sample test and stopping when it first rejects would inflate
-type-I error.  An e-process is designed precisely for this optional-stopping
-setting \cite{ville1939,shafer2011}.
+Figure~\ref{fig:expected-growth} is a calculation from the formula above, not
+a fitted result.  The black line cannot be implemented because the true $p$
+is unknown.  The purpose of the finite grid is to remain reasonably close to
+that changing best choice without estimating $p$ from the same certification
+path and then pretending the estimate had been fixed in advance.
 
-\subsection{Why a mixture is needed}
+\section{Design safeguards and contribution}
 
-A fixed likelihood-ratio e-process requires a design alternative $q_1<q_0$.
-Small $q_1$ values grow rapidly for nearly perfect candidates, whereas values
-closer to $q_0$ can be better for candidates whose failure probabilities are
-only moderately below the threshold.  The true failure rate is unknown when
-the procedure is designed, so selecting a single $q_1$ creates a tuning
-problem.
+\subsection{Why ordinary observed pass rates are not enough}
 
-The finite mixture resolves that problem by investing a fixed fraction of
-initial e-capital in several alternatives.  It remains valid because it is a
-convex combination of valid e-processes.  Its cost for adaptation is explicit:
-relative to component $j$, the mixture loses at most $-\log w_j$ units of log
-evidence.  With four equal weights, this cost is at most $\log 4$.
+An LLM-generated program can pass a small number of tests and still fail on
+many other inputs.  Moreover, repeatedly checking an ordinary fixed-sample
+$p$-value and stopping when it first becomes significant inflates type-I
+error.  Freezing the code, reserving a certification pool, and using an
+e-process address these two different problems: data reuse and optional
+stopping.  E-processes are specifically designed to remain valid when the
+evidence is inspected sequentially \cite{ville1939,shafer2011}.
+
+\subsection{Why all adaptive choices are fixed in advance}
+
+The null boundary, alternative grid, mixture weights, certification sequence,
+maximum horizon, and crossing threshold must not be tuned using the same
+certification outcomes on which the claim is based.  They were therefore
+specified before the confirmatory replay.  This is what makes the mixture a
+single prespecified procedure rather than a post-hoc choice among four tests.
 
 \subsection{Contributions represented by this benchmark}
 
@@ -149,12 +180,11 @@ the project is their integration into a reproducible LLM-code workflow:
   \item the exact finite-pool failure probability is recovered by exhaustive
   evaluation, allowing every candidate to be labeled as null or oracle-good;
   \item one-shot and repaired candidates for a task use the same prespecified
-  certification sequence; and
-  \item final e-values are passed to a separate e-BH layer for multi-candidate
-  FDR control \cite{wangramdas2022}.
+  certification sequence.
 \end{itemize}
 
 \section{Statistical setup}
+\label{sec:setup}
 
 \subsection{Outcome and finite-pool estimand}
 
@@ -259,6 +289,30 @@ sequence variation.
 
 \section{The four theoretical results}
 
+The results are presented in the same order as the logic of the method:
+first establish validity, then preserve validity after mixing, then measure
+the adaptation cost, and finally translate evidence growth into testing cost.
+
+\subsection{How the synthetic theory check was carried out}
+
+The synthetic experiment isolates the statistical mechanism from code
+generation.  At each true failure probability
+\[
+p\in\{0,0.01,0.02,0.05,0.10,0.15,0.20,0.25,0.30,0.35,0.40\},
+\]
+we generated 50,000 independent sequences of 48 Bernoulli outcomes.  A one
+means failure and occurs with probability $p$.  On every sequence, the four
+fixed components and the equal-weight mixture received exactly the same
+outcomes.  We recorded whether each process ever reached 10 and the first draw
+at which it did.  A path that did not cross was assigned 48 draws for the
+censored stopping-time summary.
+
+This simulation has two roles.  In the null region $p\ge0.30$, its crossing
+frequencies check the implementation of the anytime-validity results.  In the
+alternative region $p<0.30$, it shows power and testing cost.  Simulation does
+not prove a theorem; the proofs supply the guarantees, while the simulation
+shows whether the implemented formulas behave as those guarantees predict.
+
 \subsection{Theorem 1: validity of a fixed alternative}
 
 \paragraph{Motivation.}
@@ -280,6 +334,9 @@ The bound therefore remains valid under arbitrary data-dependent stopping.
 \end{theorem}
 
 \begin{proof}
+This is the Bernoulli specialization of the likelihood-ratio e-process
+construction in Ramdas and Wang, Section~7.5, together with Ville's
+inequality in their Section~7.4 (Fact~7.6) \cite{ramdaswang2025}.
 Write $p_t=\Pp(Y_t=1\mid\mathcal F_{t-1})$.  Conditional on the past,
 \begin{align*}
 \E[L_t(q)\mid\mathcal F_{t-1}]
@@ -311,18 +368,31 @@ It does not guarantee high power, fast stopping, correctness outside the
 target distribution, or simultaneous error control over thousands of
 candidates.
 
-\paragraph{Empirical result.}
+\paragraph{Synthetic check and how to read the plot.}
 In 50,000 synthetic trials per value of $p$, every fixed component satisfied
 the configured null check.  At the least favorable simulated boundary
 $p=0.30$, certification probabilities were 0.0938, 0.0827, 0.0799, and
 0.0300 for $q=0.02,0.05,0.10,0.20$, respectively.  All were at or below the
 nominal level $0.10$ up to Monte Carlo error.
 
-In the real repaired-candidate benchmark, the corresponding numbers of false
-certifications among 219 exact-null candidates were 3, 1, 0, and 0.  Among
-427 exact-null one-shot candidates, every fixed component produced zero false
-certifications.  These are supportive diagnostics, not substitutes for the
-proof.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{null_validity.png}
+  \caption{Synthetic null calibration from 50,000 repetitions at each true
+  failure rate.  To the right of the dotted line ($p\ge q_0=0.30$), the null
+  is true.  Every crossing probability is below the dashed level
+  $\alpha=0.10$.  The high crossing probabilities on the left are power, not
+  type-I error, because those programs are genuinely better than the null
+  threshold.}
+  \label{fig:null-validity}
+\end{figure}
+
+The colored curves in Figure~\ref{fig:null-validity} correspond to Theorem~1.
+For $p<0.30$, a high curve is desirable because the program is genuinely
+better than the null boundary.  For $p\ge0.30$, a low curve is desirable
+because certification would be false.  The boundary point $p=0.30$ is the
+hardest null case in this simulation, and all four colored curves remain at
+or below 0.10 there.
 
 \subsection{Theorem 2: validity of the finite mixture}
 
@@ -348,6 +418,10 @@ is a nonnegative supermartingale with $E_0^{\mix}=1$, and
 \end{theorem}
 
 \begin{proof}
+The closure of e-processes under a fixed weighted arithmetic mean is the
+process version of e-value merging described by Ramdas and Wang,
+Section~8.1; their mixture constructions in Sections~3.7 and~7.7 give the
+same betting interpretation \cite{ramdaswang2025}.
 Nonnegativity is immediate.  By linearity of conditional expectation,
 \begin{align*}
 \E[E_t^{\mix}\mid\mathcal F_{t-1}]
@@ -367,7 +441,7 @@ candidate outcomes feed every component.  Selecting the best component after
 observing the path would generally be invalid; taking a prespecified convex
 mixture is valid.
 
-\paragraph{Empirical result.}
+\paragraph{Synthetic check and relation to Figure~\ref{fig:null-validity}.}
 The synthetic mixture certification probabilities in the null region were
 \[
 0.0656\ (p=0.30),\qquad
@@ -376,13 +450,11 @@ The synthetic mixture certification probabilities in the null region were
 \]
 with Monte Carlo standard errors 0.0011, 0.0007, and 0.0005.  All were below
 $\alpha=0.10$.
-
-In the exhaustive benchmark, the mixture falsely certified $0/427$ one-shot
-null candidates and $1/219$ repaired null candidates.  The repaired rate was
-$0.004566$, and the realized false discovery proportion among its 1,433
-certificates was $1/1433=0.000698$.  Because the experiment contains only one
-prespecified sequence per candidate, these aggregate rates should be called
-``consistent with anytime validity,'' not an empirical proof of the theorem.
+The black-square curve in Figure~\ref{fig:null-validity} is the mixture from
+Theorem~2.  It stays below the red 0.10 line throughout the null region.  On
+the alternative side it lies among the component curves rather than always on
+top; mixing provides protection against choosing a badly matched component,
+not a promise to beat the best component at every $p$.
 
 \subsection{Theorem 3: pathwise oracle-regret bound}
 
@@ -412,6 +484,10 @@ For $K$ equal weights, $R_t\le\log K$.
 \end{theorem}
 
 \begin{proof}
+The mixture method and its comparison with component likelihood ratios are
+developed in Ramdas and Wang, Section~3.7 \cite{ramdaswang2025}.  In the
+finite-grid setting used here, the exact $-\log w_j$ bound follows by the
+following elementary pathwise argument.
 Every term in the mixture is nonnegative, so
 \[
 E_t^{\mix}=\sum_{k=1}^{K}w_kE_t(q_k)
@@ -429,7 +505,7 @@ asymptotics.  With equal weights on four components, adaptation costs at most
 $\log4$ log-evidence units, or a factor of four in e-value.  This is the clean
 price paid for avoiding a post-hoc choice of $q_j$.
 
-\paragraph{Empirical result.}
+\paragraph{Pathwise implementation check and plot interpretation.}
 The exhaustive analysis checked 48 time points for each of 3,473 candidate
 versions, for 166,704 pathwise comparisons.  The maximum observed regret was
 \[
@@ -442,6 +518,24 @@ while the bound was
 There were zero path-level and zero candidate-level violations.  The tiny
 difference from equality is floating-point rounding.  This is an exact
 implementation verification of the deterministic inequality.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{false_crossing_regret_path.png}
+  \caption{Theorem~\ref{thm:regret} on one real 48-draw path.  The black curve
+  is the gap between the best component's log evidence and the mixture's log
+  evidence.  It approaches but never exceeds the red $\log4$ bound.  This is
+  a deterministic comparison: it holds even on this null path that happened
+  to cross the certification boundary early.}
+  \label{fig:regret-path}
+\end{figure}
+
+Figure~\ref{fig:regret-path} shows one recorded 48-draw path.  At each draw,
+the black line is ``best component log evidence minus mixture log evidence.''
+A value of zero would mean the mixture equals the current best component.  A
+value near $\log4$ means that one component dominates and the mixture is
+paying almost the full factor-of-four price caused by its 0.25 weight.  The
+red line is a mathematical ceiling, not an estimated confidence band.
 
 \subsection{Theorem 4: stopping-time transfer and asymptotic efficiency}
 
@@ -487,31 +581,12 @@ The best-grid component has the same first-order limit.  Thus the finite
 mixture pays only a lower-order stopping cost asymptotically.
 \end{theorem}
 
-\begin{proof}
-Theorem~\ref{thm:regret} gives
-$E_t^{\mix}\ge w_jE_t(q_j)$.  Therefore, whenever
-$E_t(q_j)\ge1/(\alpha w_j)$, the mixture is at least $1/\alpha$.
-This proves the finite-sample boundary-transfer inequality.
-
-For the asymptotic claim, the strong law of large numbers gives
-\[
-\frac{1}{t}\log E_t(q_j)
-=\frac{1}{t}\sum_{i=1}^{t}\log L_i(q_j)
-\longrightarrow g_j(p)
-\quad\text{almost surely}.
-\]
-Because the grid is finite,
-\[
-\max_j\{\log w_j+\log E_t(q_j)\}
-\le\log E_t^{\mix}
-\le\max_j\log E_t(q_j).
-\]
-After division by $t$, the fixed constants $\log w_j/t$ vanish, so
-$t^{-1}\log E_t^{\mix}\to g^*(p)$ almost surely.  Standard first-passage
-inversion for a sequence with positive limiting linear growth then yields
-$\tau_{\mix}(\alpha)/\log(1/\alpha)\to1/g^*(p)$.  The same argument applied
-to the fastest grid component gives the best-grid conclusion.
-\end{proof}
+\paragraph{Proof status.}
+The proof is intentionally not included in this version.  The finite boundary
+transfer is suggested directly by Theorem~\ref{thm:regret}; the complete
+first-order hitting-time argument, including its regularity details, will be
+written and checked separately before it is presented as a formal proof.  The
+plots below are evidence about behavior, not a replacement for that proof.
 
 \paragraph{Important finite-sample qualification.}
 The theorem does not say that the mixture must cross no later than the best
@@ -519,47 +594,68 @@ component at the same threshold $1/\alpha$.  It says that the mixture crosses
 once a component has accumulated an additional $\log(1/w_j)$ units of log
 evidence.  A fixed component can therefore win on a realized finite path.
 
-\paragraph{Empirical result.}
+\paragraph{Synthetic check and how to read the plot.}
 In synthetic data with $p=0$, the best grid component and continuous oracle
 crossed at draw seven, whereas the mixture crossed at draw nine.  At $p=0.10$,
 the mixture had certification probability 0.8960 and censored mean stopping
 time 21.56, compared with 16.99 draws for the best-grid oracle.  These are the
 expected finite-sample costs of adaptation.
 
-In the real benchmark, mixture operational draws averaged 20.58 for one-shot
-candidates and 16.12 for repaired candidates, compared with 48 draws for the
-fixed-sample test.  This corresponds to reductions of 57.1\% and 66.4\%.
-Among candidates that crossed, the median mixture crossing time was nine draws
-for both versions.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{stopping_efficiency.png}
+  \caption{Synthetic stopping behavior, with stopping times censored at 48.
+  Far to the left of $q_0$, good candidates accumulate evidence quickly and
+  stop early.  Near or above $q_0$, most paths do not cross and therefore use
+  nearly all 48 draws.  The mixture tracks the useful fixed components and
+  pays a modest finite-sample adaptation cost relative to the hindsight
+  best-grid curve.  This picture supports the motivation for Theorem~4 but
+  does not prove its asymptotic statement.}
+  \label{fig:stopping-efficiency}
+\end{figure}
 
-\section{Multiple-candidate inference with e-BH}
-
-The four theorems above concern one frozen candidate at a time.  A paper that
-selects hundreds or thousands of programs also needs a family-level error
-criterion.  Per-candidate level $\alpha=0.10$ does not mean that the entire
-selected set has family-wise error at most 0.10.
-
-For each candidate $i$, let $e_i$ be its final mixture e-value at the fixed
-horizon $T=48$.  Sorting these values as
-$e_{(1)}\ge\cdots\ge e_{(m)}$, e-BH selects the largest rank $k$ satisfying
-\[
-e_{(k)}\ge\frac{m}{\alpha k}.
-\]
-When the null e-values have expectation at most one, e-BH controls the false
-discovery rate under arbitrary dependence \cite{wangramdas2022}.  The analysis
-applied e-BH separately to the one-shot and repaired families.
-
-It is important that this layer uses the valid final e-value at the fixed
-horizon, not the running maximum of the e-process.  The running maximum is a
-stopping diagnostic and is not automatically an e-value suitable for e-BH.
-
-Empirically, e-BH selected 1,251 one-shot and 1,419 repaired candidates.  No
-selected candidate belonged to the exact finite-pool null, so the realized
-false discovery proportion was zero in both families.  This is consistent
-with FDR control, but a realized FDP of zero is not itself a proof about the
-expected FDP over repetitions.
+The vertical axis in Figure~\ref{fig:stopping-efficiency} counts draws used,
+with noncrossing paths recorded as 48.  Lower is therefore faster, but only
+when read together with Figure~\ref{fig:null-validity}: a method that never
+certified anything would not be useful even though its crossing behavior was
+safe.  Far below $q_0$, the mixture usually crosses early.  Close to $q_0$,
+evidence grows slowly and most procedures approach the 48-draw limit.  The
+gap between the black mixture and green best-grid curves is the visible
+finite-sample price of not knowing the best $q$ beforehand.
 
 \section{Confirmatory benchmark design}
+
+\subsection{What was done, step by step}
+
+The experiment can be understood without statistical jargon as follows.
+
+\begin{enumerate}
+  \item We reused the one-shot and repaired programs from the completed GPT-5
+  nano runs.  We did not ask the model for new answers after seeing results.
+  \item Each task's generated cases had already been assigned different jobs:
+  search cases could help produce the repair, certification cases determined
+  the statistical decision, and audit cases were held back for description.
+  \item We froze each program and ran it on every available generated case.
+  This exhaustive pass revealed the exact failure fraction in each finite
+  pool and made the retrospective oracle label possible.
+  \item For certification, we drew 48 cases with replacement from the fixed
+  certification pool using a prespecified seed.  The one-shot and repaired
+  programs for a task received the same draw sequence, making their comparison
+  fairer.
+  \item After every draw, we updated four fixed e-processes and their equal
+  mixture from the same pass/fail outcome.  The first crossing of 10 certified
+  the program because $1/\alpha=10$ at $\alpha=0.10$.
+  \item We replayed the other comparison rules---fixed component, fixed sample,
+  and finite-pool oracle---from the same cached executions.  Thus one
+  method did not get more program runs than another.
+  \item Finally, we compared who was selected, how many exact-null programs
+  slipped through, how many oracle-good programs were retained, how many draws
+  were used, and how selected programs performed on the untouched audit pool.
+\end{enumerate}
+
+In short, the model produced code once, the code was frozen, all methods saw
+the same evidence, and the final quality labels came from exhaustive finite
+pools rather than from the e-process itself.
 
 \subsection{Frozen sources and accounting}
 
@@ -593,29 +689,85 @@ both versions were available.
 \subsection{Methods compared}
 
 \begin{description}
-  \item[No filter.] Accept every available candidate.  This is a quality
-  baseline, not a statistical test.
-  \item[Mixture.] Stop at the first draw where the finite-mixture e-process
-  reaches $1/\alpha=10$.
-  \item[Fixed sample.] Apply the exact lower-tail binomial test after all 48
-  draws.
-  \item[Fixed $q_j$.] Stop each individual component at its first crossing.
-  \item[e-BH.] Apply e-BH to the final mixture e-values, separately by
-  candidate version.
-  \item[Finite-pool oracle.] Label a candidate good exactly when its exhaustive
-  certification-pool failure rate is below 0.30.  This is a retrospective
-  benchmark reference, not a deployable method.
+  \item[No filter.] Select every available program.  This row answers what
+  happens if the model output is used without certification.  It requires no
+  certification draws and is a baseline, not a statistical procedure.
+  \item[Mixture.] Feed each observed pass/fail outcome to all four components,
+  combine their e-values with equal weights, and select the candidate at the
+  first draw $t\le48$ for which $E_t^{\mix}\ge10$.  If it never crosses, do
+  not select it.  Its operational cost is the crossing time for a selected
+  candidate and 48 for a noncrossing candidate.
+  \item[Fixed sample.] Always collect all 48 draws and apply the exact
+  lower-tail binomial test of $p\ge0.30$.  At level 0.10, this selects a
+  candidate when at most 9 failures are observed: the null probability of 9
+  or fewer failures is 0.05696, while that of 10 or fewer is 0.10715.
+  This method is valid at the fixed horizon but cannot stop early.
+  \item[Fixed $q_j$.] For the ablation in Table~\ref{tab:grid}, use just one of
+  the four likelihood-ratio components and stop when it reaches 10.  These
+  rows reveal how much the answer depends on choosing $q_j$ in advance.
+  \item[Finite-pool oracle.] Run the frozen candidate exhaustively on its
+  certification pool and call it good exactly when
+  $p_{\cert}<0.30$.  The oracle is unavailable in an ordinary deployment
+  where exhaustive evaluation is too costly.  Here it supplies a reference
+  label against which the statistical methods can be evaluated.
 \end{description}
+
+\subsection{How the table quantities were calculated}
+
+For a given candidate version, let $N$ be the number of available candidates.
+Exhaustive evaluation divides them into $G$ oracle-good candidates with
+$p_{\cert}<0.30$ and $N_0=N-G$ exact-null candidates with
+$p_{\cert}\ge0.30$.  For any method, let $S$ be the number selected, and split
+that number as $S=S_G+S_0$, where $S_G$ are selected oracle-good candidates
+and $S_0$ are selected exact-null candidates.  The main columns are then
+
+\begin{align*}
+\text{selection rate} &= S/N,\\
+\text{oracle sensitivity} &= S_G/G,\\
+\text{false/null} &= S_0/N_0,\\
+\text{false discovery proportion (FDP)} &= S_0/S.
+\end{align*}
+
+These quantities answer different questions.  Selection rate says how large
+the accepted set is.  Oracle sensitivity says what fraction of all truly good
+finite-pool candidates the method manages to retain; one minus sensitivity is
+the fraction of good candidates it misses.  False/null says what fraction of
+the known null candidates slip through.  FDP says what fraction of the
+selected set is actually null.  The latter two can differ greatly because the
+number of good and null candidates is unbalanced.
+
+``Audit fail'' is computed after selection.  We add all audit failures among
+the selected candidates and divide by all audit cases belonging to those
+candidates:
+\[
+\text{pooled audit failure rate}
+=\frac{\sum_{i\in\mathcal S}\text{audit failures}_i}
+       {\sum_{i\in\mathcal S}\text{audit cases}_i}.
+\]
+It is a held-out quality description, not part of the certification decision.
+``Avg. draws'' is total operational certification draws divided by $N$; for
+the mixture, candidates that do not cross contribute all 48 draws.  The fixed
+sample method always has average 48.  No-filter and oracle rows show a dash
+because they are reference rules rather than comparable operational tests.
+
+As a concrete example, among the 1,756 one-shot candidates, exhaustive
+evaluation found $G=1,329$ oracle-good and $N_0=427$ null candidates.  The
+mixture selected $S=1,266$, all of which were oracle-good.  Therefore its
+selection rate is $1266/1756=72.10\%$, its oracle sensitivity is
+$1266/1329=95.26\%$, its false/null rate is $0/427$, and its FDP is
+$0/1266=0$.  Those selected programs failed 570 of 39,907 audit cases, giving
+$570/39907=1.43\%$.  Finally, they and the noncrossing programs used 36,136
+operational draws in total, so the reported mean is
+$36136/1756=20.58$ draws.
 
 \section{Main empirical results}
 
 \subsection{Certification quality, sensitivity, and cost}
 
-Table~\ref{tab:main} is the main paper table.  ``False/null'' is the number of
-selected exact-null candidates divided by all exact-null candidates.
-Sensitivity is the fraction of exact oracle-good candidates selected.  Audit
-failure is pooled over the disjoint audit cases belonging to selected
-candidates.
+Table~\ref{tab:main} applies those definitions separately to one-shot and
+repaired candidates.  The oracle and no-filter rows are reference endpoints;
+the direct operational comparison is between the mixture and fixed-sample
+rows.
 
 \begin{table}[htbp]
 \centering
@@ -629,31 +781,74 @@ Version & Method & Selected & Selection & Oracle sensitivity & False/null & FDP 
 One-shot & No filter & 1,756 & 100.00\% & 100.00\% & 427/427 & 24.32\% & 21.06\% & --- \\
 One-shot & Mixture & 1,266 & 72.10\% & 95.26\% & 0/427 & 0.00\% & 1.43\% & 20.58 \\
 One-shot & Fixed sample & 1,276 & 72.67\% & 96.01\% & 0/427 & 0.00\% & 1.56\% & 48.00 \\
-One-shot & e-BH & 1,251 & 71.24\% & 94.13\% & 0/427 & 0.00\% & 1.15\% & 48.00 \\
 One-shot & Oracle & 1,329 & 75.68\% & 100.00\% & 0/427 & 0.00\% & 2.22\% & --- \\
 \midrule
 Repaired & No filter & 1,717 & 100.00\% & 100.00\% & 219/219 & 12.75\% & 10.13\% & --- \\
 Repaired & Mixture & 1,433 & 83.46\% & 95.59\% & 1/219 & 0.07\% & 1.09\% & 16.12 \\
 Repaired & Fixed sample & 1,450 & 84.45\% & 96.80\% & 0/219 & 0.00\% & 1.26\% & 48.00 \\
-Repaired & e-BH & 1,419 & 82.64\% & 94.73\% & 0/219 & 0.00\% & 0.92\% & 48.00 \\
 Repaired & Oracle & 1,498 & 87.25\% & 100.00\% & 0/219 & 0.00\% & 1.93\% & --- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-The mixture sacrificed only 10 one-shot selections and 17 repaired selections
-relative to the fixed-sample procedure.  In return, it used 36,136 rather than
-84,288 one-shot draws and 27,679 rather than 82,416 repaired draws.  Its
-selected sets also had slightly lower held-out audit failure rates than the
-fixed-sample selected sets.
+\paragraph{What happens without certification.}
+The no-filter row selects everything, so its selection rate and oracle
+sensitivity are automatically 100\%.  That is not evidence of quality: it
+also selects every null candidate.  Consequently, 427 of the 1,756 one-shot
+outputs are null, producing an FDP of $427/1756=24.32\%$.  For repaired code,
+the corresponding value is $219/1717=12.75\%$.  The lower repaired number
+shows that repair improved the candidate pool, but it did not make filtering
+unnecessary.  The no-filter audit failure rates, 21.06\% and 10.13\%, tell the
+same story on the separate audit cases.
 
-The no-filter baseline makes the practical role of certification clear.  Its
-false discovery proportions were 24.32\% and 12.75\%, and its pooled audit
-failure rates were 21.06\% and 10.13\%.  Mixture certification reduced those
-audit failure rates to 1.43\% and 1.09\% while retaining most oracle-good
-candidates.
+\paragraph{Reliability of mixture certification.}
+The mixture selected no exact-null one-shot candidate: $S_0=0$ out of
+$N_0=427$.  For repaired candidates it selected one null candidate out of
+219, a false/null rate of $1/219=0.4566\%$.  Because the repaired selected set
+contains 1,433 programs, that one error gives an FDP of
+$1/1433=0.0698\%$, rounded to 0.07\% in the table.  These observed fractions
+are descriptions of this benchmark.  The theorem controls the probability of
+a false crossing for each null candidate over repeated certification paths;
+it does not assert that this particular table must contain exactly 10\% or
+fewer false candidates.
+
+\paragraph{Retention of good candidates.}
+The one-shot mixture retains 1,266 of 1,329 oracle-good candidates, so it
+misses 63 and has sensitivity 95.26\%.  In the repaired group, 1,432 of the
+1,433 selected candidates are oracle-good.  It therefore retains 1,432 of
+1,498 good candidates, misses 66, and has sensitivity 95.59\%.  Thus the
+mixture removes almost all known null candidates while retaining roughly 95
+out of every 100 known good candidates.
+
+\paragraph{Comparison with the fixed-sample test.}
+The fixed-sample procedure selects 10 more one-shot candidates and 17 more
+repaired candidates.  In terms of oracle-good candidates, its advantage is 10
+for one-shot and 18 for repaired, because one of the mixture's repaired
+selections is null.  The price of that modest sensitivity difference is that
+fixed sample always uses 48 draws.  The mixture uses 36,136 rather than 84,288
+one-shot draws and 27,679 rather than 82,416 repaired draws.  Dividing by the
+number of candidates gives 20.58 and 16.12 draws on average, reductions of
+57.1\% and 66.4\%.  Repaired programs stop faster because they tend to fail
+less often and therefore build positive evidence sooner.
+
+\paragraph{Independent audit behavior.}
+Mixture-selected one-shot programs fail 570 of 39,907 audit cases (1.43\%),
+and mixture-selected repaired programs fail 490 of 45,139 (1.09\%).  Both are
+far below their no-filter baselines.  They are also slightly below the
+fixed-sample selected-set rates of 1.56\% and 1.26\%, suggesting that the
+mixture's slightly more conservative selection concentrates on especially
+strong candidates.  The oracle rows have nonzero audit failure because being
+good on the finite certification pool does not imply perfect performance on a
+different pool.
 
 \subsection{Fixed-component ablation}
+
+This comparison replays each fixed component by itself on the same 48-draw
+sequence used by the mixture.  ``Selected'' again means that the component
+ever reached 10, ``False'' counts selected exact-null candidates, and
+``Draws'' averages the crossing time for selected candidates and 48 for those
+that never crossed.  No extra program executions are used; only the
+statistical calculation applied to the cached pass/fail path changes.
 
 \begin{table}[htbp]
 \centering
@@ -680,7 +875,12 @@ does not contradict Theorems~\ref{thm:regret}--\ref{thm:stopping}: the mixture
 is protected against poor advance tuning, but is not guaranteed to dominate
 every component on every finite path.  Choosing $q=0.10$ because it performed
 best in this table would be a post-hoc decision and should not be reported as
-confirmatory.
+confirmatory.  The smaller alternatives stop somewhat faster but are more
+sensitive to failures: for repaired code, $q=0.02$ averages 14.46 draws but
+lets three exact-null candidates cross, whereas $q=0.10$ selects more
+candidates with no realized false selection.  The mixture lands near the
+strong fixed choices without requiring advance knowledge that $q=0.10$ would
+look best on this benchmark.
 
 \subsection{Difficulty stratification}
 
@@ -756,7 +956,6 @@ Final mixture e-value & 0.0031616 \\
 Fixed-sample $p$-value & 0.969813 \\
 Audit failures & 9/21 \\
 Full-pool failure rate & 0.4559 \\
-e-BH selected & No \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -767,6 +966,18 @@ an operational stopping decision; this is exactly why the theorem controls
 the probability of \emph{ever} crossing rather than only the final value.
 The outcome is a useful illustration that anytime validity controls error but
 does not eliminate it.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{false_crossing_evidence_path.png}
+  \caption{The complete evidence path for the only false mixture certificate.
+  The dashed red line is the certification threshold.  Nine early passes lift
+  the black mixture curve just over that line; later failures push all curves
+  sharply downward.  The rule is still valid because its guarantee limits the
+  probability of any such false crossing to at most $\alpha$---it does not
+  promise that false crossings are impossible.}
+  \label{fig:false-crossing}
+\end{figure}
 
 \section{Protocol amendments and robustness checks}
 
@@ -823,9 +1034,6 @@ The following statements are supported by the theory and results:
   nominal guarantee, and the deterministic regret result matched exactly.
   \item Repair improved average program quality substantially, but sometimes
   harmed individual tasks.
-  \item The e-BH-selected sets had realized FDP zero and audit pass rates of
-  98.85\% and 99.08\%, providing a strong multi-candidate deployment set in
-  this finite benchmark.
 \end{enumerate}
 
 The following stronger statements are \emph{not} supported and should be
@@ -841,32 +1049,20 @@ avoided:
   dominance.
   \item ``Repair always improves code.''
   There were measured adverse transitions.
-  \item ``Per-candidate $\alpha=0.10$ controls the error of the entire selected
-  collection.''
-  Collection-level reporting requires the separate e-BH layer.
 \end{itemize}
 
-\section{Recommended paper figures}
+\section{How the theoretical and empirical pictures fit together}
 
-The final manuscript should contain the following figures, all of which map
-directly to a theorem or empirical claim.
-
-\begin{enumerate}
-  \item \textbf{Null calibration:} true failure rate $p$ versus crossing
-  probability for each fixed component and the mixture, with vertical line
-  $q_0=0.30$ and horizontal line $\alpha=0.10$.
-  \item \textbf{Stopping efficiency:} $p$ versus mean or median censored
-  stopping time for fixed components, mixture, best-grid oracle, and
-  continuous oracle.
-  \item \textbf{Pathwise regret:} $R_t$ versus time with the horizontal
-  $\log4$ bound.
-  \item \textbf{Representative paths:} component and mixture log e-values for
-  one rapidly certified candidate and for the single false-crossing candidate.
-  \item \textbf{Real benchmark trade-off:} selection rate, oracle sensitivity,
-  audit failure rate, and average draws by method and candidate version.
-  \item \textbf{Repair transitions:} a paired transition plot or alluvial
-  diagram showing good/bad status before and after repair.
-\end{enumerate}
+Figure~\ref{fig:expected-growth} establishes the tuning problem: the best
+fixed alternative changes with the unknown failure rate.  Figure~\ref{fig:null-validity}
+then asks the validity question: when the null is true, how often does a
+process ever cross?  Figure~\ref{fig:regret-path} asks the adaptation question:
+how far can the mixture fall behind the best grid choice on one path?
+Figure~\ref{fig:stopping-efficiency} asks the cost question: how many tests are
+used at different true failure rates?  Finally, Figure~\ref{fig:false-crossing}
+shows an individual real path and prevents an easy misinterpretation of the
+aggregate plots.  A valid test controls the frequency of mistakes over
+repeated paths; it cannot make every realized decision correct.
 
 For a particularly strong calibration supplement, the cached exhaustive
 outcomes permit many new certification sequences to be resampled without any
@@ -898,7 +1094,7 @@ the present one-path-per-candidate diagnostic.
   \item \textbf{Post-freeze engineering amendments.} The exclusion and
   resource-policy changes were recorded and sensitivity checked, but a future
   replication should begin with these rules already frozen.
-  \item \textbf{Novelty.} Convex mixtures, Ville's inequality, and e-BH are
+  \item \textbf{Novelty.} Convex mixtures and Ville's inequality are
   established tools.  The novelty claim should focus on the frozen-candidate
   certification design, reproducible code benchmark, and empirical
   cost--reliability trade-off.
@@ -925,8 +1121,7 @@ synthetic study checks calibration and stopping behavior in a controlled
 setting.  The exhaustive GPT-5 nano benchmark then shows that the method is
 useful in practice: it sharply improves the reliability of the accepted set,
 retains most finite-pool-good candidates, and saves more than half of the
-certification executions.  e-BH supplies the separate family-level layer
-needed when many candidates are selected simultaneously.
+certification executions.
 
 The empirical results match the theory in the appropriate sense: the exact
 pathwise identity has no violations, null crossing behavior is conservative,
@@ -989,6 +1184,12 @@ $g_j(p)$ & expected component log growth under Bernoulli$(p)$ \\
 
 \begin{thebibliography}{9}
 
+\bibitem{ramdaswang2025}
+A. Ramdas and R. Wang.
+\newblock \emph{Hypothesis Testing with E-values}.
+\newblock \emph{Foundations and Trends in Statistics}, 1(1--2):1--390, 2025.
+\newblock doi:\href{https://doi.org/10.1561/3600000002}{10.1561/3600000002}.
+
 \bibitem{ville1939}
 J. Ville.
 \newblock \emph{Etude critique de la notion de collectif}.
@@ -1003,12 +1204,6 @@ G. Shafer, A. Shen, N. Vereshchagin, and V. Vovk.
 S. R. Howard, A. Ramdas, J. McAuliffe, and J. Sekhon.
 \newblock Time-uniform, nonparametric, nonasymptotic confidence sequences.
 \newblock \emph{The Annals of Statistics}, 49(2):1055--1080, 2021.
-
-\bibitem{wangramdas2022}
-R. Wang and A. Ramdas.
-\newblock False discovery rate control with e-values.
-\newblock \emph{Journal of the Royal Statistical Society: Series B},
-84(3):822--852, 2022.
 
 \end{thebibliography}
 
