@@ -1,5 +1,6 @@
 import json
 
+import pytest
 import requests
 
 from leetcode_eprocess.experiment import (
@@ -8,6 +9,9 @@ from leetcode_eprocess.experiment import (
     ARM_REPAIR_FIXED,
     flatten_experiment_summary,
     flatten_paper1_method_results,
+    replace_task_summary,
+    reset_incomplete_task_logs,
+    run_experiment_tasks,
     run_experiment_one_task,
     write_experiment_results,
 )
@@ -84,6 +88,67 @@ def experiment_config(tmp_path):
         "certification": {"mode": "benchmark", "max_draws": 48, "deployed_method": "mixture"},
         "search_control": {"small_failure_threshold": 1, "moderate_failure_threshold": 3},
     }
+
+
+def test_replace_task_summary_removes_stale_error_retries():
+    summary = {
+        "tasks": [
+            {"task_id": "task-a", "status": "error", "error": "disconnect 1"},
+            {"task_id": "task-b", "status": "ok"},
+            {"task_id": "task-a", "status": "error", "error": "disconnect 2"},
+        ]
+    }
+
+    replace_task_summary(summary, {"task_id": "task-a", "status": "ok"})
+
+    assert summary["tasks"] == [
+        {"task_id": "task-a", "status": "ok"},
+        {"task_id": "task-b", "status": "ok"},
+    ]
+
+
+def test_reset_incomplete_task_logs_preserves_model_response_checkpoints(tmp_path):
+    task_root = tmp_path / "task-toy"
+    derived_log = task_root / "repair_search" / "grading.jsonl"
+    response_checkpoint = (
+        task_root
+        / "repair_search"
+        / "llm_attempts"
+        / "task_toy"
+        / "attempt_001"
+        / "response.json"
+    )
+    derived_log.parent.mkdir(parents=True)
+    response_checkpoint.parent.mkdir(parents=True)
+    derived_log.write_text('{"duplicate": true}\n', encoding="utf-8")
+    response_checkpoint.write_text('{"id": "response-checkpoint"}\n', encoding="utf-8")
+
+    reset_incomplete_task_logs(task_root)
+
+    assert not derived_log.exists()
+    assert response_checkpoint.exists()
+
+
+def test_resume_rejects_changed_config(tmp_path):
+    cfg = experiment_config(tmp_path)
+    write_reference_toy_problem(tmp_path / "data", "toy-task")
+    run_experiment_tasks(
+        config=cfg,
+        task_ids=["toy-task"],
+        run_label="resume-test",
+        provider_type="reference",
+    )
+    changed = json.loads(json.dumps(cfg))
+    changed["evalues"]["q0"] = 0.25
+
+    with pytest.raises(ValueError, match="resume config differs"):
+        run_experiment_tasks(
+            config=changed,
+            task_ids=["toy-task"],
+            run_label="resume-test",
+            provider_type="reference",
+            resume=True,
+        )
 
 
 def test_three_arm_experiment_uses_shared_repair_candidate_and_cert_sequence(tmp_path):
@@ -487,6 +552,87 @@ def test_openai_attempt_retries_transient_disconnect(tmp_path, monkeypatch):
     assert session.calls == 2
     assert attempt.metadata["openai_retry_count"] == 1
     assert attempt.metadata["total_tokens"] == 3
+
+
+def test_openai_attempt_reuses_completed_response_checkpoint(tmp_path, monkeypatch):
+    class FakeResponse:
+        ok = True
+
+        def json(self):
+            return {
+                "usage": {"input_tokens": 5, "output_tokens": 7, "total_tokens": 12},
+                "output": [
+                    {
+                        "type": "message",
+                        "content": [
+                            {
+                                "type": "output_text",
+                                "text": json.dumps(
+                                    {
+                                        "summary": "Return one.",
+                                        "python_code": "class Solution:\n    def f(self):\n        return 1\n",
+                                    }
+                                ),
+                            }
+                        ],
+                    }
+                ],
+            }
+
+    class InitialSession:
+        def __init__(self):
+            self.calls = 0
+
+        def post(self, *args, **kwargs):
+            self.calls += 1
+            return FakeResponse()
+
+    class NoNetworkSession:
+        def post(self, *args, **kwargs):
+            raise AssertionError("a completed attempt checkpoint must not call the API again")
+
+    cfg = experiment_config(tmp_path)
+    cfg["llm"] = {
+        "model": "gpt-5.6-luna",
+        "api_base": "https://api.openai.test/v1",
+        "api_key_env_var": "OPENAI_API_KEY",
+        "max_output_tokens": 8000,
+        "timeout_sec": 120,
+        "max_history_items": 4,
+        "store": False,
+        "reasoning_effort": "low",
+    }
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    problem = ProblemSpec(
+        task_id="toy-task",
+        question_id=0,
+        difficulty="Medium",
+        tags=[],
+        problem_description="Return one.",
+        starter_code="class Solution:\n    def f(self):\n        pass\n",
+        entry_point="Solution().f",
+    )
+    artifacts_root = tmp_path / "attempts"
+    initial_session = InitialSession()
+
+    first = OpenAIAttemptProvider(
+        task_id="toy-task",
+        artifacts_root=artifacts_root,
+        config=cfg,
+        session=initial_session,
+    ).next_attempt(problem, [])
+    resumed = OpenAIAttemptProvider(
+        task_id="toy-task",
+        artifacts_root=artifacts_root,
+        config=cfg,
+        session=NoNetworkSession(),
+    ).next_attempt(problem, [])
+
+    assert initial_session.calls == 1
+    assert first.metadata["resumed_from_checkpoint"] is False
+    assert resumed.metadata["resumed_from_checkpoint"] is True
+    assert resumed.metadata["total_tokens"] == 12
+    assert resumed.code_path.read_text(encoding="utf-8") == first.code_path.read_text(encoding="utf-8")
 
 
 def test_openai_attempt_repairs_malformed_json_with_code_field(tmp_path, monkeypatch):

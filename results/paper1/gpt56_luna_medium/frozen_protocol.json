@@ -1,0 +1,56 @@
+{
+  "alpha": 0.1,
+  "analysis_version": "paired_exhaustive_v1",
+  "candidate_random_seed": "paper1-paired-candidate-random-v1",
+  "candidate_versions": [
+    "one_shot",
+    "repaired"
+  ],
+  "certification_sequence_seed": "paper1-gpt56_luna_medium-paired-confirmatory-v1",
+  "config_path": "/Users/vuh/Documents/leetcode-eprocess/configs/paper1_gpt56_luna_medium_paired_exhaustive.yaml",
+  "config_sha256": "e4f205d8032a5c8ddf49b3725738b03eed91b513e50257e9cec166c9d0a152b8",
+  "dataset_manifest_sha256": "b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623",
+  "excluded_tasks": [
+    {
+      "excluded_on": "2026-09-20",
+      "reason": "generated pool contains 30 cases outside the declared k <= 1000 domain, including k = 10000000000, causing an out-of-memory controller exit",
+      "task_id": "number-of-great-partitions"
+    }
+  ],
+  "execution_backend": "hybrid_namespace_per_case",
+  "execution_workers": 2,
+  "frozen_on": "2026-10-14",
+  "max_draws": 48,
+  "memory_limit_mb": 1024,
+  "mixture_weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "model_api_calls": 0,
+  "null_hypothesis": "certification_pool_failure_rate >= q0",
+  "protocol_stage": "confirmatory_frozen",
+  "python_hash_seed": "0",
+  "q0": 0.3,
+  "q1_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "schema_version": 1,
+  "source_runs": [
+    {
+      "config_snapshot_sha256": "6ffa0b57a920908424e4f28c7a3172c2b9a0f83f65d00a3d3356f124057899c9",
+      "procedure_summary_sha256": "95eed5def3451eea1ae0ea7f5f9903049c4d8696626bd9a60685b7f8906d0022",
+      "source_run": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs/final_gpt56_luna_medium_medium_all_clean"
+    },
+    {
+      "config_snapshot_sha256": "6ffa0b57a920908424e4f28c7a3172c2b9a0f83f65d00a3d3356f124057899c9",
+      "procedure_summary_sha256": "4f87ab5669b3fab20e6167169a7d612362785372c003a9c657a6c47269c9ab2f",
+      "source_run": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs/final_gpt56_luna_medium_hard_all_clean"
+    }
+  ],
+  "strict_oracle_target": "certification_pool_failure_rate < q0"
+}

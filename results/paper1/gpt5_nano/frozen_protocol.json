@@ -1,0 +1,56 @@
+{
+  "alpha": 0.1,
+  "analysis_version": "paired_exhaustive_v1",
+  "candidate_random_seed": "paper1-paired-candidate-random-v1",
+  "candidate_versions": [
+    "one_shot",
+    "repaired"
+  ],
+  "certification_sequence_seed": "paper1-paired-confirmatory-v1-20260919",
+  "config_path": "/Users/vuh/Documents/leetcode-eprocess/configs/paper1_gpt5_nano_paired_exhaustive.yaml",
+  "config_sha256": "444862a584e9c8c85695bbd000b5289ffd8b036ab0800d0d74186edf60da4a52",
+  "dataset_manifest_sha256": "b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623",
+  "excluded_tasks": [
+    {
+      "excluded_on": "2026-09-20",
+      "reason": "generated pool contains 30 cases outside the declared k <= 1000 domain, including k = 10000000000, causing an out-of-memory controller exit",
+      "task_id": "number-of-great-partitions"
+    }
+  ],
+  "execution_backend": "hybrid_namespace_per_case",
+  "execution_workers": 2,
+  "frozen_on": "2026-09-19",
+  "max_draws": 48,
+  "memory_limit_mb": 1024,
+  "mixture_weights": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "model_api_calls": 0,
+  "null_hypothesis": "certification_pool_failure_rate >= q0",
+  "protocol_stage": "confirmatory_frozen",
+  "python_hash_seed": "0",
+  "q0": 0.3,
+  "q1_grid": [
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "schema_version": 1,
+  "source_runs": [
+    {
+      "config_snapshot_sha256": "ab38e96e0373b87f6ec2a55071d009046d16aecca3e34aac4428b803ad144dd2",
+      "procedure_summary_sha256": "488507ef58b2a06f63fe08512759e5dadf295e6529b7ca77a4b6c71894775a0a",
+      "source_run": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs/final_gpt5_nano_medium_all_clean"
+    },
+    {
+      "config_snapshot_sha256": "ab38e96e0373b87f6ec2a55071d009046d16aecca3e34aac4428b803ad144dd2",
+      "procedure_summary_sha256": "09f3213e161fba211f131bbd4e7a224bc42c328ee3e596306df87578514b83e5",
+      "source_run": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs/final_gpt5_nano_hard_all_clean"
+    }
+  ],
+  "strict_oracle_target": "certification_pool_failure_rate < q0"
+}

@@ -1,9 +1,72 @@
+# Credentials and local environment (the template is safe to publish).
 .env
-outputs
-.env_vu
-/data_all_splits
-/data_expanded
-.pytest_cache
-/data
-/tests/__pycache__
-/scripts/__pycache__
+.env.*
+.env_*
+!.env.example
+*.pem
+*.key
+/.aws/
+/.codex/
+
+# Downloaded/generated datasets. Frozen membership and checksums live in results/.
+/data/
+/data_*/
+
+# Every experiment, pilot, legacy run and scratch file stays local by default.
+# Only the explicit publication bundle in results/paper1/ is released.
+/outputs/
+/results/*
+!/results/paper1/
+/.local/
+/tmp/
+/configs/paper1_local_*.yaml
+
+# Python, test, packaging, editor and operating-system products.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+/build/
+/dist/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+
+# LaTeX intermediate products.
+*.aux
+*.log
+*.out
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+
+# Public docs contain reproducibility instructions, generated figures and replay
+# data. The audit, analysis writeups, report sources and compiled reports stay local.
+/docs/*
+!/docs/pipeline_scripts.md
+!/docs/REPRODUCTION_ENVIRONMENT.json
+!/docs/analysis/
+/docs/analysis/*
+!/docs/analysis/paper1/
+!/docs/analysis/paper1_benchmark_empirical_report/
+/docs/analysis/paper1/*
+!/docs/analysis/paper1/figures/
+/docs/analysis/paper1_benchmark_empirical_report/*
+!/docs/analysis/paper1_benchmark_empirical_report/figures/
+!/docs/analysis/paper1_benchmark_empirical_report/replay/
+
+# Duplicate medium-only replay products; publish the four condition folders.
+/docs/analysis/paper1_benchmark_empirical_report/replay/replay_*
+/docs/analysis/paper1_benchmark_empirical_report/replay/luna_medium_all_method_replay_*
+/docs/analysis/paper1_benchmark_empirical_report/replay/all_models_mixture_oracle_agreement_binned.csv

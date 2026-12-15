@@ -1,0 +1,48 @@
+{
+  "conditions": {
+    "gpt56_luna_high": {
+      "one_shot": 1776,
+      "repaired": 1776,
+      "run_name": "paper1_gpt56_luna_high_paired_exhaustive_v1",
+      "source_candidates_including_excluded_task": 3554,
+      "source_runs": [
+        "final_gpt56_luna_high_medium_all_clean",
+        "final_gpt56_luna_high_hard_all_clean"
+      ]
+    },
+    "gpt56_luna_low": {
+      "one_shot": 1776,
+      "repaired": 1776,
+      "run_name": "paper1_gpt56_luna_low_paired_exhaustive_v1",
+      "source_candidates_including_excluded_task": 3554,
+      "source_runs": [
+        "final_gpt56_luna_low_medium_all_clean",
+        "final_gpt56_luna_low_hard_all_clean"
+      ]
+    },
+    "gpt56_luna_medium": {
+      "one_shot": 1776,
+      "repaired": 1776,
+      "run_name": "paper1_gpt56_luna_medium_paired_exhaustive_v1",
+      "source_candidates_including_excluded_task": 3554,
+      "source_runs": [
+        "final_gpt56_luna_medium_medium_all_clean",
+        "final_gpt56_luna_medium_hard_all_clean"
+      ]
+    },
+    "gpt5_nano": {
+      "one_shot": 1756,
+      "repaired": 1717,
+      "run_name": "paper1_gpt5_nano_paired_exhaustive_v1",
+      "source_candidates_including_excluded_task": 3474,
+      "source_runs": [
+        "final_gpt5_nano_medium_all_clean",
+        "final_gpt5_nano_hard_all_clean"
+      ]
+    }
+  },
+  "dataset_manifest_sha256": "b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623",
+  "dataset_revision": "215604aeed660029df7de2fea5a4d7b6ed476a08",
+  "dataset_source": "newfacade/LeetCodeDataset",
+  "schema_version": 1
+}

@@ -9,7 +9,105 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from .evalues import (
+    bernoulli_kl_divergence,
+    bernoulli_lr_expected_log_growth,
+    compute_binomial_lr_log_evalue,
+    compute_log_mixture,
+)
 from .paper1_analysis import summarize_method_results
+
+
+COMPONENT_LINESTYLES = (
+    (0, (1, 1)),
+    (0, (6, 2)),
+    "-.",
+    (0, (5, 1, 1, 1)),
+)
+COMPONENT_MARKERS = ("o", "s", "^", "D")
+
+
+def plot_expected_growth(
+    q_grid: list[float], q0: float, output_path: str | Path, *, horizon: int = 48
+) -> Path:
+    """Plot fixed-component growth and the exact equal-weight mixture rate."""
+    if not q_grid:
+        raise ValueError("q_grid must not be empty")
+    if horizon < 1:
+        raise ValueError("horizon must be at least 1")
+    p_values = [q0 * index / 300 for index in range(301)]
+    component_growth = [
+        [bernoulli_lr_expected_log_growth(p, q0, q) for p in p_values]
+        for q in q_grid
+    ]
+    weights = [1.0 / len(q_grid)] * len(q_grid)
+    mixture_rate = [
+        _finite_horizon_mixture_growth(p, q0, q_grid, weights, horizon)
+        for p in p_values
+    ]
+    oracle_rate = [bernoulli_kl_divergence(p, q0) for p in p_values]
+
+    figure, axis = plt.subplots(figsize=(8.3, 5.25))
+    colors = ("#0072B2", "#E69F00", "#009E73", "#D55E00")
+    for index, (q, values) in enumerate(zip(q_grid, component_growth)):
+        axis.plot(
+            p_values,
+            values,
+            color=colors[index % len(colors)],
+            linestyle=COMPONENT_LINESTYLES[index % len(COMPONENT_LINESTYLES)],
+            linewidth=2.0,
+            label=fr"Fixed $q={q:g}$",
+        )
+    axis.plot(
+        p_values,
+        mixture_rate,
+        color="black",
+        linestyle="-",
+        linewidth=2.8,
+        label=fr"Mixture ($w_j=1/{len(q_grid)}$)",
+    )
+    axis.plot(
+        p_values,
+        oracle_rate,
+        color="0.35",
+        linestyle=(0, (7, 2)),
+        linewidth=2.2,
+        label=r"Hindsight oracle $q=p$",
+    )
+    axis.axhline(0.0, color="0.45", linestyle=(0, (1, 2)), linewidth=1.4)
+    axis.axvline(q0, color="#B22222", linestyle=(0, (1, 2)), linewidth=2.0,
+                 label=r"Null boundary $q_0$")
+    axis.set_xlabel(r"True failure probability $p$", fontsize=15)
+    axis.set_ylabel("Expected log-evidence gain per draw", fontsize=15)
+    axis.tick_params(axis="both", labelsize=13)
+    axis.grid(alpha=0.18)
+    axis.legend(loc="lower left", ncol=2, fontsize=12)
+    return _save_figure(figure, output_path)
+
+
+def _finite_horizon_mixture_growth(
+    p: float,
+    q0: float,
+    q_grid: list[float],
+    weights: list[float],
+    horizon: int,
+) -> float:
+    """Return E_p[log(sum_j w_j E_horizon(q_j))] / horizon exactly."""
+    expected_log_mixture = 0.0
+    for failures in range(horizon + 1):
+        probability = (
+            math.comb(horizon, failures)
+            * p**failures
+            * (1.0 - p) ** (horizon - failures)
+        )
+        component_logs = [
+            compute_binomial_lr_log_evalue(failures, horizon, q0, q)
+            for q in q_grid
+        ]
+        expected_log_mixture += probability * compute_log_mixture(
+            component_logs, weights
+        )
+    return expected_log_mixture / horizon
 
 
 def plot_null_validity(simulation_rows: list[dict[str, Any]], output_path: str | Path) -> Path:
@@ -21,24 +119,31 @@ def plot_null_validity(simulation_rows: list[dict[str, Any]], output_path: str |
         axis.plot(
             p_values,
             [row["certification_probability_by_q1"][index] for row in rows],
-            marker="o",
-            linewidth=1.3,
-            label=f"fixed q1={q1:g}",
+            marker=COMPONENT_MARKERS[index % len(COMPONENT_MARKERS)],
+            linestyle=COMPONENT_LINESTYLES[index % len(COMPONENT_LINESTYLES)],
+            linewidth=1.8,
+            label=fr"Fixed $q={q1:g}$",
         )
     axis.plot(
         p_values,
         [row["certification_probability_mix"] for row in rows],
         color="black",
-        marker="s",
-        linewidth=2.2,
-        label="mixture",
+        marker="P",
+        linestyle="-",
+        linewidth=2.8,
+        label="Mixture",
     )
-    axis.axhline(rows[0]["alpha"], color="tab:red", linestyle="--", label="alpha")
-    axis.axvline(rows[0]["q0"], color="0.45", linestyle=":", label="q0")
-    axis.set(xlabel="True failure probability p", ylabel="Certification probability", ylim=(-0.02, 1.02))
-    axis.set_title("Null validity")
+    axis.axhline(rows[0]["alpha"], color="#B22222", linestyle=(0, (7, 2)),
+                 linewidth=1.9, label=r"Nominal $\alpha$")
+    axis.axvline(rows[0]["q0"], color="0.40", linestyle=(0, (1, 2)),
+                 linewidth=1.9, label=r"Boundary $q_0$")
+    axis.set(xlabel=r"True failure probability $p$", ylabel="Certification probability", ylim=(-0.02, 1.02))
+    axis.set_xlabel(r"True failure probability $p$", fontsize=15)
+    axis.set_ylabel("Certification probability", fontsize=15)
+    axis.tick_params(axis="both", labelsize=13)
     axis.grid(alpha=0.2)
-    axis.legend(fontsize=8, ncol=2)
+    axis.legend(fontsize=12, ncol=2, loc="upper right")
+    figure.tight_layout()
     return _save_figure(figure, output_path)
 
 
@@ -51,38 +156,30 @@ def plot_stopping_efficiency(simulation_rows: list[dict[str, Any]], output_path:
         axis.plot(
             p_values,
             [row["mean_tau_by_q1"][index] for row in rows],
-            marker="o",
-            linewidth=1.2,
-            label=f"fixed q1={q1:g}",
+            marker=COMPONENT_MARKERS[index % len(COMPONENT_MARKERS)],
+            linestyle=COMPONENT_LINESTYLES[index % len(COMPONENT_LINESTYLES)],
+            linewidth=1.8,
+            label=fr"Fixed $q={q1:g}$",
         )
-    axis.plot(p_values, [row["mean_tau_mix"] for row in rows], color="black", marker="s", linewidth=2.2, label="mixture")
+    axis.plot(p_values, [row["mean_tau_mix"] for row in rows], color="black",
+              marker="P", linestyle="-", linewidth=2.8, label="Mixture")
     axis.plot(
         p_values,
         [row["mean_tau_best_grid"] for row in rows],
-        color="tab:green",
-        linestyle="--",
-        linewidth=1.8,
-        label="best-grid oracle",
+        color="0.35",
+        linestyle=(0, (7, 2)),
+        linewidth=2.2,
+        label="Best-grid oracle",
     )
-    oracle_points = [
-        (row["p_true"], row["mean_tau_continuous_oracle"])
-        for row in rows
-        if row.get("mean_tau_continuous_oracle") is not None
-    ]
-    if oracle_points:
-        axis.plot(
-            [point[0] for point in oracle_points],
-            [point[1] for point in oracle_points],
-            color="tab:purple",
-            linestyle=":",
-            linewidth=2.0,
-            label="continuous oracle",
-        )
-    axis.axvline(rows[0]["q0"], color="0.45", linestyle=":", label="q0")
-    axis.set(xlabel="True failure probability p", ylabel="Mean stopping time (censored at Tmax)")
-    axis.set_title("Stopping efficiency")
+    axis.axvline(rows[0]["q0"], color="0.40", linestyle=(0, (1, 2)),
+                 linewidth=1.9, label=r"Boundary $q_0$")
+    axis.set(xlabel=r"True failure probability $p$", ylabel=r"Mean stopping time (censored at $T_{\max}$)")
+    axis.set_xlabel(r"True failure probability $p$", fontsize=15)
+    axis.set_ylabel(r"Mean stopping time (censored at $T_{\max}$)", fontsize=15)
+    axis.tick_params(axis="both", labelsize=13)
     axis.grid(alpha=0.2)
-    axis.legend(fontsize=8, ncol=2)
+    axis.legend(fontsize=12, ncol=1, loc="lower right")
+    figure.tight_layout()
     return _save_figure(figure, output_path)
 
 

@@ -7,6 +7,7 @@ from leetcode_eprocess.dataset import load_cases, load_problem
 from leetcode_eprocess.jsonio import read_json, read_jsonl, write_json, write_jsonl
 from leetcode_eprocess.paired_benchmark import (
     FrozenCandidate,
+    _candidate_from_selected,
     _case_isolation_mode,
     _evaluate_with_case_controller,
     apply_task_exclusions,
@@ -19,6 +20,23 @@ from leetcode_eprocess.paired_benchmark import (
     write_or_amend_protocol,
 )
 from leetcode_eprocess.types import AttemptRecord
+
+
+def test_published_candidate_prefers_relocated_code_and_preserves_summary(tmp_path):
+    original = tmp_path / "old" / "final_model_medium"
+    relocated = tmp_path / "new" / "final_model_medium"
+    relative = Path("task_toy/one_shot/attempt_001/candidate.py")
+    for root, content in ((original, "# original\n"), (relocated, "# relocated\n")):
+        (root / relative).parent.mkdir(parents=True)
+        (root / relative).write_text(content)
+    selected = {"code_path": str(original / relative), "attempt_id": "attempt_001"}
+    candidate = _candidate_from_selected(
+        selected=selected, task_id="toy", difficulty="Medium", candidate_version="one_shot",
+        source_root=relocated, source_task_status="ok", legacy_audit=None,
+    )
+    assert candidate is not None
+    assert candidate.code_path == relocated / relative
+    assert selected["code_path"] == str(original / relative)
 
 
 def test_prespecified_sequence_is_reproducible_and_samples_with_replacement():

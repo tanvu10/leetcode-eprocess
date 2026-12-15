@@ -1,0 +1,14 @@
+{
+  "byte_identical_candidate_pairs": 4,
+  "mean_repair_delta_audit_fail_rate": -0.09554148657109263,
+  "mean_repair_delta_certification_fail_rate": -0.09620545580298097,
+  "one_shot_bad_to_repaired_good": 218,
+  "one_shot_good_to_repaired_bad": 38,
+  "paired_tasks": 1717,
+  "repair_improved_audit_rate": 368,
+  "repair_improved_certification_rate": 375,
+  "repair_unchanged_audit_rate": 1241,
+  "repair_unchanged_certification_rate": 1232,
+  "repair_worsened_audit_rate": 108,
+  "repair_worsened_certification_rate": 110
+}

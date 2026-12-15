@@ -316,7 +316,13 @@ def run_paired_exhaustive_benchmark(
     }
     write_json(output_root / "run_summary.json", run_summary)
     (output_root / "report.md").write_text(
-        render_markdown_report(run_summary, method_summary, paired_summary, theory),
+        render_markdown_report(
+            run_summary,
+            method_summary,
+            paired_summary,
+            theory,
+            model=str(config["llm"]["model"]),
+        ),
         encoding="utf-8",
     )
     return run_summary
@@ -900,11 +906,13 @@ def render_markdown_report(
     methods: list[dict[str, Any]],
     paired: dict[str, Any],
     theory: dict[str, Any],
+    *,
+    model: str,
 ) -> str:
     lines = [
-        "# GPT-5 nano paired exhaustive benchmark",
+        f"# {model} paired exhaustive benchmark",
         "",
-        "This run reused frozen one-shot and repaired candidates. It made zero model API calls.",
+        f"This run reused frozen {model} one-shot and repaired candidates. It made zero model API calls.",
         "Every available candidate was evaluated on every unique dataset case, and both candidate versions",
         "used the same prespecified 48-draw certification sequence within each task.",
         "",
@@ -1328,6 +1336,16 @@ def _candidate_from_selected(
     if not code_value or not attempt_id:
         return None
     code_path = Path(str(code_value)).expanduser()
+    # Prefer the candidate inside this source run after moving a published run
+    # to another checkout. Historical summaries retain their original bytes so
+    # their frozen SHA-256 hashes remain verifiable.
+    parts = code_path.parts
+    if source_root.name in parts:
+        index = parts.index(source_root.name)
+        relative = Path(*parts[index + 1:])
+        relocated = (source_root / relative).resolve()
+        if relocated.is_relative_to(source_root.resolve()) and relocated.is_file():
+            code_path = relocated
     if not code_path.is_absolute():
         code_path = (source_root / code_path).resolve()
     if not code_path.is_file():

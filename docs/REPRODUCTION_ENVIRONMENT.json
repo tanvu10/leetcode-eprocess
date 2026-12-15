@@ -1,0 +1,18 @@
+{
+  "description": "Environment used to validate the publication cleanup on 2026-12-14; not asserted to be the original experiment environment.",
+  "packages": {
+    "PyYAML": "6.0",
+    "datasets": "2.12.0",
+    "fsspec": "2023.4.0",
+    "huggingface-hub": "0.15.1",
+    "matplotlib": "3.7.1",
+    "numpy": "1.24.3",
+    "psutil": "5.9.0",
+    "pyarrow": "11.0.0",
+    "pytest": "7.3.1",
+    "requests": "2.31.0",
+    "sortedcontainers": "2.4.0"
+  },
+  "platform": "macOS-13.4-arm64-arm-64bit",
+  "python": "3.11.3"
+}

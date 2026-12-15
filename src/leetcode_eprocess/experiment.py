@@ -135,7 +135,15 @@ def run_experiment_tasks(
     label = run_label or datetime.now(timezone.utc).strftime("experiment_arms_%Y%m%dT%H%M%SZ")
     procedure_root = runs_root / label
     procedure_root.mkdir(parents=True, exist_ok=resume)
-    write_json(procedure_root / "config_snapshot.json", config)
+    config_snapshot_path = procedure_root / "config_snapshot.json"
+    if resume and config_snapshot_path.exists():
+        existing_config = read_json(config_snapshot_path)
+        if existing_config != config:
+            raise ValueError(
+                f"resume config differs from the existing snapshot: {config_snapshot_path}"
+            )
+    else:
+        write_json(config_snapshot_path, config)
     runner = PythonCaseRunner(
         config["paths"]["temp_root"],
         timeout_sec=config["execution"]["timeout_sec"],
@@ -152,6 +160,18 @@ def run_experiment_tasks(
         "task_ids": task_ids,
         "tasks": [],
     }
+    if resume and summary_path.exists():
+        if summary.get("task_ids") != task_ids:
+            raise ValueError(
+                "resume task list differs from procedure_summary.json; "
+                "reuse the original config, filters, seed, and run label"
+            )
+        expected_provider = provider_type or config["attempt_provider"]["provider_type"]
+        if summary.get("provider_type") != expected_provider:
+            raise ValueError(
+                "resume provider differs from procedure_summary.json: "
+                f"{summary.get('provider_type')} != {expected_provider}"
+            )
     completed = {task.get("task_id") for task in summary.get("tasks", []) if task.get("status") != "error"}
     provider_kind = provider_type or config["attempt_provider"]["provider_type"]
     print(f"procedure_root: {procedure_root}", flush=True)
@@ -162,6 +182,7 @@ def run_experiment_tasks(
             print(f"\n[{index}/{len(task_ids)}] skipping already completed {task_id}", flush=True)
             continue
         print(f"\n[{index}/{len(task_ids)}] starting {task_id}", flush=True)
+        task_exception: Exception | None = None
         try:
             task_summary = run_experiment_one_task(
                 config=config,
@@ -174,6 +195,7 @@ def run_experiment_tasks(
             )
             task_summary["status"] = "ok"
         except Exception as exc:
+            task_exception = exc
             task_summary = {
                 "status": "error",
                 "task_id": task_id,
@@ -181,13 +203,27 @@ def run_experiment_tasks(
                 "error": str(exc),
             }
             print(f"[{index}/{len(task_ids)}] error {task_summary}", flush=True)
-            if not continue_on_error:
-                raise
-        summary["tasks"].append(task_summary)
+        replace_task_summary(summary, task_summary)
         write_json(summary_path, summary)
         write_experiment_results(procedure_root, summary, config)
         print_task_progress(index, len(task_ids), task_summary, procedure_root)
+        if task_exception is not None and not continue_on_error:
+            raise task_exception
     return summary
+
+
+def replace_task_summary(summary: dict[str, Any], task_summary: dict[str, Any]) -> None:
+    """Insert one canonical task record, replacing any earlier error retries."""
+    task_id = task_summary.get("task_id")
+    tasks = list(summary.get("tasks") or [])
+    matching_indices = [index for index, task in enumerate(tasks) if task.get("task_id") == task_id]
+    if not matching_indices:
+        tasks.append(task_summary)
+    else:
+        insert_at = matching_indices[0]
+        tasks = [task for task in tasks if task.get("task_id") != task_id]
+        tasks.insert(insert_at, task_summary)
+    summary["tasks"] = tasks
 
 
 def run_experiment_one_task(
@@ -217,6 +253,7 @@ def run_experiment_one_task(
     audit_cases = subset_cases(cases, split["audit_indices"])
     task_root = procedure_root / f"task_{task_id}"
     task_root.mkdir(parents=True, exist_ok=True)
+    reset_incomplete_task_logs(task_root)
 
     one_shot = run_one_shot_arm(
         config=config,
@@ -337,6 +374,13 @@ def run_experiment_one_task(
             ARM_REPAIR_EPROCESS: repair_eprocess,
         },
     }
+
+
+def reset_incomplete_task_logs(task_root: Path) -> None:
+    """Rebuild append-only derived logs while retaining paid API checkpoints."""
+    for path in task_root.rglob("*.jsonl"):
+        if "llm_attempts" not in path.parts:
+            path.unlink()
 
 
 def run_one_shot_arm(

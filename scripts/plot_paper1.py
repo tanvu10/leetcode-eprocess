@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from leetcode_eprocess.paper1_plots import (
     plot_evidence_path,
+    plot_expected_growth,
     plot_null_validity,
     plot_real_benchmark,
     plot_regret_path,
@@ -24,6 +25,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--run", help="Experiment run directory containing Paper 1 result tables")
     parser.add_argument("--example-task", help="Task ID for regret/evidence paths; defaults to the first available task")
     parser.add_argument("--output-dir", help="Figure directory; defaults to RUN/analysis/paper1/figures or outputs/paper1_figures")
+    parser.add_argument(
+        "--publication-names",
+        action="store_true",
+        help="Write the simulation figures using the filenames referenced by the paper.",
+    )
     return parser.parse_args()
 
 
@@ -41,8 +47,21 @@ def main() -> int:
 
     if args.simulation_json:
         simulation_rows = json.loads(Path(args.simulation_json).read_text(encoding="utf-8"))
-        generated.append(plot_null_validity(simulation_rows, output_dir / "figure1_null_validity.png"))
-        generated.append(plot_stopping_efficiency(simulation_rows, output_dir / "figure2_stopping_efficiency.png"))
+        if args.publication_names:
+            generated.append(
+                plot_expected_growth(
+                    [float(value) for value in simulation_rows[0]["q1_grid"]],
+                    float(simulation_rows[0]["q0"]),
+                    output_dir / "fixed_q_expected_growth.png",
+                )
+            )
+            generated.append(plot_null_validity(simulation_rows, output_dir / "null_validity.png"))
+            generated.append(
+                plot_stopping_efficiency(simulation_rows, output_dir / "stopping_efficiency.png")
+            )
+        else:
+            generated.append(plot_null_validity(simulation_rows, output_dir / "figure1_null_validity.png"))
+            generated.append(plot_stopping_efficiency(simulation_rows, output_dir / "figure2_stopping_efficiency.png"))
 
     if run_root:
         task_rows = read_jsonl(run_root / "paper1_task_results.jsonl")

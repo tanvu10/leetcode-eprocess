@@ -1,0 +1,109 @@
+{
+  "attempt_provider": {
+    "max_attempts": 1,
+    "provider_type": "frozen_candidates",
+    "temperature": 0.0
+  },
+  "certification": {
+    "deployed_method": "mixture",
+    "max_draws": 48,
+    "mode": "benchmark"
+  },
+  "config_path": "/Users/vuh/Documents/leetcode-eprocess/configs/paper1_gpt56_luna_medium_paired_exhaustive.yaml",
+  "evalues": {
+    "alpha": 0.1,
+    "initial_capital": 1.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "q0": 0.3,
+    "q1": 0.02,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "execution": {
+    "backend": "hybrid_namespace_per_case",
+    "candidate_random_seed": "paper1-paired-candidate-random-v1",
+    "cleanup_workdir": true,
+    "memory_limit_mb": 1024,
+    "python_hash_seed": "0",
+    "timeout_sec": 8,
+    "workers": 2
+  },
+  "llm": {
+    "api_base": "https://api.openai.com/v1",
+    "api_key_env_var": "OPENAI_API_KEY",
+    "max_history_items": 4,
+    "max_output_tokens": 16000,
+    "max_retries": 5,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "medium",
+    "retry_backoff": 2.0,
+    "retry_initial_delay_sec": 2.0,
+    "store": false,
+    "timeout_sec": 180
+  },
+  "logging": {
+    "save_config_snapshot": true,
+    "save_jsonl": true
+  },
+  "paper1": {
+    "analysis_version": "paired_exhaustive_v1",
+    "candidate_versions": [
+      "one_shot",
+      "repaired"
+    ],
+    "certification_sequence_seed": "paper1-gpt56_luna_medium-paired-confirmatory-v1",
+    "dataset_manifest_sha256": "b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623",
+    "excluded_tasks": [
+      {
+        "excluded_on": "2026-09-20",
+        "reason": "generated pool contains 30 cases outside the declared k <= 1000 domain, including k = 10000000000, causing an out-of-memory controller exit",
+        "task_id": "number-of-great-partitions"
+      }
+    ],
+    "familywise_analysis": {
+      "ebh_alpha": 0.1,
+      "separate_ebh_by_candidate_version": true
+    },
+    "frozen_on": "2026-10-14",
+    "model_slug": "gpt56_luna_medium",
+    "output_run": "outputs/runs/paper1_gpt56_luna_medium_paired_exhaustive_v1",
+    "protocol_stage": "confirmatory_frozen",
+    "reuse_identical_candidate_hashes": true,
+    "source_procedure_summary_sha256": [
+      "95eed5def3451eea1ae0ea7f5f9903049c4d8696626bd9a60685b7f8906d0022",
+      "4f87ab5669b3fab20e6167169a7d612362785372c003a9c657a6c47269c9ab2f"
+    ],
+    "source_runs": [
+      "outputs/runs/final_gpt56_luna_medium_medium_all_clean",
+      "outputs/runs/final_gpt56_luna_medium_hard_all_clean"
+    ]
+  },
+  "paths": {
+    "data_root": "/Users/vuh/Documents/leetcode-eprocess/data_all_splits_clean",
+    "outputs_root": "/Users/vuh/Documents/leetcode-eprocess/outputs",
+    "runs_root": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs",
+    "temp_root": "/Users/vuh/Documents/leetcode-eprocess/outputs/tmp/paper1_gpt56_luna_medium_paired_exhaustive"
+  },
+  "project_name": "leetcode-eprocess",
+  "sampling": {
+    "certification_case_sample_size": 16,
+    "certification_fraction": 0.3,
+    "sample_with_replacement": false,
+    "search_case_sample_size": 8,
+    "search_fraction": 0.4,
+    "split_seed": 20260712
+  },
+  "search_control": {
+    "moderate_failure_threshold": 3,
+    "small_failure_threshold": 1
+  }
+}

@@ -1,104 +1,99 @@
-# leetcode-eprocess
+# SCORE: sequential reliability certification for LLM-generated code
 
-Python benchmark pipeline for testing the same search/certification e-process idea from `statllm-r-eprocess` on LeetCode-style coding problems.
+Research code and frozen experiment artifacts for **SCORE: Anytime-Valid
+Sequential Certification of Reliability through E-Processes for LLM-Generated
+Code**, by Vu Huynh and Yili Hong.
 
-The local dataset is built from [`newfacade/LeetCodeDataset`](https://huggingface.co/datasets/newfacade/LeetCodeDataset), an Apache-2.0 Hugging Face dataset with LeetCode problem metadata, accepted completions, entry points, and generated assertion tests. The default builder keeps the original 80 Medium / 80 Hard sampled benchmark. For expanded benchmarks, use `--all-eligible`: source-test-only for a cleaner split, or `--all-source-splits` to use both Hugging Face train and test tasks.
+SCORE freezes a candidate program, samples tests from an independent certification
+pool, and accumulates a finite mixture of likelihood-ratio e-processes. A program
+is certified when its evidence reaches `1 / alpha`. The benchmark uses
+`q0 = 0.30`, `alpha = 0.10`, alternatives `[0.02, 0.05, 0.10, 0.20]`, equal
+weights, and at most 48 certification draws.
 
-## Run Order
+Certification concerns failure probability under the specified finite test
+distribution. It does not establish correctness on every possible input.
 
-```bash
-cd /Users/vuh/Documents/leetcode-eprocess
-python scripts/build_dataset.py --data-root data --count-medium 80 --count-hard 80
-PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano.yaml --limit 3
-```
+## Start here
 
-Expanded source-test benchmark:
-
-```bash
-python scripts/build_dataset.py --data-root data_expanded --all-eligible
-PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano.yaml --limit 10
-```
-
-Larger train+test benchmark:
+Use Python 3.11 on Linux or macOS. The exhaustive evaluator uses POSIX process
+isolation; use Linux/WSL for a Windows machine.
 
 ```bash
-python scripts/build_dataset.py --data-root data_all_splits --all-eligible --all-source-splits
-python scripts/clean_dataset_by_reference.py --source-data-root data_all_splits --dest-data-root data_all_splits_clean --overwrite
-PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano_all_splits_clean.yaml --limit 10
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-reproduce.txt
+python -m pip install --no-deps -e .
+python scripts/publication_bundle.py verify
+python scripts/reproduce_paper.py
+python -m pytest -q
 ```
 
-Optional full reference check:
+The default reproduction regenerates figures from the published tables without
+an API key or a dataset download. See [REPRODUCING.md](REPRODUCING.md) for the
+data download, 2,000-path bootstrap, synthetic simulation, frozen-program
+reevaluation, and paid model-generation commands.
+
+To generate new programs with your own paid API account, restore the data,
+configure `OPENAI_API_KEY` in the shell or a local `.env`, then run:
 
 ```bash
-PYTHONPATH=src python scripts/verify_reference.py --config configs/gpt5_nano.yaml
+python scripts/restore_paper_dataset.py
+python scripts/run_paper1_model_pipeline.py \
+  --model gpt-5.6-luna --slug reader_luna_medium \
+  --reasoning-effort medium --pilot-limit 3 --workers 2
 ```
 
-Run a cheap LLM smoke experiment using the same cheapest model configured in the R repo (`gpt-5-nano`):
+This runs generation, repair and exhaustive evaluation for a new experiment.
+Use a fresh slug and an API model ID available to your account. The complete
+key setup, model conditions, resumption and new-result analysis commands are in
+section 6 of [REPRODUCING.md](REPRODUCING.md).
 
-```bash
-export OPENAI_API_KEY=...
-PYTHONPATH=src python scripts/run_llm_procedure.py \
-  --config configs/gpt5_nano.yaml \
-  --difficulty Medium \
-  --limit 5 \
-  --run-label medium5_gpt5_nano_smoke
-```
+Read the paper for the method, interpretation and discussion of the figures.
+This repository provides the implementation, experiment settings, saved results
+and commands needed to reproduce them.
 
-Summarize:
+## Published experiment
 
-```bash
-python scripts/summarize_results.py outputs/runs/medium5_gpt5_nano_smoke/procedure_summary.json
-```
+| Condition | One-shot programs | Repaired programs |
+| --- | ---: | ---: |
+| GPT-5 nano | 1,756 | 1,717 |
+| GPT-5.6 Luna, low effort | 1,776 | 1,776 |
+| GPT-5.6 Luna, medium effort | 1,776 | 1,776 |
+| GPT-5.6 Luna, high effort | 1,776 | 1,776 |
 
-Detailed e-process analysis:
+The cleaned source collection contains 1,777 tasks (1,210 Medium, 567 Hard).
+`number-of-great-partitions` is excluded from **all four** exhaustive conditions
+because its generated tests include out-of-domain inputs. Historical nano
+generation errors further reduce its available-candidate denominators.
 
-```bash
-PYTHONPATH=src python scripts/analyze_run.py \
-  outputs/runs/medium5_gpt5_nano_smoke \
-  --config configs/gpt5_nano.yaml
-```
+The data source is
+[`newfacade/LeetCodeDataset`](https://huggingface.co/datasets/newfacade/LeetCodeDataset),
+revision `215604aeed660029df7de2fea5a4d7b6ed476a08`. Tests are generated
+assertions from that dataset, not official LeetCode hidden tests. Train and test
+source splits are both included; this is a fixed benchmark, not a claim about
+unseen task generalization.
 
-Audit prompt-sensitive story words before a run:
+## Repository map
 
-```bash
-PYTHONPATH=src python scripts/audit_prompt_words.py --data-root data --difficulty Hard
-PYTHONPATH=src python scripts/audit_prompt_words.py --data-root data --difficulty Medium
-```
+| Path | Purpose |
+| --- | --- |
+| `src/leetcode_eprocess/` | Dataset splits, model prompts, execution, e-processes and analyses |
+| `configs/paper1_*.yaml` | Generation settings and frozen exhaustive protocols |
+| `scripts/` | Dataset, experiment, analysis and reproduction entry points |
+| `tests/` | Statistical, execution and pipeline checks using synthetic fixtures |
+| `results/paper1/` | Final tables, compressed selected programs and per-case outcomes, dataset metadata, checksums |
+| `docs/analysis/paper1_benchmark_empirical_report/figures/` | Generated empirical and statistical figures |
+| `docs/analysis/paper1_benchmark_empirical_report/replay/` | Four-condition bootstrap tables, metadata and generated figures |
+| `docs/analysis/paper1/figures/` | Generated simulation and evidence-path figures |
+| `data*/`, `outputs/`, `.local/` | Ignored local data, runs, scratch files and archived working notes |
 
-Add `--full-eval` to evaluate each selected candidate on all local generated
-test cases. This is slower, but it gives the closest local proxy for the true
-problem failure/pass probability:
+The publication bundle excludes raw problem descriptions, assertions and
+reference solutions; the restoration script downloads those from the pinned
+source and verifies their hashes. Older experiments remain local and ignored.
+See [the bundle inventory](results/paper1/README.md) for file definitions.
 
-```bash
-PYTHONPATH=src python scripts/analyze_run.py \
-  outputs/runs/medium5_gpt5_nano_smoke \
-  --config configs/gpt5_nano.yaml \
-  --full-eval \
-  --csv outputs/runs/medium5_gpt5_nano_smoke/analysis.csv
-```
+## Citation and reuse
 
-For larger runs, remove `--limit 5`, or run Hards separately with `--difficulty Hard`.
-
-## Pipeline Match To `statllm-r-eprocess`
-
-1. Deterministically split cases into search and certification pools.
-2. Ask an attempt provider for a candidate solution.
-3. Evaluate sampled cases and record coarse feedback only.
-4. Update a binomial likelihood-ratio e-value from the sampled failure count.
-5. Stop search on e-process threshold, zero-failure confirmation, stagnation, or max attempts.
-6. Freeze the best search candidate and evaluate it on fresh certification batches.
-
-For LeetCode, the runner is simpler: each case is a Python assertion executed against `Solution().method` in a subprocess with a timeout.
-
-## Reference-Only Pipeline Check
-
-```bash
-PYTHONPATH=src python scripts/run_llm_procedure.py \
-  --config configs/gpt5_nano.yaml \
-  --provider reference \
-  --difficulty Hard \
-  --limit 3 \
-  --run-label hard3_reference_pipeline
-```
-
-The dataset uses generated tests rather than official hidden LeetCode tests. That is useful here: the goal is a well-defined, reproducible verifier to test whether the e-process idea behaves sensibly before worrying about platform-specific judging details.
+Citation metadata is in [CITATION.cff](CITATION.cff). Repository-authored code
+is released under the [MIT license](LICENSE). Upstream dataset material and
+third-party generated artifacts retain their applicable provenance and terms.

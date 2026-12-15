@@ -1,0 +1,19 @@
+{
+  "audit_replay_mismatches": 65,
+  "available_candidates": 3473,
+  "excluded_task_ids": [
+    "number-of-great-partitions"
+  ],
+  "excluded_tasks": 1,
+  "model_api_calls": 0,
+  "one_shot_candidates": 1756,
+  "output_root": "/Users/vuh/Documents/leetcode-eprocess/outputs/runs/paper1_gpt5_nano_paired_exhaustive_v1",
+  "paired_tasks": 1717,
+  "program_executions_this_invocation": 33985,
+  "program_executions_total": 366129,
+  "regret_bound_violations": 0,
+  "repaired_candidates": 1717,
+  "reused_cached_task_code_pairs": 3159,
+  "unavailable_candidate_versions": 79,
+  "unique_task_code_pairs": 3469
+}

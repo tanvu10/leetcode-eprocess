@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 import time
 import requests
+from .jsonio import write_json
 from .prompting import SYSTEM_PROMPT, choose_prompt_decision, render_search_prompt, response_json_schema
 from .runner import strip_code_fences
 from .types import AttemptRecord, ProblemSpec
@@ -32,27 +33,62 @@ class OpenAIAttemptProvider:
         request_path = attempt_dir / 'request.json'
         response_path = attempt_dir / 'response.json'
         structured_path = attempt_dir / 'structured_response.json'
+        checkpoint_path = attempt_dir / 'checkpoint_metadata.json'
+        resumed_from_checkpoint = False
         if decision.use_previous_code_without_model:
             if previous_code is None:
                 raise RuntimeError('cannot reuse missing previous code')
             parsed = {'summary': 'Reused previous candidate for confirmation.', 'python_code': previous_code}
-            request_path.write_text(json.dumps({'note': 'no API call; reused previous code'}, indent=2) + '\n', encoding='utf-8')
-            response_path.write_text(json.dumps({'note': 'no API call; reused previous code'}, indent=2) + '\n', encoding='utf-8')
+            write_json(request_path, {'note': 'no API call; reused previous code'})
+            write_json(response_path, {'note': 'no API call; reused previous code'})
             response_payload = {}
             api_latency_sec = 0.0
             self._last_openai_retry_count = 0
         else:
             request_payload = self._build_request(prompt, problem, attempt_id)
-            request_path.write_text(json.dumps(request_payload, indent=2, sort_keys=True) + '\n', encoding='utf-8')
-            start = time.time()
-            response_payload = self._create_response(request_payload)
-            api_latency_sec = time.time() - start
-            response_path.write_text(json.dumps(response_payload, indent=2, sort_keys=True) + '\n', encoding='utf-8')
-            parsed = self._parse_response(response_payload)
-        structured_path.write_text(json.dumps(parsed, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+            if request_path.exists():
+                existing_request = json.loads(request_path.read_text(encoding='utf-8'))
+                if existing_request != request_payload:
+                    raise RuntimeError(
+                        f'attempt checkpoint request differs from the current request: {request_path}'
+                    )
+            else:
+                write_json(request_path, request_payload)
+
+            checkpoint_metadata: dict[str, Any] = {}
+            if checkpoint_path.exists():
+                try:
+                    checkpoint_metadata = json.loads(checkpoint_path.read_text(encoding='utf-8'))
+                except (OSError, TypeError, ValueError, json.JSONDecodeError):
+                    checkpoint_metadata = {}
+            if response_path.exists():
+                try:
+                    response_payload = json.loads(response_path.read_text(encoding='utf-8'))
+                    parsed = self._parse_response(response_payload)
+                    api_latency_sec = float(checkpoint_metadata.get('api_latency_sec', 0.0))
+                    self._last_openai_retry_count = int(checkpoint_metadata.get('openai_retry_count', 0))
+                    resumed_from_checkpoint = True
+                except (OSError, TypeError, ValueError, json.JSONDecodeError, RuntimeError):
+                    resumed_from_checkpoint = False
+
+            if not resumed_from_checkpoint:
+                start = time.time()
+                response_payload = self._create_response(request_payload)
+                api_latency_sec = time.time() - start
+                write_json(response_path, response_payload)
+                parsed = self._parse_response(response_payload)
+        write_json(structured_path, parsed)
         code_path.write_text(strip_code_fences(str(parsed['python_code'])).rstrip() + '\n', encoding='utf-8')
         usage = response_payload.get('usage') or {}
-        attempt = AttemptRecord(attempt_id, problem.task_id, 'openai', code_path, {'summary': parsed.get('summary', ''), 'model': llm_cfg['model'], 'prompt_path': str(attempt_dir / 'prompt.md'), 'request_path': str(request_path), 'response_path': str(response_path), 'structured_response_path': str(structured_path), 'controller_mode': decision.mode, 'used_model_call': not decision.use_previous_code_without_model, 'api_latency_sec': api_latency_sec, 'usage': usage, 'input_tokens': usage.get('input_tokens'), 'output_tokens': usage.get('output_tokens'), 'total_tokens': usage.get('total_tokens'), 'cost': usage.get('cost') or response_payload.get('cost'), 'openai_retry_count': self._last_openai_retry_count, 'recovered_from_malformed_json': bool(parsed.get('recovered_from_malformed_json'))})
+        write_json(
+            checkpoint_path,
+            {
+                'api_latency_sec': api_latency_sec,
+                'openai_retry_count': self._last_openai_retry_count,
+                'completed': True,
+            },
+        )
+        attempt = AttemptRecord(attempt_id, problem.task_id, 'openai', code_path, {'summary': parsed.get('summary', ''), 'model': llm_cfg['model'], 'prompt_path': str(attempt_dir / 'prompt.md'), 'request_path': str(request_path), 'response_path': str(response_path), 'structured_response_path': str(structured_path), 'controller_mode': decision.mode, 'used_model_call': not decision.use_previous_code_without_model, 'api_latency_sec': api_latency_sec, 'usage': usage, 'input_tokens': usage.get('input_tokens'), 'output_tokens': usage.get('output_tokens'), 'total_tokens': usage.get('total_tokens'), 'cost': usage.get('cost') or response_payload.get('cost'), 'openai_retry_count': self._last_openai_retry_count, 'recovered_from_malformed_json': bool(parsed.get('recovered_from_malformed_json')), 'resumed_from_checkpoint': resumed_from_checkpoint})
         self._attempts.append(attempt)
         return attempt
     def _build_request(self, prompt: str, problem: ProblemSpec, attempt_id: str) -> dict[str, Any]:

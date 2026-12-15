@@ -1,0 +1,63 @@
+project_name: leetcode-eprocess
+paper1:
+  protocol_stage: model_comparison_generation
+  comparison_protocol: paper1-mixture-v1
+  prepared_on: '2026-10-13'
+  model_slug: gpt56_luna_medium
+  prompt_sha256: 5f5113b5974629d87180f2c387487a84c445d7d2a9ca73196b19cb31f076a4c1
+  dataset_manifest_sha256: b116aadd58b5d921011d9a7c7f983905824bf1dedd0feef3ee2bf79559b55623
+paths:
+  data_root: data_all_splits_clean
+  outputs_root: outputs
+  runs_root: outputs/runs
+  temp_root: outputs/tmp
+attempt_provider:
+  provider_type: openai
+  max_attempts: 3
+  temperature: 0.2
+sampling:
+  split_seed: 20260712
+  search_fraction: 0.4
+  certification_fraction: 0.3
+  search_case_sample_size: 8
+  certification_case_sample_size: 16
+  sample_with_replacement: false
+execution:
+  timeout_sec: 8
+  cleanup_workdir: true
+evalues:
+  alpha: 0.1
+  q0: 0.3
+  q1_grid:
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  mixture_weights:
+  - 0.25
+  - 0.25
+  - 0.25
+  - 0.25
+  initial_capital: 1.0
+certification:
+  mode: benchmark
+  max_draws: 48
+  deployed_method: mixture
+search_control:
+  small_failure_threshold: 1
+  moderate_failure_threshold: 3
+llm:
+  model: gpt-5.6-luna
+  api_base: https://api.openai.com/v1
+  api_key_env_var: OPENAI_API_KEY
+  max_output_tokens: 16000
+  timeout_sec: 180
+  max_history_items: 4
+  store: false
+  reasoning_effort: medium
+  max_retries: 5
+  retry_initial_delay_sec: 2.0
+  retry_backoff: 2.0
+logging:
+  save_jsonl: true
+  save_config_snapshot: true

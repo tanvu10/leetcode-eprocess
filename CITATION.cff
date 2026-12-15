@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the SCORE paper when using this research code."
+type: software
+title: "SCORE: Anytime-Valid Sequential Certification of Reliability through E-Processes for LLM-Generated Code"
+authors:
+  - family-names: Huynh
+    given-names: Vu
+  - family-names: Hong
+    given-names: Yili
+repository-code: "https://github.com/tanvu10/leetcode-eprocess"
+version: "0.1.0"
+license: MIT

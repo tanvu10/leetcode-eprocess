@@ -1,0 +1,1146 @@
+[
+  {
+    "alpha": 0.1,
+    "average_tests_used": 9,
+    "certification_probability": 1.0,
+    "certification_probability_by_q1": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "certification_probability_by_q1_se": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "certification_probability_continuous_oracle": 1.0,
+    "certification_probability_mix": 1.0,
+    "certification_probability_mix_se": 0.0,
+    "certification_probability_se": 0.0,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.35667494393873234,
+    "growth_rate_by_q1": [
+      0.3364722366212129,
+      0.3053816495511818,
+      0.251314428280906,
+      0.13353139262452257
+    ],
+    "kl_p_q0": 0.35667494393873234,
+    "kl_p_q1": [
+      0.02020270731751945,
+      0.051293294387550536,
+      0.10536051565782631,
+      0.22314355131420976
+    ],
+    "mean_failure_rate_observed": 0.0,
+    "mean_tau_best_grid": 7,
+    "mean_tau_by_q1": [
+      7,
+      8,
+      10,
+      18
+    ],
+    "mean_tau_continuous_oracle": 7,
+    "mean_tau_mix": 9,
+    "median_tau_best_grid": 7.0,
+    "median_tau_by_q1": [
+      7.0,
+      8.0,
+      10.0,
+      18.0
+    ],
+    "median_tau_continuous_oracle": 7.0,
+    "median_tau_mix": 9.0,
+    "median_tests_used": 9.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.0,
+    "monte_carlo_tolerance_by_q1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_by_q1": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_mix": 0.0,
+    "p_fail": 0.0,
+    "p_true": 0.0,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 1.0,
+    "prob_stop_after_32_draws": 0.0,
+    "prob_stop_after_48_draws": 0.0,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      6.843313778623004,
+      7.540024413314114,
+      9.16216831936262,
+      17.243773525740824
+    ],
+    "tau_approx_continuous_oracle": 6.455696235812884,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 9.67478,
+    "certification_probability": 1.0,
+    "certification_probability_by_q1": [
+      0.99996,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "certification_probability_by_q1_se": [
+      2.828370555639413e-05,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "certification_probability_continuous_oracle": 0.99974,
+    "certification_probability_mix": 1.0,
+    "certification_probability_mix_se": 0.0,
+    "certification_probability_se": 0.0,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.30914638818775697,
+    "growth_rate_by_q1": [
+      0.3060270122439786,
+      0.28441023836338936,
+      0.23781516111141582,
+      0.12814142761719563
+    ],
+    "kl_p_q0": 0.30914638818775697,
+    "kl_p_q1": [
+      0.0031193759437783772,
+      0.0247361498243676,
+      0.07133122707634115,
+      0.18100496057056134
+    ],
+    "mean_failure_rate_observed": 0.00998375,
+    "mean_tau_best_grid": 7.5872,
+    "mean_tau_by_q1": [
+      7.6957,
+      8.60562,
+      10.52374,
+      18.75312
+    ],
+    "mean_tau_continuous_oracle": 7.86712,
+    "mean_tau_mix": 9.67478,
+    "median_tau_best_grid": 7.0,
+    "median_tau_by_q1": [
+      7.0,
+      8.0,
+      10.0,
+      18.0
+    ],
+    "median_tau_continuous_oracle": 7.0,
+    "median_tau_mix": 9.0,
+    "median_tests_used": 9.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.0,
+    "monte_carlo_tolerance_by_q1": [
+      8.485111666918239e-05,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_by_q1": [
+      4e-05,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_mix": 0.0,
+    "p_fail": 0.01,
+    "p_true": 0.01,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.9911,
+    "prob_stop_after_32_draws": 0.00874,
+    "prob_stop_after_48_draws": 0.00016,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      7.524123691271805,
+      8.095999308056014,
+      9.682246843443638,
+      17.969091930774276
+    ],
+    "tau_approx_continuous_oracle": 7.448203119861759,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 10.42262,
+    "certification_probability": 1.0,
+    "certification_probability_by_q1": [
+      0.99936,
+      0.99996,
+      1.0,
+      1.0
+    ],
+    "certification_probability_by_q1_se": [
+      0.00011310087532817542,
+      2.828370555639413e-05,
+      0.0,
+      0.0
+    ],
+    "certification_probability_continuous_oracle": 0.99936,
+    "certification_probability_mix": 1.0,
+    "certification_probability_mix_se": 0.0,
+    "certification_probability_se": 0.0,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.2755817878667444,
+    "growth_rate_by_q1": [
+      0.2755817878667444,
+      0.2634388271755971,
+      0.2243158939419257,
+      0.12275146260986883
+    ],
+    "kl_p_q0": 0.2755817878667444,
+    "kl_p_q1": [
+      0.0,
+      0.012142960691147363,
+      0.05126589392481872,
+      0.1528303252568756
+    ],
+    "mean_failure_rate_observed": 0.020067916666666668,
+    "mean_tau_best_grid": 8.198,
+    "mean_tau_by_q1": [
+      8.50136,
+      9.2786,
+      11.09998,
+      19.5552
+    ],
+    "mean_tau_continuous_oracle": 8.50136,
+    "mean_tau_mix": 10.42262,
+    "median_tau_best_grid": 7.0,
+    "median_tau_by_q1": [
+      7.0,
+      8.0,
+      10.0,
+      18.0
+    ],
+    "median_tau_continuous_oracle": 7.0,
+    "median_tau_mix": 9.0,
+    "median_tests_used": 9.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.0,
+    "monte_carlo_tolerance_by_q1": [
+      0.00033930262598452624,
+      8.485111666918239e-05,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_by_q1": [
+      0.00064,
+      4e-05,
+      0.0,
+      0.0
+    ],
+    "noncertification_rate_mix": 0.0,
+    "p_fail": 0.02,
+    "p_true": 0.02,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.96734,
+    "prob_stop_after_32_draws": 0.03108,
+    "prob_stop_after_48_draws": 0.00158,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      8.355360166642958,
+      8.740492499456964,
+      10.264921725030211,
+      18.758107186976407
+    ],
+    "tau_approx_continuous_oracle": 8.355360166642958,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 13.55142,
+    "certification_probability": 0.99622,
+    "certification_probability_by_q1": [
+      0.97276,
+      0.99116,
+      0.9989,
+      0.99852
+    ],
+    "certification_probability_by_q1_se": [
+      0.0007279832745331453,
+      0.00041861329171444044,
+      0.00014824236911220693,
+      0.0001719191437856783
+    ],
+    "certification_probability_continuous_oracle": 0.99116,
+    "certification_probability_mix": 0.99622,
+    "certification_probability_mix_se": 0.0002744343856006388,
+    "certification_probability_se": 0.0002744343856006388,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.20052459361221997,
+    "growth_rate_by_q1": [
+      0.18424611473504174,
+      0.20052459361221997,
+      0.18381809243345526,
+      0.10658156758788824
+    ],
+    "kl_p_q0": 0.20052459361221997,
+    "kl_p_q1": [
+      0.01627847887717823,
+      0.0,
+      0.01670650117876471,
+      0.09394302602433173
+    ],
+    "mean_failure_rate_observed": 0.049932083333333335,
+    "mean_tau_best_grid": 10.6439,
+    "mean_tau_by_q1": [
+      12.21052,
+      12.24088,
+      13.45352,
+      22.49904
+    ],
+    "mean_tau_continuous_oracle": 12.24088,
+    "mean_tau_mix": 13.55142,
+    "median_tau_best_grid": 7.0,
+    "median_tau_by_q1": [
+      7.0,
+      8.0,
+      10.0,
+      22.0
+    ],
+    "median_tau_continuous_oracle": 8.0,
+    "median_tau_mix": 9.0,
+    "median_tests_used": 9.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.0008233031568019165,
+    "monte_carlo_tolerance_by_q1": [
+      0.002183949823599436,
+      0.0012558398751433214,
+      0.0004447271073366208,
+      0.0005157574313570349
+    ],
+    "noncertification_rate_by_q1": [
+      0.02724,
+      0.00884,
+      0.0011,
+      0.00148
+    ],
+    "noncertification_rate_mix": 0.0037800000000000056,
+    "p_fail": 0.05,
+    "p_true": 0.05,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.83874,
+    "prob_stop_after_32_draws": 0.1237,
+    "prob_stop_after_48_draws": 0.03756,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      12.497333234436544,
+      11.482806430451364,
+      12.526433402237672,
+      21.603970978333667
+    ],
+    "tau_approx_continuous_oracle": 11.482806430451364,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 21.5589,
+    "certification_probability": 0.89604,
+    "certification_probability_by_q1": [
+      0.77132,
+      0.85912,
+      0.94422,
+      0.92894
+    ],
+    "certification_probability_by_q1_se": [
+      0.0018782196761827409,
+      0.0015558459152499647,
+      0.0010263390433964796,
+      0.0011490037110470966
+    ],
+    "certification_probability_continuous_oracle": 0.94422,
+    "certification_probability_mix": 0.89604,
+    "certification_probability_mix_se": 0.001364934565464587,
+    "certification_probability_se": 0.001364934565464587,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.11632175658600447,
+    "growth_rate_by_q1": [
+      0.03201999284887058,
+      0.09566753767325811,
+      0.11632175658600447,
+      0.07963174255125388
+    ],
+    "kl_p_q0": 0.11632175658600447,
+    "kl_p_q1": [
+      0.08430176373713388,
+      0.020654218912746346,
+      0.0,
+      0.036690014034750584
+    ],
+    "mean_failure_rate_observed": 0.10023791666666666,
+    "mean_tau_best_grid": 16.99388,
+    "mean_tau_by_q1": [
+      21.36726,
+      20.21028,
+      19.92262,
+      29.38524
+    ],
+    "mean_tau_continuous_oracle": 19.92262,
+    "mean_tau_mix": 21.5589,
+    "median_tau_best_grid": 15.0,
+    "median_tau_by_q1": [
+      16.0,
+      15.0,
+      15.0,
+      26.0
+    ],
+    "median_tau_continuous_oracle": 15.0,
+    "median_tau_mix": 16.0,
+    "median_tests_used": 16.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.004094803696393761,
+    "monte_carlo_tolerance_by_q1": [
+      0.005634659028548223,
+      0.004667537745749894,
+      0.003079017130189439,
+      0.00344701113314129
+    ],
+    "noncertification_rate_by_q1": [
+      0.22868,
+      0.14088,
+      0.05578,
+      0.07106
+    ],
+    "noncertification_rate_mix": 0.10396000000000005,
+    "p_fail": 0.1,
+    "p_true": 0.1,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.56914,
+    "prob_stop_after_32_draws": 0.18764,
+    "prob_stop_after_48_draws": 0.24322,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      71.91085594122059,
+      24.068614589603744,
+      19.794964936689126,
+      28.915417636528783
+    ],
+    "tau_approx_continuous_oracle": 19.794964936689126,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 30.90754,
+    "certification_probability": 0.62694,
+    "certification_probability_by_q1": [
+      0.50134,
+      0.59062,
+      0.72452,
+      0.66592
+    ],
+    "certification_probability_by_q1_se": [
+      0.00223605994731805,
+      0.002199036223439714,
+      0.001997952800243289,
+      0.0021093627170309047
+    ],
+    "certification_probability_continuous_oracle": 0.743,
+    "certification_probability_mix": 0.62694,
+    "certification_probability_mix_se": 0.002162804828920076,
+    "certification_probability_se": 0.002162804828920076,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.06106053519082204,
+    "growth_rate_by_q1": [
+      -0.1202061290373005,
+      -0.009189518265703675,
+      0.048825420738553726,
+      0.052681917514619564
+    ],
+    "kl_p_q0": 0.06106053519082204,
+    "kl_p_q1": [
+      0.18126666422812254,
+      0.07025005345652571,
+      0.012235114452268311,
+      0.008378617676202474
+    ],
+    "mean_failure_rate_observed": 0.14972875,
+    "mean_tau_best_grid": 25.6115,
+    "mean_tau_by_q1": [
+      30.42594,
+      29.47198,
+      28.72776,
+      37.18784
+    ],
+    "mean_tau_continuous_oracle": 30.36962,
+    "mean_tau_mix": 30.90754,
+    "median_tau_best_grid": 20.0,
+    "median_tau_by_q1": [
+      44.0,
+      29.0,
+      26.0,
+      38.0
+    ],
+    "median_tau_continuous_oracle": 26.0,
+    "median_tau_mix": 34.0,
+    "median_tests_used": 34.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.006488414486760229,
+    "monte_carlo_tolerance_by_q1": [
+      0.0067081798419541495,
+      0.006597108670319141,
+      0.005993858400729867,
+      0.006328088151092714
+    ],
+    "noncertification_rate_by_q1": [
+      0.49866,
+      0.40938,
+      0.27548,
+      0.33408
+    ],
+    "noncertification_rate_mix": 0.37305999999999995,
+    "p_fail": 0.15,
+    "p_true": 0.15,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.34972,
+    "prob_stop_after_32_draws": 0.13416,
+    "prob_stop_after_48_draws": 0.51612,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      47.15955455506949,
+      43.7073136594746
+    ],
+    "tau_approx_continuous_oracle": 37.70987407493516,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 38.72084,
+    "certification_probability": 0.3331,
+    "certification_probability_by_q1": [
+      0.28864,
+      0.32922,
+      0.41918,
+      0.32744
+    ],
+    "certification_probability_by_q1_se": [
+      0.0020264597227677636,
+      0.0021015907860475595,
+      0.0022066632167143225,
+      0.00209868075895311
+    ],
+    "certification_probability_continuous_oracle": 0.32744,
+    "certification_probability_mix": 0.3331,
+    "certification_probability_mix_se": 0.002107815883800101,
+    "certification_probability_se": 0.002107815883800101,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.02573209247798522,
+    "growth_rate_by_q1": [
+      -0.2724322509234717,
+      -0.11404657420466549,
+      -0.018670915108897068,
+      0.02573209247798522
+    ],
+    "kl_p_q0": 0.02573209247798522,
+    "kl_p_q1": [
+      0.2981643434014569,
+      0.1397786666826507,
+      0.04440300758688229,
+      0.0
+    ],
+    "mean_failure_rate_observed": 0.20028208333333333,
+    "mean_tau_best_grid": 34.09766,
+    "mean_tau_by_q1": [
+      37.34012,
+      37.3206,
+      37.10972,
+      43.34488
+    ],
+    "mean_tau_continuous_oracle": 43.34488,
+    "mean_tau_mix": 38.72084,
+    "median_tau_best_grid": 48.0,
+    "median_tau_by_q1": [
+      48.0,
+      48.0,
+      48.0,
+      48.0
+    ],
+    "median_tau_continuous_oracle": 48.0,
+    "median_tau_mix": 48.0,
+    "median_tests_used": 48.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.006323447651400303,
+    "monte_carlo_tolerance_by_q1": [
+      0.006079379168303291,
+      0.006304772358142679,
+      0.006619989650142967,
+      0.00629604227685933
+    ],
+    "noncertification_rate_by_q1": [
+      0.71136,
+      0.67078,
+      0.58082,
+      0.67256
+    ],
+    "noncertification_rate_mix": 0.6669,
+    "p_fail": 0.2,
+    "p_true": 0.2,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.1956,
+    "prob_stop_after_32_draws": 0.06408,
+    "prob_stop_after_48_draws": 0.74032,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      null,
+      89.48301017354088
+    ],
+    "tau_approx_continuous_oracle": 89.48301017354088,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 43.33278,
+    "certification_probability": 0.15464,
+    "certification_probability_by_q1": [
+      0.16614,
+      0.1695,
+      0.1981,
+      0.11704
+    ],
+    "certification_probability_by_q1_se": [
+      0.0016645570005259659,
+      0.0016779138833682733,
+      0.0017824499431961618,
+      0.0014376483464324647
+    ],
+    "certification_probability_continuous_oracle": 0.00336,
+    "certification_probability_mix": 0.15464,
+    "certification_probability_mix_se": 0.0016169506510713306,
+    "certification_probability_se": 0.0016169506510713306,
+    "continuous_oracle_available": true,
+    "continuous_oracle_growth_rate": 0.006164264416724963,
+    "growth_rate_by_q1": [
+      -0.42465837280964286,
+      -0.21890363014362735,
+      -0.08616725095634781,
+      -0.0012177325586491122
+    ],
+    "kl_p_q0": 0.006164264416724963,
+    "kl_p_q1": [
+      0.4308226372263678,
+      0.2250678945603523,
+      0.09233151537307277,
+      0.007381996975374075
+    ],
+    "mean_failure_rate_observed": 0.25004625,
+    "mean_tau_best_grid": 40.00558,
+    "mean_tau_by_q1": [
+      41.62468,
+      42.16688,
+      42.60606,
+      46.39728
+    ],
+    "mean_tau_continuous_oracle": 47.99306,
+    "mean_tau_mix": 43.33278,
+    "median_tau_best_grid": 48.0,
+    "median_tau_by_q1": [
+      48.0,
+      48.0,
+      48.0,
+      48.0
+    ],
+    "median_tau_continuous_oracle": 48.0,
+    "median_tau_mix": 48.0,
+    "median_tests_used": 48.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.004850851953213992,
+    "monte_carlo_tolerance_by_q1": [
+      0.004993671001577897,
+      0.00503374165010482,
+      0.005347349829588485,
+      0.004312945039297394
+    ],
+    "noncertification_rate_by_q1": [
+      0.83386,
+      0.8305,
+      0.8019,
+      0.88296
+    ],
+    "noncertification_rate_mix": 0.84536,
+    "p_fail": 0.25,
+    "p_true": 0.25,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.10496,
+    "prob_stop_after_32_draws": 0.02432,
+    "prob_stop_after_48_draws": 0.87072,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tau_approx_continuous_oracle": 373.5376903603684,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 45.82822,
+    "certification_probability": 0.06558,
+    "certification_probability_by_q1": [
+      0.09384,
+      0.08268,
+      0.07994,
+      0.03004
+    ],
+    "certification_probability_by_q1_se": [
+      0.0013041016402106087,
+      0.0012316169664307163,
+      0.001212844560527028,
+      0.0007633819280019669
+    ],
+    "certification_probability_continuous_oracle": null,
+    "certification_probability_mix": 0.06558,
+    "certification_probability_mix_se": 0.0011070615484244767,
+    "certification_probability_se": 0.0011070615484244767,
+    "continuous_oracle_available": false,
+    "continuous_oracle_growth_rate": 0.0,
+    "growth_rate_by_q1": [
+      -0.5768844946958139,
+      -0.3237606860825892,
+      -0.1536635868037986,
+      -0.028167557595283443
+    ],
+    "kl_p_q0": 0.0,
+    "kl_p_q1": [
+      0.5768844946958139,
+      0.3237606860825892,
+      0.1536635868037986,
+      0.028167557595283443
+    ],
+    "mean_failure_rate_observed": 0.30049166666666666,
+    "mean_tau_best_grid": 43.6343,
+    "mean_tau_by_q1": [
+      44.2909,
+      45.013,
+      45.64556,
+      47.57528
+    ],
+    "mean_tau_continuous_oracle": null,
+    "mean_tau_mix": 45.82822,
+    "median_tau_best_grid": 48.0,
+    "median_tau_by_q1": [
+      48.0,
+      48.0,
+      48.0,
+      48.0
+    ],
+    "median_tau_continuous_oracle": null,
+    "median_tau_mix": 48.0,
+    "median_tests_used": 48.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.00332118464527343,
+    "monte_carlo_tolerance_by_q1": [
+      0.003912304920631826,
+      0.003694850899292149,
+      0.0036385336815810843,
+      0.0022901457840059005
+    ],
+    "noncertification_rate_by_q1": [
+      0.90616,
+      0.91732,
+      0.92006,
+      0.96996
+    ],
+    "noncertification_rate_mix": 0.93442,
+    "p_fail": 0.3,
+    "p_true": 0.3,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.05154,
+    "prob_stop_after_32_draws": 0.00806,
+    "prob_stop_after_48_draws": 0.9404,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tau_approx_continuous_oracle": null,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 46.97526,
+    "certification_probability": 0.02868,
+    "certification_probability_by_q1": [
+      0.05302,
+      0.04114,
+      0.03244,
+      0.00576
+    ],
+    "certification_probability_by_q1_se": [
+      0.0010020866190105524,
+      0.000888228578689067,
+      0.0007923086065416682,
+      0.0003384323388803145
+    ],
+    "certification_probability_continuous_oracle": null,
+    "certification_probability_mix": 0.02868,
+    "certification_probability_mix_se": 0.0007464242439792534,
+    "certification_probability_se": 0.0007464242439792534,
+    "continuous_oracle_available": false,
+    "continuous_oracle_growth_rate": 0.005782556039621162,
+    "growth_rate_by_q1": [
+      -0.729110616581985,
+      -0.4286177420215509,
+      -0.22115992265124934,
+      -0.05511738263191779
+    ],
+    "kl_p_q0": 0.005782556039621162,
+    "kl_p_q1": [
+      0.7348931726216061,
+      0.4344002980611721,
+      0.2269424786908705,
+      0.06089993867153895
+    ],
+    "mean_failure_rate_observed": 0.34983916666666665,
+    "mean_tau_best_grid": 45.61004,
+    "mean_tau_by_q1": [
+      45.87262,
+      46.45242,
+      46.96076,
+      47.91248
+    ],
+    "mean_tau_continuous_oracle": null,
+    "mean_tau_mix": 46.97526,
+    "median_tau_best_grid": 48.0,
+    "median_tau_by_q1": [
+      48.0,
+      48.0,
+      48.0,
+      48.0
+    ],
+    "median_tau_continuous_oracle": null,
+    "median_tau_mix": 48.0,
+    "median_tests_used": 48.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.0022392727319377605,
+    "monte_carlo_tolerance_by_q1": [
+      0.0030062598570316573,
+      0.002664685736067201,
+      0.0023769258196250044,
+      0.0010152970166409435
+    ],
+    "noncertification_rate_by_q1": [
+      0.94698,
+      0.95886,
+      0.96756,
+      0.99424
+    ],
+    "noncertification_rate_mix": 0.97132,
+    "p_fail": 0.35,
+    "p_true": 0.35,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.02562,
+    "prob_stop_after_32_draws": 0.0021,
+    "prob_stop_after_48_draws": 0.97228,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tau_approx_continuous_oracle": null,
+    "trials": 50000
+  },
+  {
+    "alpha": 0.1,
+    "average_tests_used": 47.53872,
+    "certification_probability": 0.01238,
+    "certification_probability_by_q1": [
+      0.03006,
+      0.02008,
+      0.0121,
+      0.001
+    ],
+    "certification_probability_by_q1_se": [
+      0.0007636281346309864,
+      0.000627324375423114,
+      0.0004889496906635692,
+      0.00014135062787267697
+    ],
+    "certification_probability_continuous_oracle": null,
+    "certification_probability_mix": 0.01238,
+    "certification_probability_mix_se": 0.000494504511607326,
+    "certification_probability_se": 0.000494504511607326,
+    "continuous_oracle_available": false,
+    "continuous_oracle_growth_rate": 0.02258242108435743,
+    "growth_rate_by_q1": [
+      -0.8813367384681561,
+      -0.5334747979605128,
+      -0.2886562584987002,
+      -0.0820672076685521
+    ],
+    "kl_p_q0": 0.02258242108435743,
+    "kl_p_q1": [
+      0.9039191595525136,
+      0.5560572190448703,
+      0.3112386795830576,
+      0.10464962875290953
+    ],
+    "mean_failure_rate_observed": 0.40066875,
+    "mean_tau_best_grid": 46.70024,
+    "mean_tau_by_q1": [
+      46.78104,
+      47.22422,
+      47.59528,
+      47.98352
+    ],
+    "mean_tau_continuous_oracle": null,
+    "mean_tau_mix": 47.53872,
+    "median_tau_best_grid": 48.0,
+    "median_tau_by_q1": [
+      48.0,
+      48.0,
+      48.0,
+      48.0
+    ],
+    "median_tau_continuous_oracle": null,
+    "median_tau_mix": 48.0,
+    "median_tests_used": 48.0,
+    "mixture_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "monte_carlo_tolerance": 0.001483513534821978,
+    "monte_carlo_tolerance_by_q1": [
+      0.002290884403892959,
+      0.001881973126269342,
+      0.0014668490719907078,
+      0.0004240518836180309
+    ],
+    "noncertification_rate_by_q1": [
+      0.96994,
+      0.97992,
+      0.9879,
+      0.999
+    ],
+    "noncertification_rate_mix": 0.98762,
+    "p_fail": 0.4,
+    "p_true": 0.4,
+    "passes_alpha_check": true,
+    "passes_alpha_check_by_q1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "passes_alpha_check_mix": true,
+    "prob_stop_after_16_draws": 0.01188,
+    "prob_stop_after_32_draws": 0.00044,
+    "prob_stop_after_48_draws": 0.98768,
+    "q0": 0.3,
+    "q1_grid": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "tau_approx_by_q1": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tau_approx_continuous_oracle": null,
+    "trials": 50000
+  }
+]

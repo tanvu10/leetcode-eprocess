@@ -137,7 +137,12 @@ class PythonCaseRunner:
             try:
                 proc = subprocess.run([sys.executable, str(driver)], cwd=work_dir, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=self.timeout_sec)
             except subprocess.TimeoutExpired as exc:
-                return ExecutionResult(problem.task_id, attempt.attempt_id, case.case_id, AttemptStatus.TIMEOUT, FailureReason.TIMEOUT, duration_sec=time.time() - start, stdout=exc.stdout or '', stderr=exc.stderr or '', work_dir=work_dir if not self.cleanup_workdir else None)
+                # TimeoutExpired can expose bytes even when subprocess.run was
+                # called with text=True. Normalize here so grading records are
+                # always JSON serializable.
+                stdout = _subprocess_text(exc.stdout)[-4000:]
+                stderr = _subprocess_text(exc.stderr)[-4000:]
+                return ExecutionResult(problem.task_id, attempt.attempt_id, case.case_id, AttemptStatus.TIMEOUT, FailureReason.TIMEOUT, duration_sec=time.time() - start, stdout=stdout, stderr=stderr, work_dir=work_dir if not self.cleanup_workdir else None)
             reason = self._reason_from_result(proc.returncode, proc.stderr)
             status = AttemptStatus.SUCCESS if proc.returncode == 0 else AttemptStatus.FAILURE
             return ExecutionResult(problem.task_id, attempt.attempt_id, case.case_id, status, reason, proc.returncode, time.time() - start, proc.stdout[-4000:], proc.stderr[-4000:], work_dir if not self.cleanup_workdir else None)
@@ -154,3 +159,10 @@ class PythonCaseRunner:
             return FailureReason.ASSERTION_FAILED
         return FailureReason.RUNTIME_ERROR
 
+
+def _subprocess_text(value: str | bytes | None) -> str:
+    if value is None:
+        return ''
+    if isinstance(value, bytes):
+        return value.decode('utf-8', errors='replace')
+    return value
